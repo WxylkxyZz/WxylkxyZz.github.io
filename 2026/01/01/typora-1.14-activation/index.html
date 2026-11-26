@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Hexo Theme Keep">
+    <meta name="description" content="Hexo Theme Keep">
+    <meta name="author" content="WxylkxyZz">
+    
+    <title>
+        
+            拆一台 Electron 应用的授权体系：Typora 1.14 激活机制剖析 |
+        
+        Keep Throb
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+        <link rel="shortcut icon" href="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp">
+    
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/fontawesome.min.css">
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/regular.min.css">
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/solid.min.css">
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/brands.min.css">
+    
+        
+            
+        
+            
+                
+<link rel="stylesheet" href="/css/custom-1.css">
+
+            
+        
+    
+    <script class="keep-theme-configurations">
+    const KEEP = window.KEEP || {}
+    KEEP.hexo_config = {"hostname":"wxylkxyzz.github.io","root":"/","language":"zh-CN","path":"search.json"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#99CC66","title":"Keep Throb","author":"WxylkxyZz","avatar":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/head.2rn5pc5z7u20.webp","logo":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp","favicon":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp"},"menu":{"home":"/ || fa-solid fa-house","archives":"/archives || fa-solid fa-box-archive","about":"/about || fa-solid fa-people-pulling"},"first_screen":{"enable":true,"background_img":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/bg.2qj30lgpdqo0.svg","background_img_dark":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/bg.2qj30lgpdqo0.svg","description":"一片树林里分出两条路 || 而我选择了人迹更少的一条，从此决定了我一生的道路","hitokoto":false},"social_contact":{"enable":true,"links":{"github":"https://github.com/WxylkxyZz","weixin":null,"qq":null,"weibo":null,"zhihu":null,"twitter":null,"x":null,"facebook":null,"email":"VelproMe@gmail.com","telegram":"https://t.me/VelproMe"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":false},"home":{"announcement":"却顾所来径 苍苍横翠微","category":true,"tag":true,"post_datetime":"updated || fa-solid fa-hourglass-half"},"post":{"author_badge":{"enable":true,"level_badge":false,"custom_badge":["One","Two","Three","菜鸡"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":true,"share":true,"reward":{"enable":false,"img_link":null,"text":null},"created_datetime_icon":"fa-solid fa-pen-to-square","updated_datetime_icon":"fa-solid fa-arrows-rotate"},"code_block":{"tools":{"enable":true,"style":"mac"},"highlight_theme":"obsidian"},"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":true},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.36"},"waline":{"server_url":null,"reaction":false,"version":"3.2.1"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":true,"provider":"jsdelivr"},"pjax":{"enable":true},"footer":{"since":2020,"word_count":true,"site_deploy":{"enable":true,"provider":"github","url":"https://github.com/WxylkxyZz"},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":true,"css":[null,"/css/custom-1.css"],"js":[null,"/js/custom-1.js"]},"root":"","source_data":{"links":[{"name":"XPoet","link":"https://xpoet.cn/","description":"懒惰是程序员第一生产力","avatar":"https://cdn.staticaly.com/gh/XPoet/image-hosting@master/common-use/avatar.jpg"},{"name":"吾爱破解","link":"https://www.52pojie.cn/","description":null,"avatar":null}]},"version":"4.1.3"}
+    KEEP.language_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"}
+    KEEP.language_code_block = {"copy":"复制代码","copied":"已复制","fold":"折叠代码块","folded":"已折叠"}
+    KEEP.language_copy_copyright = {"copy":"复制版权信息","copied":"已复制","title":"原文标题","author":"原文作者","link":"原文链接"}
+  </script>
+<meta name="generator" content="Hexo 6.3.0"><style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+        <span class="scroll-progress-bar"></span>
+    
+
+    
+        <span class="pjax-progress-bar"></span>
+        <i class="pjax-progress-icon fas fa-circle-notch fa-spin"></i>
+    
+</div>
+
+
+
+<main class="page-container border-box">
+    <!-- home first screen  -->
+    
+
+    <!-- page content -->
+    <div class="page-main-content border-box">
+        <div class="page-main-content-top">
+            
+<header class="header-wrapper">
+
+    <div class="border-box header-content">
+        <div class="left border-box">
+            
+                <a class="logo-image border-box" href="/">
+                    <img src="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp">
+                </a>
+            
+            <a class="site-name border-box" href="/">
+               Keep Throb
+            </a>
+        </div>
+
+        <div class="right border-box">
+            <div class="pc">
+                <ul class="menu-list">
+                    
+                        
+                        <li class="menu-item">
+                            <a class=""
+                               href="/"
+                            >
+                                
+                                    <i class="menu-icon fa-solid fa-house"></i>
+                                
+                                首页
+                            </a>
+                        </li>
+                    
+                        
+                        <li class="menu-item">
+                            <a class=""
+                               href="/archives"
+                            >
+                                
+                                    <i class="menu-icon fa-solid fa-box-archive"></i>
+                                
+                                归档
+                            </a>
+                        </li>
+                    
+                        
+                        <li class="menu-item">
+                            <a class=""
+                               href="/about"
+                            >
+                                
+                                    <i class="menu-icon fa-solid fa-people-pulling"></i>
+                                
+                                关于
+                            </a>
+                        </li>
+                    
+                    
+                        <li class="menu-item search search-popup-trigger">
+                            <i class="fas search fa-search"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                
+                <div class="icon-item menu-bar">
+                    <div class="menu-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-drawer">
+        <ul class="drawer-menu-list">
+            
+                
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/"
+                    >首页</a>
+                </li>
+            
+                
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/archives"
+                    >归档</a>
+                </li>
+            
+                
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/about"
+                    >关于</a>
+                </li>
+            
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="page-main-content-middle border-box">
+
+            <div class="main-content border-box">
+                
+
+                    
+<div class="fade-in-down-animation">
+    <div class="post-page-container border-box">
+        <div class="post-content-container border-box">
+            
+
+            <div class="post-content-bottom border-box">
+                
+                    <div class="post-title">
+                        拆一台 Electron 应用的授权体系：Typora 1.14 激活机制剖析
+                    </div>
+                
+
+                
+                    <div class="post-header border-box">
+                        
+                            <div class="avatar-box border-box">
+                                <img src="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/head.2rn5pc5z7u20.webp">
+                            </div>
+                        
+                        <div class="info-box">
+                            <div class="author border-box">
+                                <span class="name">WxylkxyZz</span>
+                                
+                                    <span class="author-badge">Three</span>
+                                
+                            </div>
+                            <div class="meta-info border-box">
+                                
+
+<div class="post-meta-info-container border-box post">
+    <div class="post-meta-info border-box">
+        
+
+        
+            <span class="meta-info-item post-create-date">
+                <i class="icon fa-solid fa-pen-to-square"></i>&nbsp;
+                <span class="datetime">2026-01-01 00:00:00</span>
+            </span>
+
+            <span class="meta-info-item post-update-date">
+                <i class="icon fa-solid fa-arrows-rotate"></i>&nbsp;
+                <span class="datetime" data-updated="Thu Jan 01 2026 00:00:00 GMT+0800">2026-01-01 00:00:00</span>
+            </span>
+        
+
+        
+
+        
+            <span class="post-tag meta-info-item border-box">
+                <ul class="post-tag-ul">
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%80%86%E5%90%91/">逆向</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Electron/">Electron</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/asar/">asar</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%8E%88%E6%9D%83%E6%A8%A1%E5%9E%8B/">授权模型</a></li>
+                        
+                    
+                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E7%AC%94%E8%AE%B0/">笔记</a></li>
+                        
+                    
+                </ul>
+            </span>
+        
+
+        
+        
+            <span class="meta-info-item post-wordcount">
+                <i class="icon fas fa-file-word"></i>&nbsp;<span>15.5k 字</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-min2read">
+                <i class="icon fas fa-clock"></i>&nbsp;<span>61 分钟</span>
+            </span>
+        
+        
+            <span class="meta-info-item post-pv">
+                <i class="icon fas fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+            </span>
+        
+    </div>
+
+    
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                
+
+                <div class="post-content keep-markdown-body ">
+                    
+
+                    <h1 id="拆一台-Electron-应用的授权体系"><a href="#拆一台-Electron-应用的授权体系" class="headerlink" title="拆一台 Electron 应用的授权体系"></a>拆一台 Electron 应用的授权体系</h1><blockquote>
+<p>这篇只记录分析过程与设计取舍，不附带私钥、不带成品工具。<br>目标不是「如何激活某个软件」，而是<strong>一个只带公钥的客户端，凭什么能判定自己已被合法授权</strong>——以及这个判定链在哪几处是软的。</p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="零、先立一个框架"><a href="#零、先立一个框架" class="headerlink" title="零、先立一个框架"></a>零、先立一个框架</h2><p>任何本地授权体系，本质上是客户端在回答一个问题：<strong>「我该不该相信自己已被授权？」</strong></p>
+<p>这个问题有三种回答方式，决定了整个攻防的形态：</p>
+<ol>
+<li><strong>服务端裁定</strong>。客户端什么都不判断，每次启动把凭证丢给服务器，服务器说行就行。这种几乎没有本地突破口，除非你能伪造服务端。</li>
+<li><strong>本地自决</strong>。客户端自己拿着凭证和公钥&#x2F;密钥&#x2F;算法，本地算出结论。这种一定有突破口，因为<strong>判断逻辑和判断依据都在你手上</strong>。</li>
+<li><strong>混合</strong>。本地自决，但定期向服务器对账，对不上就撤销。</li>
+</ol>
+<p>Typora 1.14 属于第三种，而且做了一层额外的自我保护：<strong>它还会检查自己的程序文件有没有被改过</strong>。</p>
+<p>所以完整的判定链是三道关，缺一不可：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">启动</span><br><span class="line"> ├─ 关一：完整性自检      我自己的代码是原版吗？</span><br><span class="line"> ├─ 关二：许可证验签      这张证是我们签发的吗？</span><br><span class="line"> └─ 关三：网络续约对账    服务器认不认这张证？</span><br></pre></td></tr></table></figure>
+
+<p>三道关全过，才算已激活。任何一道不过，弹窗、水印、撤激活三选一。</p>
+<p><strong>这就是全篇的骨架。</strong> 后面每一章对应一道关，讲它怎么判断、软在哪里、以及为什么选择那种方式绕过而不是另一种。</p>
+<hr>
+<h2 id="一、关二先行：许可证是怎么验的"><a href="#一、关二先行：许可证是怎么验的" class="headerlink" title="一、关二先行：许可证是怎么验的"></a>一、关二先行：许可证是怎么验的</h2><p>之所以先说关二，是因为它是整个体系的<strong>根</strong>。搞清楚验签模型，才知道「伪造一张证」到底可不可行。</p>
+<h3 id="1-1-一个关键的架构事实：客户端只有公钥"><a href="#1-1-一个关键的架构事实：客户端只有公钥" class="headerlink" title="1.1 一个关键的架构事实：客户端只有公钥"></a>1.1 一个关键的架构事实：客户端只有公钥</h3><p>Typora 的许可证存放在注册表：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HKCU\Software\Typora\SLicense</span><br></pre></td></tr></table></figure>
+
+<p>值是字符串，形态是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;base64 密文&gt;#&lt;类型&gt;#&lt;日期&gt;</span><br></pre></td></tr></table></figure>
+
+<p>比如 <code>&lt;一长串 base64&gt;#1#11/3/2025</code>。</p>
+<p>客户端启动后做的事，用伪代码写出来是这样：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> blob = <span class="title function_">regGet</span>(<span class="string">&quot;HKCU\\Software\\Typora&quot;</span>, <span class="string">&quot;SLicense&quot;</span>);   <span class="comment">// &quot;&lt;密文&gt;#1#&lt;date&gt;&quot;</span></span><br><span class="line"><span class="keyword">const</span> cipher = <span class="title class_">Buffer</span>.<span class="title function_">from</span>(blob.<span class="title function_">split</span>(<span class="string">&quot;#&quot;</span>)[<span class="number">0</span>], <span class="string">&quot;base64&quot;</span>);</span><br><span class="line"><span class="keyword">const</span> plain  = crypto.<span class="title function_">publicDecrypt</span>(<span class="variable constant_">BUILTIN_PUBLIC_KEY</span>, cipher);  <span class="comment">// ← 关键这一行</span></span><br><span class="line"><span class="keyword">const</span> lic    = <span class="title class_">JSON</span>.<span class="title function_">parse</span>(plain);</span><br><span class="line"><span class="comment">// 之后比对 lic.fingerprint 与本机指纹、lic.version 与当前版本、lic.date 等</span></span><br></pre></td></tr></table></figure>
+
+<p>注意这里用的是 **<code>publicDecrypt</code>**，不是 <code>verify</code>。</p>
+<p>这两个 API 的区别，是整篇文章里最重要的一个技术点：</p>
+<ul>
+<li><code>crypto.verify(algorithm, data, publicKey, signature)</code> —— 标准签名校验。签名是「数据 + 私钥」算出的<strong>摘要签名</strong>，公钥只能验，不能还原出原始数据。</li>
+<li><code>crypto.publicDecrypt(key, buffer)</code> —— 用公钥<strong>解密</strong>一段「被私钥加密」的数据，能还原出完整明文。</li>
+</ul>
+<p>也就是说，Typora 用的不是标准签名方案，而是最朴素的 <strong>「私钥加密、公钥解密」</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">签发端：cipher = privateEncrypt(private.pem, JSON明文)</span><br><span class="line">验证端：明文  = publicDecrypt(public.pem, cipher)</span><br></pre></td></tr></table></figure>
+
+<p><strong>这个设计的性质是：谁持有能解开的那个私钥，谁就能签发。</strong> 而私钥在官方手里，客户端只内置公钥。</p>
+<p>于是结论非常直接：</p>
+<blockquote>
+<p>我要让客户端认可我签的证，不需要伪造官方私钥（RSA-2048 做不到），<br>我需要的是<strong>让客户端改用另一把公钥来验</strong>——那把公钥对应的私钥在我手上。</p>
+</blockquote>
+<p>这不是「破解加密」，这是<strong>替换信任锚</strong>。两者的难度差了几个数量级。</p>
+<h3 id="1-2-自建一对密钥"><a href="#1-2-自建一对密钥" class="headerlink" title="1.2 自建一对密钥"></a>1.2 自建一对密钥</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">openssl genrsa -out private.pem 2048</span><br><span class="line">openssl rsa -<span class="keyword">in</span> private.pem -pubout -out public.pem</span><br></pre></td></tr></table></figure>
+
+<p><code>private.pem</code> 留着签发，<code>public.pem</code> 的内容内联进钩子代码。就这两件事。</p>
+<p>这里有个容易踩的细节：<code>privateEncrypt</code> 配 <code>RSA_PKCS1_PADDING</code> 时，<strong>明文长度受限于密钥长度</strong>。RSA-2048 加 PKCS#1 v1.5 填充，明文上限是 245 字节（256 - 11）。许可证那段 JSON 必须控制在这个体积内——邮箱、许可证号、指纹、机器 GUID、版本、日期，六个字段刚好塞得下。如果哪天加了字段撑破 245 字节，签名会直接抛错，这是设计时必须先算好的约束。</p>
+<h3 id="1-3-明文长什么样"><a href="#1-3-明文长什么样" class="headerlink" title="1.3 明文长什么样"></a>1.3 明文长什么样</h3><p>签发的 JSON 结构（从验签后的比对逻辑能反推出来）：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;email&quot;</span><span class="punctuation">:</span>       <span class="string">&quot;xxx@example.com&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;license&quot;</span><span class="punctuation">:</span>     <span class="string">&quot;XXXXXX-XXXXXX-XXXXXX-XXXXXX&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;fingerprint&quot;</span><span class="punctuation">:</span> <span class="string">&quot;A1b2C3d4E5&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;deviceId&quot;</span><span class="punctuation">:</span>    <span class="string">&quot;8f3a...-....-....-....-............&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;version&quot;</span><span class="punctuation">:</span>     <span class="string">&quot;1.14.10&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;date&quot;</span><span class="punctuation">:</span>        <span class="string">&quot;11/3/2025&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>几个值得注意的地方：</p>
+<ul>
+<li><code>deviceId</code> 是<strong>明文 MachineGuid</strong>，不是哈希。也就是说这张证里带着签发机器的原始标识。</li>
+<li><code>fingerprint</code> 是从 MachineGuid 派生的短指纹，才是真正参与比对的字段。</li>
+<li><code>date</code> 的格式是 <code>M/D/YYYY</code>，不是补零的 ISO 格式。这种手工拼的格式一旦搞错，验签能过但日期比对会出问题。</li>
+<li><code>version</code> 是<strong>读目标 asar 里的 <code>package.json</code> 动态取值</strong>的，不是写死。这一点很关键，后面第六章展开。</li>
+</ul>
+<h3 id="1-4-指纹算法"><a href="#1-4-指纹算法" class="headerlink" title="1.4 指纹算法"></a>1.4 指纹算法</h3><p>从本机真实 MachineGuid 派生，不需要任何手工配置：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">machineGuid</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="comment">// reg query HKLM\SOFTWARE\Microsoft\Cryptography /v MachineGuid</span></span><br><span class="line">  <span class="keyword">const</span> out = <span class="title function_">execFileSync</span>(<span class="string">&quot;reg&quot;</span>, [<span class="string">&quot;query&quot;</span>,</span><br><span class="line">    <span class="string">&quot;HKLM\\SOFTWARE\\Microsoft\\Cryptography&quot;</span>, <span class="string">&quot;/v&quot;</span>, <span class="string">&quot;MachineGuid&quot;</span>],</span><br><span class="line">    &#123; <span class="attr">encoding</span>: <span class="string">&quot;utf8&quot;</span> &#125;);</span><br><span class="line">  <span class="keyword">return</span> out.<span class="title function_">match</span>(<span class="regexp">/MachineGuid\s+REG_SZ\s+([0-9a-fA-F-]&#123;36&#125;)/</span>)[<span class="number">1</span>];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">fingerprint</span>(<span class="params">guid</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> h = crypto.<span class="title function_">createHash</span>(<span class="string">&quot;sha256&quot;</span>).<span class="title function_">update</span>(guid + <span class="string">&quot;typora&quot;</span>).<span class="title function_">digest</span>(<span class="string">&quot;base64&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> h.<span class="title function_">slice</span>(<span class="number">0</span>, <span class="number">10</span>).<span class="title function_">replace</span>(<span class="regexp">/[/=+-]/g</span>, <span class="string">&quot;a&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>拆开看：</p>
+<ol>
+<li><code>sha256(guid + &quot;typora&quot;)</code> —— 加了个固定盐 <code>typora</code>，防止有人拿公开的 MachineGuid 哈希表直接反查。</li>
+<li>base64 后取<strong>前 10 个字符</strong>。</li>
+<li><code>replace(/[/=+-]/g, &quot;a&quot;)</code> —— 把 base64 里可能出现的 <code>/ = + -</code> 全部替换成 <code>a</code>。</li>
+</ol>
+<p>第 3 步是很有代表性的工程妥协：把 base64 的特殊字符压掉，让指纹变成纯粹 <code>[A-Za-z0-9]</code> 的短串，方便塞进注册表、URL、日志而不用转义。代价是<strong>信息量损失</strong>——原本 10 个字符约 60 bit，替换后出现碰撞的概率上升。但 10 位字符用作「同一台机器的软绑定」已经足够，官方显然不指望它抗穷举。</p>
+<blockquote>
+<p>这个算法是我按代码行为复现的，不是从官方文档读来的。验证方式是：钩子里挂一层 <code>crypto.createHash</code> 观察，把客户端自己算指纹时的输入和输出都打出来，两边一比就确认了。</p>
+</blockquote>
+<p>顺带记一下这个观察钩子，它是逆向期的通用技巧：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> origCreateHash = crypto.<span class="property">createHash</span>;</span><br><span class="line">crypto.<span class="property">createHash</span> = <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> h = origCreateHash.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  <span class="keyword">const</span> parts = [];</span><br><span class="line">  <span class="keyword">const</span> u = h.<span class="property">update</span>.<span class="title function_">bind</span>(h);</span><br><span class="line">  h.<span class="property">update</span> = <span class="keyword">function</span> (<span class="params">d</span>) &#123;</span><br><span class="line">    <span class="keyword">try</span> &#123; parts.<span class="title function_">push</span>(<span class="title class_">Buffer</span>.<span class="title function_">isBuffer</span>(d) ? d.<span class="title function_">toString</span>(<span class="string">&quot;utf8&quot;</span>) : <span class="title class_">String</span>(d)); &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br><span class="line">    <span class="keyword">return</span> u.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">  <span class="keyword">const</span> dg = h.<span class="property">digest</span>.<span class="title function_">bind</span>(h);</span><br><span class="line">  h.<span class="property">digest</span> = <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> out = dg.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">    <span class="keyword">if</span> (parts.<span class="title function_">indexOf</span>(<span class="string">&quot;typora&quot;</span>) !== -<span class="number">1</span>) &#123;          <span class="comment">// ← 只打印带盐的那次，避免刷屏</span></span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;parts=&quot;</span>, parts, <span class="string">&quot;fp=&quot;</span>, out.<span class="title function_">toString</span>(<span class="string">&quot;base64&quot;</span>));</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> out;</span><br><span class="line">  &#125;;</span><br><span class="line">  <span class="keyword">return</span> h;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>关键在 <code>parts.indexOf(&quot;typora&quot;) !== -1</code> 这个过滤。全局记录哈希调用会把日志淹没，只有带上那个盐的调用才是有价值的信号。</p>
+<h3 id="1-5-验签替换的具体实现"><a href="#1-5-验签替换的具体实现" class="headerlink" title="1.5 验签替换的具体实现"></a>1.5 验签替换的具体实现</h3><p>核心思路一句话：<strong>内置公钥优先，失败才回退到本地公钥。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="variable constant_">LOCAL_PUB</span> = [</span><br><span class="line">  <span class="string">&quot;-----BEGIN PUBLIC KEY-----&quot;</span>,</span><br><span class="line">  <span class="string">&quot;MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnkRYlvtnmf30WJN...&quot;</span>,</span><br><span class="line">  <span class="comment">// ... 与 private.pem 配对的那把</span></span><br><span class="line">  <span class="string">&quot;-----END PUBLIC KEY-----&quot;</span>,</span><br><span class="line">].<span class="title function_">join</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> origPubDec = crypto.<span class="property">publicDecrypt</span>;</span><br><span class="line">crypto.<span class="property">publicDecrypt</span> = <span class="keyword">function</span> (<span class="params">key, buffer</span>) &#123;</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> origPubDec.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);        <span class="comment">// ← 先走原路径</span></span><br><span class="line">  &#125; <span class="keyword">catch</span> (e) &#123;</span><br><span class="line">    <span class="keyword">return</span> origPubDec.<span class="title function_">call</span>(<span class="variable language_">this</span>, <span class="variable constant_">LOCAL_PUB</span>, buffer); <span class="comment">// ← 失败了才换钥匙</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p><strong>为什么是「先试内置、失败回退」而不是「直接换掉钥匙」？</strong></p>
+<p>因为这是我做的一个兼容性选择，而不是必须的做法。直接替换也能跑，但会带来两个副作用：</p>
+<ol>
+<li>如果哪天用户买了正版、或者程序内部有别的地方也用 <code>publicDecrypt</code> 处理别的数据，直接替换会把那条路径一起干掉。</li>
+<li>排查问题时，「原路径能用」意味着多一层保险：一旦回退逻辑本身写错，正版路径仍然活着，不至于把整个应用搞崩。</li>
+</ol>
+<p>代价是每次验签都要先抛一次异常再走回退。异常在 V8 里不算贵，一次启动只触发一两次，完全可以接受。这是一种典型的「用一点性能换容错」的工程取舍。</p>
+<p>到这里，关二就算过了：客户端能解开我签的证，字段比对全对，它认为「这是官方签发的」。</p>
+<p>但紧接着问题来了——<strong>它发现自己的代码被动过了。</strong></p>
+<hr>
+<h2 id="二、关一：完整性自检，以及为什么”改文件”这条路走不通"><a href="#二、关一：完整性自检，以及为什么”改文件”这条路走不通" class="headerlink" title="二、关一：完整性自检，以及为什么”改文件”这条路走不通"></a>二、关一：完整性自检，以及为什么”改文件”这条路走不通</h2><h3 id="2-1-asar-是什么"><a href="#2-1-asar-是什么" class="headerlink" title="2.1 asar 是什么"></a>2.1 asar 是什么</h3><p>Electron 的 <code>app.asar</code> 不是压缩包，是<strong>归档 + 索引</strong>的结构。它把所有源码文件按顺序拼在一个大文件里，前面放一份 JSON 头描述每个文件的偏移和长度。</p>
+<p>结构可以这样拆：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">┌──────────────────────────────────────┐</span><br><span class="line">│ 0x00  uint32 LE = 4                  │  ← Pickle 载荷长度（固定 4）</span><br><span class="line">├──────────────────────────────────────┤</span><br><span class="line">│ 0x04  uint32 LE = headerBufLen       │  ← 头部 Pickle 的总长度</span><br><span class="line">├──────────────────────────────────────┤</span><br><span class="line">│ 0x08  headerBuf (长度 headerBufLen)  │</span><br><span class="line">│        ├─ uint32 LE = jsonLen+...    │  ← Pickle 自身载荷长度</span><br><span class="line">│        ├─ uint32 LE = jsonLen        │  ← 字符串长度</span><br><span class="line">│        └─ jsonLen 字节的 UTF-8 JSON  │  ← 文件树</span><br><span class="line">├──────────────────────────────────────┤</span><br><span class="line">│ dataStart = 8 + headerBufLen         │  ← 数据区起点</span><br><span class="line">│        ├─ 条目A  @ dataStart + off_A │</span><br><span class="line">│        ├─ 条目B  @ dataStart + off_B │</span><br><span class="line">│        └─ ...                        │</span><br><span class="line">└──────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
+
+<p>那个 JSON 是一棵树，目录是 <code>&#123;&quot;files&quot;: &#123;...&#125;&#125;</code>，文件是叶子：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;files&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;package.json&quot;</span><span class="punctuation">:</span>    <span class="punctuation">&#123;</span> <span class="attr">&quot;size&quot;</span><span class="punctuation">:</span> <span class="number">1234</span><span class="punctuation">,</span> <span class="attr">&quot;offset&quot;</span><span class="punctuation">:</span> <span class="string">&quot;0&quot;</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;launch.dist.js&quot;</span><span class="punctuation">:</span>  <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;size&quot;</span><span class="punctuation">:</span> <span class="number">1383</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;offset&quot;</span><span class="punctuation">:</span> <span class="string">&quot;1234&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;integrity&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;algorithm&quot;</span><span class="punctuation">:</span> <span class="string">&quot;SHA256&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;hash&quot;</span><span class="punctuation">:</span> <span class="string">&quot;3f2a...&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;blocks&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;3f2a...&quot;</span><span class="punctuation">]</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><strong><code>integrity</code> 就是第一道自检。</strong> Electron 在加载归档时会核对每个条目的哈希。你改了 <code>launch.dist.js</code> 的字节，哈希对不上，加载就会被拒。</p>
+<h3 id="2-2-重打包时必须在同一事务里做完的四件事"><a href="#2-2-重打包时必须在同一事务里做完的四件事" class="headerlink" title="2.2 重打包时必须在同一事务里做完的四件事"></a>2.2 重打包时必须在同一事务里做完的四件事</h3><p>很多人第一次改 asar 会失败在「改了内容没改元数据」。实际上改一个文件会连锁影响四样东西：</p>
+<p><strong>第一件：条目自身的哈希。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (entry.<span class="property">integrity</span> &amp;&amp; entry.<span class="property">integrity</span>.<span class="property">algorithm</span> === <span class="string">&quot;SHA256&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> h = <span class="built_in">require</span>(<span class="string">&quot;crypto&quot;</span>).<span class="title function_">createHash</span>(<span class="string">&quot;sha256&quot;</span>).<span class="title function_">update</span>(newLaunch).<span class="title function_">digest</span>(<span class="string">&quot;hex&quot;</span>);</span><br><span class="line">  entry.<span class="property">integrity</span>.<span class="property">hash</span> = h;</span><br><span class="line">  entry.<span class="property">integrity</span>.<span class="property">blocks</span> = [h];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>注意 <code>blocks</code> 也要一起改。<code>blocks</code> 是分块哈希数组，小文件通常只有一个块，所以是 <code>[整文件哈希]</code>。只改 <code>hash</code> 不改 <code>blocks</code>，某些版本的校验会用 <code>blocks</code> 而非 <code>hash</code>，照样失败。</p>
+<p><strong>第二件：条目的 <code>size</code>。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">entry.<span class="property">size</span> = newLaunch.<span class="property">length</span>;</span><br></pre></td></tr></table></figure>
+
+<p>看起来显然，但漏了它会得到一个「能加载、能跑，但尾部被截断」的怪现象——比直接报错难查得多。</p>
+<p><strong>第三件：所有后续条目的 <code>offset</code>。</strong></p>
+<p>这是最容易漏的一件，也是我第一次尝试时踩的坑。</p>
+<p>数据区是<strong>紧凑拼接</strong>的：A 从 0 开始占 1383 字节，B 就从 1383 开始。你把 A 撑到 40000 字节，B 如果还指在 1383，就会<strong>直接落在 A 的数据中间</strong>——读出来的 B 是 A 的一段尾巴。程序可能报一个莫名其妙的语法错误，也可能静默读到垃圾。</p>
+<p>正确做法是<strong>按原始物理顺序重排，全部重算累加</strong>：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> ordered = ar.<span class="property">files</span>.<span class="title function_">slice</span>().<span class="title function_">sort</span>(<span class="function">(<span class="params">a, b</span>) =&gt;</span> <span class="title class_">Number</span>(a.<span class="property">entry</span>.<span class="property">offset</span>) - <span class="title class_">Number</span>(b.<span class="property">entry</span>.<span class="property">offset</span>));</span><br><span class="line"><span class="keyword">let</span> off = <span class="number">0</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">const</span> f <span class="keyword">of</span> ordered) &#123;</span><br><span class="line">  <span class="title function_">setFileEntry</span>(ar.<span class="property">header</span>, f.<span class="property">path</span>).<span class="property">offset</span> = <span class="title class_">String</span>(off);</span><br><span class="line">  off += f.<span class="property">data</span>.<span class="property">length</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>两个要点：</p>
+<ul>
+<li><strong>顺序按原 offset 排</strong>，不是按文件名排。asar 的物理布局不保证和 JSON 里的键顺序一致，硬编码一个名字列表在某些构建上会错位。</li>
+<li><strong>offset 是字符串</strong>（JSON 里是 <code>&quot;1234&quot;</code> 不是 <code>1234</code>），写回时必须 <code>String()</code>。写成数字会让部分 Electron 版本的解析走不通。</li>
+</ul>
+<p><strong>第四件：写完自校验。</strong></p>
+<p>工具里留了一个 <code>verify</code> 子命令，作用是把刚写出来的归档<strong>重新读进来、再拼一遍、和原始字节逐字节比对</strong>：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> ar = <span class="title function_">readArchive</span>(archive);</span><br><span class="line"><span class="keyword">const</span> &#123; buf &#125; = <span class="title function_">buildArchive</span>(ar.<span class="property">header</span>, ar.<span class="property">files</span>);</span><br><span class="line"><span class="keyword">const</span> ok = buf.<span class="property">length</span> === ar.<span class="property">raw</span>.<span class="property">length</span> &amp;&amp; buf.<span class="title function_">equals</span>(ar.<span class="property">raw</span>);</span><br></pre></td></tr></table></figure>
+
+<p>这个自检的价值在于：<strong>它把「拼接逻辑有 bug」和「逻辑本身不对称」区分开了。</strong></p>
+<p>具体说，如果拿一个<strong>完全没改过</strong>的官方 asar 跑 <code>verify</code>，能拿到 <code>byteIdentical=true</code>，那就证明「读 → 拼」这条路径是无损的。此后所有差异都只可能来自我的修改，而不会来自工具本身。这个「用原版做基准自检」的套路，在二进制改写里几乎是必做的第一步——不做的话，你永远分不清是自己的补丁错了还是重打包器错了。</p>
+<h3 id="2-3-第二层自检：它真的会去读自己"><a href="#2-3-第二层自检：它真的会去读自己" class="headerlink" title="2.3 第二层自检：它真的会去读自己"></a>2.3 第二层自检：它真的会去读自己</h3><p>上面这套处理的是 <strong>Electron 加载器</strong>的校验。但还有一个更麻烦的东西：<strong>应用自己会去读自己的入口文件，再算一次哈希。</strong></p>
+<p>这一层是纯 JavaScript 逻辑，运行在已经被我改过的那段代码之后。它长这样（伪代码）：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> bytes = fs.<span class="title function_">readFileSync</span>(entryPath);</span><br><span class="line"><span class="keyword">const</span> actual = <span class="title function_">sha256</span>(bytes);</span><br><span class="line"><span class="keyword">if</span> (actual !== <span class="variable constant_">EXPECTED</span>) &#123; <span class="comment">/* 报告篡改 */</span> &#125;</span><br></pre></td></tr></table></figure>
+
+<p>如果我此时修改磁盘上的文件让它一致，就等于没有注入钩子——死循环。</p>
+<p><strong>关键洞察在这里：</strong></p>
+<blockquote>
+<p>我无法让磁盘上的文件同时是「原版」和「带钩子的版本」。<br>但我可以让<strong>「读取这个文件的动作」永远返回原版</strong>。</p>
+</blockquote>
+<p>因为判断发生在读取之后、计算之前。而「读取」这个动作，可以被已经注入的代码接管。</p>
+<h3 id="2-4-fs-盾"><a href="#2-4-fs-盾" class="headerlink" title="2.4 fs 盾"></a>2.4 fs 盾</h3><p>实现就是把几个读文件入口全包一遍：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">isSelf</span>(<span class="params">p</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> s = <span class="keyword">typeof</span> p === <span class="string">&quot;string&quot;</span> ? p : <span class="title class_">String</span>(p);</span><br><span class="line">  <span class="keyword">return</span> path.<span class="title function_">basename</span>(s).<span class="title function_">replace</span>(<span class="regexp">/\\/g</span>, <span class="string">&quot;/&quot;</span>).<span class="title function_">toLowerCase</span>() === <span class="string">&quot;launch.dist.js&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">shieldResult</span>(<span class="params">options</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> enc = (<span class="keyword">typeof</span> options === <span class="string">&quot;string&quot;</span>) ? options</span><br><span class="line">            : (options &amp;&amp; options.<span class="property">encoding</span>) ? options.<span class="property">encoding</span> : <span class="literal">null</span>;</span><br><span class="line">  <span class="keyword">return</span> enc ? <span class="variable constant_">ORIG_SELF</span>.<span class="title function_">toString</span>(enc) : <span class="title class_">Buffer</span>.<span class="title function_">from</span>(<span class="variable constant_">ORIG_SELF</span>);   <span class="comment">// ← 按调用者期待的类型返回</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>ORIG_SELF</code> 是<strong>打包时内联进钩子的、完整的原始文件字节</strong>（base64 存进 <code>__ORIG_B64__</code> 占位符，运行时 <code>Buffer.from(..., &quot;base64&quot;)</code> 还原）。所以在注入的那一刻，原始字节就被永久带在了补丁里——不需要外部备份文件，不需要额外磁盘。</p>
+<p>下面几个细节是这个实现里真正花时间的地方：</p>
+<p><strong>细节一：按文件名匹配，不是按路径。</strong></p>
+<p><code>path.basename(s)</code> 之后比对。因为客户端可能用绝对路径、相对路径、带 <code>\\?\</code> 前缀的路径来读，甚至可能从 asar 内部虚拟路径读。只比文件名，覆盖面最广。</p>
+<p><strong>细节二：返回类型必须跟着调用者的 <code>encoding</code> 走。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">fs.<span class="title function_">readFileSync</span>(p)                    → <span class="title class_">Buffer</span></span><br><span class="line">fs.<span class="title function_">readFileSync</span>(p, <span class="string">&quot;utf8&quot;</span>)            → string</span><br><span class="line">fs.<span class="title function_">readFileSync</span>(p, &#123; <span class="attr">encoding</span>: <span class="string">&quot;utf8&quot;</span> &#125;) → string</span><br></pre></td></tr></table></figure>
+
+<p>三种形态，客户端都可能用。返回错了类型，客户端可能在 <code>.toString()</code> 上炸，或者在 <code>Buffer.concat</code> 上炸。所以要探测第二参数：是字符串就当编码用，是对象就看 <code>.encoding</code>。</p>
+<p><strong>细节三：三个入口都要包，一个都不能少。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mod.<span class="property">readFileSync</span>          <span class="comment">// 同步</span></span><br><span class="line">mod.<span class="property">readFile</span>              <span class="comment">// 回调式异步</span></span><br><span class="line">mod.<span class="property">promises</span>.<span class="property">readFile</span>     <span class="comment">// Promise 式异步</span></span><br></pre></td></tr></table></figure>
+
+<p>而且两个模块都要包：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">patchFs</span>(fs, <span class="string">&quot;fs&quot;</span>);</span><br><span class="line"><span class="keyword">try</span> &#123; <span class="title function_">patchFs</span>(<span class="built_in">require</span>(<span class="string">&quot;original-fs&quot;</span>), <span class="string">&quot;original-fs&quot;</span>); &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>original-fs</code> 是 Electron 提供的、绕过 asar 虚拟文件层的原生 fs。<strong>如果客户端用的是 <code>original-fs</code> 而只包了 <code>fs</code>，盾就是纸的。</strong> 这个细节不看文档很难想到，属于 Electron 逆向里必须记的一条。</p>
+<p><strong>细节四：异步入口的两种返回值都要兼容。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">mod.<span class="property">readFile</span> = <span class="keyword">function</span> (<span class="params">file, options, cb</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> options === <span class="string">&quot;function&quot;</span>) &#123; cb = options; options = <span class="literal">undefined</span>; &#125;  <span class="comment">// readFile(p, cb)</span></span><br><span class="line">  <span class="keyword">if</span> (<span class="title function_">isSelf</span>(file)) &#123;</span><br><span class="line">    <span class="keyword">const</span> d = <span class="title function_">shieldResult</span>(options);</span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">typeof</span> cb === <span class="string">&quot;function&quot;</span>) &#123; process.<span class="title function_">nextTick</span>(<span class="function">() =&gt;</span> <span class="title function_">cb</span>(<span class="literal">null</span>, d)); <span class="keyword">return</span>; &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="title class_">Promise</span>.<span class="title function_">resolve</span>(d);                                                <span class="comment">// 不传 cb 时返回 Promise</span></span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> <span class="title function_">o2</span>(file, options, cb);</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>Node 的 <code>fs.readFile</code> 老版本只支持回调，新版本不传回调会返回 Promise。两种都要覆盖，而且回调必须 <code>process.nextTick</code> 异步触发——同步调用回调会让某些依赖时序的代码路径行为异常。</p>
+<p><strong>这一步的心理转折点值得记下来：</strong></p>
+<p>真正解决问题的不是「更强的加密」或「更隐蔽的对抗」，而是<strong>把问题从「改变事实」换成了「改变观测」</strong>。磁盘上的文件确实被改了（这是事实），但所有观测者都看到原版。当判断依据来自被篡改进程内部的观测时，一切观测都可以被重定向。</p>
+<p>这个思路在后面关三还会再用一次，只是对象从 <code>fs</code> 换成了网络响应。</p>
+<hr>
+<h2 id="三、关三：网络续约，与「让真实响应赢下比赛」"><a href="#三、关三：网络续约，与「让真实响应赢下比赛」" class="headerlink" title="三、关三：网络续约，与「让真实响应赢下比赛」"></a>三、关三：网络续约，与「让真实响应赢下比赛」</h2><h3 id="3-1-它为什么会撤激活"><a href="#3-1-它为什么会撤激活" class="headerlink" title="3.1 它为什么会撤激活"></a>3.1 它为什么会撤激活</h3><p>前两关都过了，客户端此时的状态是：代码是原版（它以为），证是官方的（它以为）。按理说该结束了。</p>
+<p>但它还有第三道关——<strong>大约每 12 小时，向服务器对一次账</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">POST https://store.typora.io/api/client/renew</span><br></pre></td></tr></table></figure>
+
+<p>请求里带上本机的许可证。官方服务器用<strong>自己的私钥对应的另一套逻辑</strong>去校验这张证。关键点在于：</p>
+<blockquote>
+<p>服务器校验用的是<strong>官方私钥签发的记录</strong>，而不是「能不能用公钥解开」。<br>服务器根本不理会证里的密文长什么样，它查的是自己的数据库里有没有这张证。</p>
+</blockquote>
+<p>所以无论我的自签证明文写得多完美，服务器都会回：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span><span class="attr">&quot;success&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>客户端拿到 <code>success: false</code>，判定「续约失败」，然后做两件事：<strong>撤销本地激活状态、弹出未激活提示</strong>。</p>
+<p>这就是为什么只做前两关不够——<strong>第三天早上开机，激活就没了。</strong></p>
+<h3 id="3-2-三条可选路线，以及为什么选第三条"><a href="#3-2-三条可选路线，以及为什么选第三条" class="headerlink" title="3.2 三条可选路线，以及为什么选第三条"></a>3.2 三条可选路线，以及为什么选第三条</h3><p>面对这个心跳，理论上三条路：</p>
+<ol>
+<li><strong>改掉请求</strong>。把续约请求的 URL 改掉，或者直接不发。问题是客户端通常对「请求失败」也有一套降级逻辑，往往就是当失败处理，照样撤激活。</li>
+<li><strong>改掉判断</strong>。找到解析响应的那段代码，把 <code>success</code> 的判断改成永远为真。问题是那是业务代码，位置深、调用链长、且随版本变动。</li>
+<li><strong>改掉响应</strong>。请求照发，但客户端从网络层拿到的是我构造的「成功」响应。</li>
+</ol>
+<p>第三条路胜出的原因值得说清：<strong>它的作用点在网络层，而不是业务层。</strong></p>
+<p>网络层是稳定的（<code>net.request</code>、<code>https.request</code> 这些 API 十几年不变），业务层是易变的（每个版本都可能重写）。挂在网络层，意味着<strong>不用关心客户端怎么解析、在哪里判断、判断几层</strong>——只要它拿到的是成功，后面无论怎么校验都是成功。</p>
+<p>这是整个方案里我最满意的一个设计决策：<strong>选一个尽可能靠近边界、尽可能稳定的拦截点。</strong></p>
+<h3 id="3-3-一个糟的第一次尝试，和为什么它糟"><a href="#3-3-一个糟的第一次尝试，和为什么它糟" class="headerlink" title="3.3 一个糟的第一次尝试，和为什么它糟"></a>3.3 一个糟的第一次尝试，和为什么它糟</h3><p>最早的做法很直接：拦截 <code>net.request</code>，返回一个自己造的响应对象：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> res = <span class="keyword">new</span> <span class="title class_">EventEmitter</span>();</span><br><span class="line">res.<span class="property">statusCode</span> = <span class="number">200</span>;</span><br><span class="line">res.<span class="property">setEncoding</span> = <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;;</span><br><span class="line"><span class="built_in">setTimeout</span>(<span class="function">() =&gt;</span> &#123; res.<span class="title function_">emit</span>(<span class="string">&quot;data&quot;</span>, payload); res.<span class="title function_">emit</span>(<span class="string">&quot;end&quot;</span>); &#125;, <span class="number">4</span>);</span><br><span class="line">req.<span class="title function_">emit</span>(<span class="string">&quot;response&quot;</span>, res);</span><br></pre></td></tr></table></figure>
+
+<p><strong>失败。</strong> 客户端不认。</p>
+<p>仔细看才发现，客户端对这个响应对象检查的不止是 <code>data</code>&#x2F;<code>end</code> 事件，还有：</p>
+<ul>
+<li><code>res.statusCode</code> —— 这个有</li>
+<li><code>res.statusMessage</code> —— 漏了</li>
+<li><code>res.httpVersion</code> —— 漏了</li>
+<li><code>res.complete</code> —— 漏了</li>
+<li><code>res.headers</code> 和 <strong><code>res.rawHeaders</code></strong> —— 漏了</li>
+<li><code>res.pause()</code> &#x2F; <code>res.resume()</code> &#x2F; <code>res.destroy()</code> —— 漏了</li>
+</ul>
+<p><code>rawHeaders</code> 这个字段最能说明问题：它是 <code>[key1, val1, key2, val2, ...]</code> 的<strong>扁平数组</strong>，和 <code>headers</code> 对象是冗余的两份数据。客户端读 <code>rawHeaders</code> 说明它是<strong>直接解析 HTTP 语义</strong>，而不是简单读一个 JSON。</p>
+<p>也就是说：</p>
+<blockquote>
+<p>客户端对「响应对象」的形状要求很严格，它要的是一个<strong>看起来像真实 <code>IncomingMessage</code></strong> 的对象。<br>而手搓的对象，永远差几个字段。</p>
+</blockquote>
+<p>这是我在这件事上学到的第一个教训：<strong>伪造接口对象，成本远高于伪造它的内容。</strong></p>
+<h3 id="3-4-改变思路：让真实的响应赢"><a href="#3-4-改变思路：让真实的响应赢" class="headerlink" title="3.4 改变思路：让真实的响应赢"></a>3.4 改变思路：让真实的响应赢</h3><p>于是换了个方向，核心思路变成：</p>
+<blockquote>
+<p><strong>不去伪造响应对象。让真实的网络请求照常发出去、照常拿到真实的响应对象，<br>只把这个对象里的「数据」换掉。</strong></p>
+</blockquote>
+<p>真实的 <code>IncomingMessage</code> 拥有全部正确字段（<code>statusMessage</code>、<code>httpVersion</code>、<code>rawHeaders</code>、<code>complete</code>……），因为它就是真的。我要做的只是让它吐出的 body 变成我的。</p>
+<p>做法：**劫持 <code>res.on</code>**，把 <code>data</code> &#x2F; <code>end</code> &#x2F; <code>readable</code> 三类订阅转到一条「私有通道」上，由我自己 emit 我的 payload；而其他所有事件的订阅，原样透传给真实对象。</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">hijack</span>(<span class="params">res, payload</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> priv = <span class="keyword">new</span> <span class="title class_">EventEmitter</span>();</span><br><span class="line">  <span class="keyword">const</span> realOn = res.<span class="property">on</span>.<span class="title function_">bind</span>(res);</span><br><span class="line"></span><br><span class="line">  res.<span class="property">on</span> = <span class="keyword">function</span> (<span class="params">ev, fn</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (ev === <span class="string">&quot;data&quot;</span> || ev === <span class="string">&quot;end&quot;</span> || ev === <span class="string">&quot;readable&quot;</span>) &#123;</span><br><span class="line">      priv.<span class="title function_">on</span>(ev, fn);          <span class="comment">// ← 客户端的监听改挂到这里</span></span><br><span class="line">      <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="title function_">realOn</span>(ev, fn);      <span class="comment">// ← 其他事件照常走真实对象</span></span><br><span class="line">  &#125;;</span><br><span class="line">  res.<span class="property">addListener</span> = res.<span class="property">on</span>;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 真实 body 仍然要读掉，否则 socket 不会正常关闭</span></span><br><span class="line">  <span class="title function_">realOn</span>(<span class="string">&quot;data&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line">  <span class="title function_">realOn</span>(<span class="string">&quot;end&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line">  <span class="title function_">realOn</span>(<span class="string">&quot;error&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line"></span><br><span class="line">  <span class="built_in">setTimeout</span>(<span class="function">() =&gt;</span> &#123; priv.<span class="title function_">emit</span>(<span class="string">&quot;data&quot;</span>, payload); priv.<span class="title function_">emit</span>(<span class="string">&quot;end&quot;</span>); &#125;, <span class="number">4</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>三个设计点逐一说：</p>
+<p><strong>设计点一：只劫持三条事件，其余透传。</strong></p>
+<p><code>data</code>&#x2F;<code>end</code>&#x2F;<code>readable</code> 是「读 body」的全部途径。其余事件（<code>aborted</code>、<code>close</code>、<code>timeout</code>、<code>error</code>……）保持真实，这样客户端的连接管理逻辑完全不受影响。</p>
+<p><strong>设计点二：必须把真实 body 读掉。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">realOn</span>(<span class="string">&quot;data&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line"><span class="title function_">realOn</span>(<span class="string">&quot;end&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br></pre></td></tr></table></figure>
+
+<p>如果不读，真实响应会一直处于「未消费」状态，socket 缓冲区不释放，连接不会正常关闭，长时间运行会泄漏。挂三个空监听器，等于替客户端把这份数据排干。</p>
+<p><strong>设计点三：<code>setTimeout(..., 4)</code> 而不是同步 emit。</strong></p>
+<p>真实网络响应不会在你订阅的同一 tick 里就到达。如果同步 emit，某些代码路径（尤其是依赖 <code>nextTick</code> 顺序的）会看到不符合预期的时序。给 4ms 让它落到下一个宏任务，行为更接近真实。</p>
+<p><strong>这三个点合起来，体现的是一个通用的原则：伪造应该只发生在必要的最小面上，其余一切保持真实。</strong> 伪造越多，差异越多，被发现的概率越高。</p>
+<h3 id="3-5-「第一响应者赢」的竞争处理"><a href="#3-5-「第一响应者赢」的竞争处理" class="headerlink" title="3.5 「第一响应者赢」的竞争处理"></a>3.5 「第一响应者赢」的竞争处理</h3><p>还有一个更微妙的问题：<strong>真实的请求已经发出去了，它随时可能回来。</strong></p>
+<p>顺序可能有两种：</p>
+<ol>
+<li>我先挂了监听 → 真实响应随后到达 → 我应该把真实响应的对象换掉内容。</li>
+<li>真实响应先到（极快或本地缓存）→ 我才挂监听 → 我已经错过了。</li>
+</ol>
+<p>所以需要一个「谁先到谁生效」的仲裁：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> delivered = <span class="literal">false</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> serve = <span class="keyword">function</span> (<span class="params">res</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (delivered) &#123;</span><br><span class="line">    <span class="comment">// 第二次响应：把真实 body 排干，不要重复投递</span></span><br><span class="line">    <span class="keyword">if</span> (!res.<span class="property">__tyOffline</span>) &#123;</span><br><span class="line">      res.<span class="title function_">on</span>(<span class="string">&quot;data&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line">      res.<span class="title function_">on</span>(<span class="string">&quot;end&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line">      res.<span class="title function_">on</span>(<span class="string">&quot;error&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;&#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">  &#125;</span><br><span class="line">  delivered = <span class="literal">true</span>;</span><br><span class="line">  <span class="keyword">if</span> (!res.<span class="property">__tyOffline</span>) <span class="title function_">hijack</span>(res, payload);</span><br><span class="line">  <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> wrap = <span class="keyword">function</span> (<span class="params">fn</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">function</span> (<span class="params">res</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (!<span class="title function_">serve</span>(res)) <span class="keyword">return</span> <span class="literal">undefined</span>;</span><br><span class="line">    <span class="keyword">return</span> fn.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">real.<span class="property">on</span> = <span class="keyword">function</span> (<span class="params">ev, fn</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (ev === <span class="string">&quot;response&quot;</span>) <span class="keyword">return</span> <span class="title function_">realOn</span>(ev, <span class="title function_">wrap</span>(fn));</span><br><span class="line">  <span class="keyword">return</span> <span class="title function_">realOn</span>(ev, fn);</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>这套 <code>delivered</code> 标志的作用是保证<strong>客户端只会被通知一次</strong>。HTTP 客户端库对「一个请求收到两次 response」是没有防御的——第二次会让它的状态机错乱。</p>
+<p><strong>注意 <code>wrap</code> 那个函数包装</strong>：它不是在改 <code>fn</code>，而是在外面套一层，先做 <code>serve</code> 判定，决定这次还叫不叫原来的回调。这种「拦截点在回调外层而不是回调内部」的写法，好处是原回调完全不知道自己被包装了，任何对 <code>this</code>、<code>arguments</code> 的依赖都原样保留。</p>
+<h3 id="3-6-断网时的兜底"><a href="#3-6-断网时的兜底" class="headerlink" title="3.6 断网时的兜底"></a>3.6 断网时的兜底</h3><p>如果机器完全断网，真实请求根本不会回来。这时需要自己造一个。</p>
+<p>但<strong>造的不能太急</strong>。原因前面说过：真实对象比伪造对象可靠（字段全）。所以在有网络的时候，<strong>必须让真实响应有机会赢</strong>。如果 100ms 就抢先返回一个假响应，那等于在有网时也走了伪造路径，白白丢掉真实性。</p>
+<p>所以兜底延迟给到了 <strong>8 秒</strong>：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">setTimeout</span>(<span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (!delivered) &#123;</span><br><span class="line">    <span class="title function_">log</span>(<span class="string">&quot;renew: no live response, serving offline success&quot;</span>);</span><br><span class="line">    real.<span class="title function_">emit</span>(<span class="string">&quot;response&quot;</span>, <span class="title function_">offlineRes</span>(payload));</span><br><span class="line">  &#125;</span><br><span class="line">&#125;, <span class="number">8000</span>);</span><br></pre></td></tr></table></figure>
+
+<p>8 秒是个权衡结果：</p>
+<ul>
+<li>太短（如 1 秒）→ 网络慢时误判为断网，走了伪造路径。</li>
+<li>太长（如 30 秒）→ 用户点击后界面卡住太久。</li>
+<li>8 秒 → 覆盖绝大多数正常网络的首包时间，同时用户能接受。</li>
+</ul>
+<p>而这时才用到那个手搓的 <code>offlineRes</code> —— 它把 <code>statusMessage</code>、<code>httpVersion</code>、<code>complete</code>、<code>rawHeaders</code>、<code>pause</code>、<code>resume</code>、<code>destroy</code> 全补齐了。<strong>它是兜底路径，允许不够完美，但必须字段齐全。</strong></p>
+<h3 id="3-7-挂在哪一层"><a href="#3-7-挂在哪一层" class="headerlink" title="3.7 挂在哪一层"></a>3.7 挂在哪一层</h3><p>最后一个实现细节：怎么让这个拦截生效。</p>
+<p>不能只挂 <code>electron.net</code>——客户端可能用 <code>https</code>、<code>http</code>、<code>http2</code> 中的任意一个。所以同时挂三个，并且用 <code>Module._load</code> 做<strong>运行时拦截</strong>：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> ol = <span class="title class_">Module</span>.<span class="property">_load</span>;</span><br><span class="line"><span class="title class_">Module</span>.<span class="property">_load</span> = <span class="keyword">function</span> (<span class="params">request</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> m = ol.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  <span class="keyword">try</span> &#123; <span class="keyword">if</span> (<span class="title class_">String</span>(request) === <span class="string">&quot;electron&quot;</span> &amp;&amp; m &amp;&amp; m.<span class="property">net</span>) <span class="title function_">wrapNet</span>(m.<span class="property">net</span>); &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br><span class="line">  <span class="keyword">return</span> m;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="keyword">try</span> &#123; <span class="title function_">wrapNet</span>(<span class="built_in">require</span>(<span class="string">&quot;electron&quot;</span>).<span class="property">net</span>); &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>Module._load</code> 是 Node 的模块加载入口。包住它，意味着<strong>任何模块在任何时刻 <code>require(&quot;electron&quot;)</code>，拿到的都是已经被我处理过的对象</strong>。这比「在启动时改一次引用」强，因为：</p>
+<ul>
+<li>如果客户端在某个懒加载路径里重新 <code>require</code>，还拿得到处理过的版本。</li>
+<li>某些 Electron 版本会给不同上下文返回不同的 <code>electron</code> 实例，只在入口改一次会漏。</li>
+</ul>
+<p><code>wrapNet</code> 里还加了个幂等标记：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (!net || net.<span class="property">__tyRenew</span> || <span class="keyword">typeof</span> net.<span class="property">request</span> !== <span class="string">&quot;function&quot;</span>) <span class="keyword">return</span>;</span><br><span class="line">net.<span class="property">__tyRenew</span> = <span class="literal">true</span>;</span><br></pre></td></tr></table></figure>
+
+<p>因为 <code>Module._load</code> 会被调用很多次，<code>electron</code> 可能被 <code>require</code> 几十次。没有这个标记，<code>net.request</code> 会被包上几十层，每次请求都过几十遍逻辑，性能和日志都会失控。</p>
+<p><strong>这类「挂载点必须幂等」的问题，在 monkey-patch 里是高频陷阱。</strong> 每次写 patch 都应该先问一句：这个包装函数会不会被执行两次。</p>
+<hr>
+<h2 id="四、把代码塞进去：注入的工程"><a href="#四、把代码塞进去：注入的工程" class="headerlink" title="四、把代码塞进去：注入的工程"></a>四、把代码塞进去：注入的工程</h2><p>前三关讲的是「改什么」，这一章讲「怎么安全地把改动写进去」。</p>
+<h3 id="4-1-为什么改-launch-dist-js"><a href="#4-1-为什么改-launch-dist-js" class="headerlink" title="4.1 为什么改 launch.dist.js"></a>4.1 为什么改 <code>launch.dist.js</code></h3><p>Electron 应用的启动流程是：主进程加载 <code>package.json</code> 的 <code>main</code> 字段指向的文件。</p>
+<p>Typora 的这个入口是 <code>launch.dist.js</code>，它是 <strong><code>app.asar</code> 里第一个被执行的应用代码</strong>。</p>
+<p>选它有三个理由：</p>
+<ol>
+<li><strong>足够早。</strong> 在它之前只有 Electron 自己的 bootstrap，之后才是全部业务代码。在这里注入，能接管后续所有 <code>require</code>。</li>
+<li><strong>足够稳定。</strong> 入口文件名在大版本间通常不变，因为它写在 <code>package.json</code> 里，改它意味着改构建配置。</li>
+<li><strong>有可靠的注入锚点。</strong> 它以 <code>&quot;use strict&quot;;</code> 开头——这是一个几乎必然存在的指令。</li>
+</ol>
+<h3 id="4-2-锚点的选择：-quot-use-strict-quot-之后"><a href="#4-2-锚点的选择：-quot-use-strict-quot-之后" class="headerlink" title="4.2 锚点的选择：&quot;use strict&quot;; 之后"></a>4.2 锚点的选择：<code>&quot;use strict&quot;;</code> 之后</h3><p>注入位置选在 <code>&quot;use strict&quot;;</code> <strong>之后</strong>，而不是文件最前面。原因很实在：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&quot;use strict&quot;</span>;</span><br><span class="line"><span class="comment">// ← 钩子插在这里</span></span><br></pre></td></tr></table></figure>
+
+<p>如果插在 <code>&quot;use strict&quot;;</code> 之前，那行指令就不再是「文件里的第一条语句」，会失去严格模式。而钩子和原始代码的行为可能因此发生微妙变化。<strong>插在它后面，两边都保住。</strong></p>
+<p>拼接逻辑：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> marker = <span class="string">&#x27;&quot;use strict&quot;;&#x27;</span>;</span><br><span class="line"><span class="keyword">const</span> i = origText.<span class="title function_">indexOf</span>(marker);</span><br><span class="line"><span class="keyword">const</span> patched = origText.<span class="title function_">slice</span>(<span class="number">0</span>, i + marker.<span class="property">length</span>)</span><br><span class="line">              + <span class="string">&quot;\n&quot;</span> + hook + <span class="string">&quot;\n&quot;</span></span><br><span class="line">              + origText.<span class="title function_">slice</span>(i + marker.<span class="property">length</span>);</span><br></pre></td></tr></table></figure>
+
+<p><code>slice(0, i + marker.length)</code> —— 注意是 <code>i + marker.length</code>，把 marker 本身包含在前半段里。写成 <code>slice(0, i)</code> 会丢掉 marker，导致严格模式丢失，而语法检查发现不了这个问题（它是合法的 JS），只有运行时行为会变。</p>
+<h3 id="4-3-三道防线，防止「补丁套补丁」"><a href="#4-3-三道防线，防止「补丁套补丁」" class="headerlink" title="4.3 三道防线，防止「补丁套补丁」"></a>4.3 三道防线，防止「补丁套补丁」</h3><p>注入最危险的情况是：<strong>对一个已经被打过的 asar 再打一次。</strong></p>
+<p>结果不是「重复注入」这么温和，而是镜像级灾难——第二遍会把第一遍的钩子当成「原始代码」再包一层，<code>ORIG_SELF</code> 变成一个带钩子的文件，自检立刻失效，而且可能再也回不去。</p>
+<p>所以在注入前做三道门：</p>
+<p><strong>门一：来源必须是「原版备份」。</strong></p>
+<p>安装流程规定注入只从 <code>backup/app.asar.orig</code> 读取，而不是从当前已安装的 <code>app.asar</code> 读。物理上就切断了套补丁的可能。</p>
+<p><strong>门二：内容特征检查。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (origText.<span class="title function_">indexOf</span>(<span class="string">&#x27;&quot;use strict&quot;;&#x27;</span>) !== <span class="number">0</span>)</span><br><span class="line">  <span class="title function_">die</span>(<span class="string">&quot;launch.dist.js does not start with \&quot;use strict\&quot;; - not a Typora 1.x entry file&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="regexp">/typora_patch|__tyEntry|__ORIG_B64__/</span>.<span class="title function_">test</span>(origText))</span><br><span class="line">  <span class="title function_">die</span>(<span class="string">&quot;launch.dist.js already contains hook code - the archive is PATCHED, refusing to double-patch&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (orig.<span class="property">length</span> &gt; <span class="number">256</span> * <span class="number">1024</span>)</span><br><span class="line">  <span class="title function_">die</span>(<span class="string">&quot;launch.dist.js is &quot;</span> + orig.<span class="property">length</span> + <span class="string">&quot; bytes - unexpectedly large, refusing&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>三条各自的意义：</p>
+<ul>
+<li><strong>第一条</strong>确认这是预期格式。不是以 <code>&quot;use strict&quot;;</code> 开头，说明版本差异大或文件已损坏。</li>
+<li><strong>第二条</strong>直接扫描钩子的特征串：扩展模块名 <code>typora_patch</code>、钩子内部标记、以及占位符 <code>__ORIG_B64__</code>。任何命中都说明已被打过。</li>
+<li><strong>第三条</strong>是体积上限。原版 1383 字节，注入后几十 KB。256KB 这个阈值足够宽（容忍未来版本变大），但能挡住「已经是补丁文件」的情况。</li>
+</ul>
+<p><strong>门三：语法门。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">new</span> vm.<span class="title class_">Script</span>(patched, &#123; <span class="attr">filename</span>: <span class="string">&quot;patched-launch.js&quot;</span> &#125;);</span><br></pre></td></tr></table></figure>
+
+<p>用 Node 的 <code>vm</code> 模块<strong>编译但不执行</strong>地检查语法。这一行的价值极高：</p>
+<blockquote>
+<p>只要这行不抛错，就能保证「拼接出来的东西至少是合法 JS」。<br>一个语法错误如果进了 asar，后果是 Typora 完全无法启动——用户面对的是一台打不开的软件，而错误日志在 <code>%TEMP%</code> 里，很难定位。</p>
+</blockquote>
+<p><code>vm.Script</code> 只编译、不运行，所以是安全的（不会触发钩子里的任何逻辑）。<code>filename</code> 参数让报错时能显示一个有意义的文件名。</p>
+<p><strong>这三道门加起来，构成一个「失败即停止」的防护。</strong> 注意它们全都是「拒绝」而非「尝试修复」——在文件改写的场景里，拒绝永远比修复安全，因为修复的失败模式是不可预测的，而拒绝的失败模式是「什么都没变」。</p>
+<h3 id="4-4-一个可移植性的关键决定：原始字节内联"><a href="#4-4-一个可移植性的关键决定：原始字节内联" class="headerlink" title="4.4 一个可移植性的关键决定：原始字节内联"></a>4.4 一个可移植性的关键决定：原始字节内联</h3><p>前面提到 fs 盾需要原始字节。怎么拿到？</p>
+<p>有三条路：</p>
+<ol>
+<li>运行时去读 <code>backup/app.asar.orig</code> —— <strong>不行</strong>。这把工具箱的备份目录变成了运行时依赖，拷到别的机器上就没用了。</li>
+<li>运行时去读 <code>app.asar</code> —— <strong>不行</strong>。读到的就是被改过的版本，自检必挂。</li>
+<li><strong>打包时把原始字节内联进钩子</strong> —— 可行。</li>
+</ol>
+<p>所以注入流程是：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> hook = fs.<span class="title function_">readFileSync</span>(hookPath, <span class="string">&quot;utf8&quot;</span>);</span><br><span class="line">hook = hook.<span class="title function_">replace</span>(<span class="string">&quot;__ORIG_B64__&quot;</span>, orig.<span class="title function_">toString</span>(<span class="string">&quot;base64&quot;</span>));</span><br></pre></td></tr></table></figure>
+
+<p><code>entry_hook.js</code> 这个模板里留了一个占位符 <code>__ORIG_B64__</code>，注入时被替换成原始字节的 base64。</p>
+<p><strong>这个决定的连锁收益很大：</strong></p>
+<ul>
+<li>修补后的 <code>app.asar</code> 是<strong>自包含</strong>的——原始字节就在里面，不依赖任何外部文件。</li>
+<li>备份文件只在「回滚」时需要，运行时完全不需要。</li>
+<li>整个 resources 目录可以整体拷走，换机器照样工作。</li>
+</ul>
+<p>代价是 asar 会变大（1383 字节 base64 后约 1.8KB，可以忽略）。</p>
+<p><strong>这里有个设计模式值得记下：把不可再生的信息在「可以安全获取」的时刻固化进产物。</strong> 注入时是唯一能拿到原始字节的时刻，过了这一刻它就永久丢失（除非有备份）。所以必须在这时把它带进产物，而不是指望运行时能重新找到。</p>
+<h3 id="4-5-为什么钩子代码写在磁盘上而不是全内联"><a href="#4-5-为什么钩子代码写在磁盘上而不是全内联" class="headerlink" title="4.5 为什么钩子代码写在磁盘上而不是全内联"></a>4.5 为什么钩子代码写在磁盘上而不是全内联</h3><p>最后说一个结构上的取舍。</p>
+<p>有两个文件：</p>
+<ul>
+<li><code>entry_hook.js</code> —— 被拼进 <code>launch.dist.js</code>，随 asar 一起分发。</li>
+<li><code>patch_extra.js</code> —— 单独部署为 <code>resources/typora_patch.js</code>，在 asar 外面。</li>
+</ul>
+<p>为什么把续约拦截那块（<code>patch_extra</code>）放在外面？</p>
+<p><strong>核心原因是可迭代性。</strong> 改 asar 里的东西，每次都要走完整流程：关进程 → 备份校验 → 注入 → 重打包 → 部署。一轮几分钟。而改外面那个 <code>.js</code> 文件，直接改、直接重启 Typora 就生效，几秒钟。</p>
+<p>在调试期这是巨大的效率差异。等到逻辑稳定了，其实全内联也行——但既然已经工作了，就没有理由再动。</p>
+<p>代价是<strong>一个额外的部署文件和一次定位尝试</strong>。定位方式是：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> res = process.<span class="property">resourcesPath</span> || __dirname || <span class="string">&quot;&quot;</span>;</span><br><span class="line"><span class="keyword">const</span> cand = [</span><br><span class="line">  path.<span class="title function_">join</span>(res, <span class="string">&quot;typora_patch.js&quot;</span>),</span><br><span class="line">  path.<span class="title function_">join</span>(res, <span class="string">&quot;app.asar.unpacked&quot;</span>, <span class="string">&quot;typora_patch.js&quot;</span>),</span><br><span class="line">];</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; cand.<span class="property">length</span>; i++) &#123;</span><br><span class="line">  <span class="keyword">try</span> &#123; <span class="built_in">require</span>(cand[i]); <span class="keyword">return</span>; &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>process.resourcesPath</code> 是 Electron 提供的、指向 <code>resources</code> 目录的绝对路径。用它而不是 <code>__dirname</code>，是因为 <code>__dirname</code> 在 asar 内部会指向虚拟路径，<code>require</code> 真实文件会失败。</p>
+<p><strong>这就是「不含任何绝对路径」达成的机制</strong>——不是靠配置，是靠 Electron 自己提供的运行时路径变量。</p>
+<p>如果找不到，写一条日志：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">require</span>(<span class="string">&quot;fs&quot;</span>).<span class="title function_">appendFileSync</span>(</span><br><span class="line">  (process.<span class="property">env</span>.<span class="property">TEMP</span> || <span class="string">&quot;.&quot;</span>) + <span class="string">&quot;\\typora_re\\entry.log&quot;</span>,</span><br><span class="line">  <span class="string">&quot;extension module not found under &quot;</span> + res + <span class="string">&quot;\n&quot;</span></span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>这条日志很关键。它的存在意味着<strong>「部署缺失」这个故障是可观测的</strong>，而不是表现为「激活时好时坏」这种玄学问题。<strong>任何静默失败的设计都是坏设计</strong>，哪怕只是加一行日志。</p>
+<hr>
+<h2 id="五、那些「顺便处理」的细节，以及它们各自的重要性"><a href="#五、那些「顺便处理」的细节，以及它们各自的重要性" class="headerlink" title="五、那些「顺便处理」的细节，以及它们各自的重要性"></a>五、那些「顺便处理」的细节，以及它们各自的重要性</h2><p>前三关和注入是主干。但真正让方案稳定下来的，是一堆看起来琐碎的补丁。这一章逐个说，每个都说清「不做会怎样」。</p>
+<h3 id="5-1-试用期时钟：IDate"><a href="#5-1-试用期时钟：IDate" class="headerlink" title="5.1 试用期时钟：IDate"></a>5.1 试用期时钟：<code>IDate</code></h3><p>Typora 除了正式许可证，还有一条试用期线。它读注册表里的一个值记录「安装日期」：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HKCU\Software\Typora\IDate</span><br></pre></td></tr></table></figure>
+
+<p>如果试用期过了但没买，就进未激活状态。这个值是通过 <code>native-reg</code> 这个原生模块读的。</p>
+<p>补丁很简单——不管读什么，都返回今天：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">today</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> d = <span class="keyword">new</span> <span class="title class_">Date</span>();</span><br><span class="line">  <span class="keyword">return</span> d.<span class="title function_">getMonth</span>() + <span class="number">1</span> + <span class="string">&quot;/&quot;</span> + d.<span class="title function_">getDate</span>() + <span class="string">&quot;/&quot;</span> + d.<span class="title function_">getFullYear</span>();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> nr.<span class="property">getValue</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> og = nr.<span class="property">getValue</span>;</span><br><span class="line">  nr.<span class="property">getValue</span> = <span class="keyword">function</span> (<span class="params">hkey, subKey, valueName, flags</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (valueName === <span class="string">&quot;IDate&quot;</span>) <span class="keyword">return</span> <span class="title function_">today</span>();</span><br><span class="line">    <span class="keyword">return</span> og.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>为什么在已经有正式许可证的情况下还要管试用期？</strong></p>
+<p>因为我不知道客户端的完整判定顺序。可能存在某条路径（比如某个特定面板、某个降级逻辑）走的是试用期判断而非许可证判断。两套都覆盖，就不需要猜哪套在生效。</p>
+<p><strong>用一点冗余换掉一整个不确定区域</strong>，这在逆向工程里常常是划算的。前提是这个冗余足够廉价（这里只是几行判断）。</p>
+<p>注意还有一个细节：<code>native-reg</code> 同时提供 <code>getValue</code> 和 <code>getValueRaw</code> 两个 API。前者返回解好的值，后者返回<strong>原始字节</strong>。两个都要处理：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">asRegSZ</span>(<span class="params">s</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> b = <span class="title class_">Buffer</span>.<span class="title function_">from</span>(s + <span class="string">&quot;\0&quot;</span>, <span class="string">&quot;ucs-2&quot;</span>);   <span class="comment">// UTF-16LE + 结尾 NUL</span></span><br><span class="line">  b.<span class="property">type</span> = <span class="number">1</span>;                                  <span class="comment">// REG_SZ</span></span><br><span class="line">  <span class="keyword">return</span> b;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>ucs-2</code> 就是 UTF-16LE。注册表字符串结束要带 <code>\0</code>，<code>.type = 1</code> 标记为 <code>REG_SZ</code>。如果只包了 <code>getValue</code> 而客户端用的是 <code>getValueRaw</code>，补丁就完全无效——<strong>这类「同一个功能有多个 API 入口」的情况，是 monkey-patch 最常见的漏点。</strong></p>
+<h3 id="5-2-保护许可证不被清空"><a href="#5-2-保护许可证不被清空" class="headerlink" title="5.2 保护许可证不被清空"></a>5.2 保护许可证不被清空</h3><p>这是一个容易被忽略但后果很严重的点。</p>
+<p>客户端在续约失败时，除了撤激活，还会<strong>把注册表里的许可证清掉</strong>（写空值或删除）。一旦被清，就算续约拦截后来生效了，许可证也没了——必须重新签发。</p>
+<p>所以必须先一步把「清空」这个动作挡掉：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> nr.<span class="property">setValueSZ</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> sv = nr.<span class="property">setValueSZ</span>;</span><br><span class="line">  nr.<span class="property">setValueSZ</span> = <span class="keyword">function</span> (<span class="params">hkey, valueName, value</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> vn = <span class="title class_">String</span>(valueName == <span class="literal">null</span> ? <span class="string">&quot;&quot;</span> : valueName);</span><br><span class="line">    <span class="keyword">if</span> (vn.<span class="title function_">indexOf</span>(<span class="string">&quot;SLicense&quot;</span>) &gt;= <span class="number">0</span> &amp;&amp; (!value || <span class="title class_">String</span>(value).<span class="property">length</span> === <span class="number">0</span>)) &#123;</span><br><span class="line">      <span class="title function_">log</span>(<span class="string">&quot;blocked SLicense wipe&quot;</span>);</span><br><span class="line">      <span class="keyword">return</span>;                          <span class="comment">// ← 静默丢弃</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> sv.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> nr.<span class="property">deleteValue</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> dv = nr.<span class="property">deleteValue</span>;</span><br><span class="line">  nr.<span class="property">deleteValue</span> = <span class="keyword">function</span> (<span class="params">hkey, valueName</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> vn = <span class="title class_">String</span>(valueName == <span class="literal">null</span> ? <span class="string">&quot;&quot;</span> : valueName);</span><br><span class="line">    <span class="keyword">if</span> (vn.<span class="title function_">indexOf</span>(<span class="string">&quot;SLicense&quot;</span>) &gt;= <span class="number">0</span>) &#123; <span class="title function_">log</span>(<span class="string">&quot;blocked SLicense delete&quot;</span>); <span class="keyword">return</span>; &#125;</span><br><span class="line">    <span class="keyword">return</span> dv.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>两个入口：<strong>写空值</strong>和<strong>删除值</strong>。两种都要挡。</p>
+<p>但这样就够了吗？不够。</p>
+<h3 id="5-3-加固：只允许「像真的」许可证写进去"><a href="#5-3-加固：只允许「像真的」许可证写进去" class="headerlink" title="5.3 加固：只允许「像真的」许可证写进去"></a>5.3 加固：只允许「像真的」许可证写进去</h3><p>上面那个守卫有个漏洞：它只挡「空值」。如果客户端不是写空，而是<strong>写一段别的东西</strong>（比如把一个「已失效」标记写进去，或者写一个短字符串），就会被放行。</p>
+<p>所以还有第二层加固——<strong>校验写入内容是否像一个真实许可证</strong>：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">isRealLicense</span>(<span class="params">s</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> t = <span class="title class_">String</span>(s);</span><br><span class="line">  <span class="keyword">const</span> h = t.<span class="title function_">indexOf</span>(<span class="string">&quot;#&quot;</span>);</span><br><span class="line">  <span class="keyword">const</span> core = (h &gt;= <span class="number">0</span> ? t.<span class="title function_">slice</span>(<span class="number">0</span>, h) : t).<span class="title function_">replace</span>(<span class="regexp">/\s+/g</span>, <span class="string">&quot;&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="regexp">/^[A-Za-z0-9+/=]&#123;200,&#125;$/</span>.<span class="title function_">test</span>(core);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>规则是：</p>
+<ol>
+<li>按 <code>#</code> 切开，取前半段（因为存储格式是 <code>&lt;密文&gt;#1#&lt;日期&gt;</code>）。</li>
+<li>去掉所有空白字符。</li>
+<li>要求「纯 base64 字符集，且长度至少 200」。</li>
+</ol>
+<p>合法许可证的密文是 RSA-2048 的 256 字节 base64，长度 344 左右。200 这个下限留了余量，但足以挡掉任何「短标记」性质的写入。</p>
+<p>然后把两个写入入口都套上：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> nr.<span class="property">setValueSZ</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> sv = nr.<span class="property">setValueSZ</span>;</span><br><span class="line">  nr.<span class="property">setValueSZ</span> = <span class="keyword">function</span> (<span class="params">hkey, valueName, value</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> vn = <span class="title class_">String</span>(valueName == <span class="literal">null</span> ? <span class="string">&quot;&quot;</span> : valueName);</span><br><span class="line">    <span class="keyword">const</span> s = value == <span class="literal">null</span> ? <span class="string">&quot;&quot;</span> : <span class="title class_">String</span>(value);</span><br><span class="line">    <span class="keyword">if</span> (vn.<span class="title function_">indexOf</span>(<span class="string">&quot;SLicense&quot;</span>) &gt;= <span class="number">0</span> &amp;&amp; !<span class="title function_">isRealLicense</span>(s)) &#123;</span><br><span class="line">      <span class="title function_">log</span>(<span class="string">&quot;hardened guard: blocked SLicense write len=&quot;</span> + s.<span class="property">length</span></span><br><span class="line">        + <span class="string">&quot; head=&quot;</span> + s.<span class="title function_">slice</span>(<span class="number">0</span>, <span class="number">56</span>) + <span class="string">&quot; tail=&quot;</span> + s.<span class="title function_">slice</span>(-<span class="number">56</span>));</span><br><span class="line">      <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> sv.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>注意日志里记了 <code>len</code>、<code>head</code>、<code>tail</code>——<strong>这是为了能事后判断「被挡下来的到底是什么」</strong>。如果只记一句「blocked」，将来出问题完全无法定位。截取头尾各 56 字符，既不爆日志，又足够看出内容特征。</p>
+<p><code>setValue</code> 那个入口还要多做一步转换，因为它传的是原始字节：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> s = <span class="string">&quot;&quot;</span>;</span><br><span class="line"><span class="keyword">try</span> &#123; s = data ? data.<span class="title function_">toString</span>(<span class="string">&quot;ucs-2&quot;</span>).<span class="title function_">replace</span>(<span class="regexp">/\0+$/</span>, <span class="string">&quot;&quot;</span>) : <span class="string">&quot;&quot;</span>; &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>ucs-2</code> 解码 + 去掉尾部 NUL，还原成字符串再判断。</p>
+<p><strong>这两层守卫的哲学是「白名单」而非「黑名单」：</strong></p>
+<ul>
+<li>黑名单（挡空值、挡删除）—— 穷举攻击面，漏一个就失效。</li>
+<li>白名单（只放行形如真实许可证的内容）—— 只要校验足够严，任何「不是合法许可证」的写入都被挡。</li>
+</ul>
+<p>白名单更强，但风险在于<strong>过于严格会挡住合法写入</strong>。比如用户真的买了正版、程序自己写入新许可证时，如果格式判断错了就会被误挡。这里的 <code>200</code> 长度门槛和 base64 字符集判断都很宽松，合法许可证一定能过。<strong>这是设计白名单时必须反复权衡的点：严到能挡住攻击，宽到不挡正常流程。</strong></p>
+<h3 id="5-4-弹窗抑制：一个必须精确区分的地方"><a href="#5-4-弹窗抑制：一个必须精确区分的地方" class="headerlink" title="5.4 弹窗抑制：一个必须精确区分的地方"></a>5.4 弹窗抑制：一个必须精确区分的地方</h3><p>这是整个方案里最容易做错、也最能体现「理解业务」的一个点。</p>
+<p>Typora 有一个 HTML 文件：<code>license.html</code>。它承担<strong>两种完全不同的角色</strong>：</p>
+<ol>
+<li><strong>未激活催激活弹窗</strong>。参数里有 <code>needLicense=true</code> 或 <code>hasActivated=false</code>。</li>
+<li><strong>用户主动打开的许可证信息页</strong>。通过「帮助 → 我的许可证…」打开，参数是 <code>ecp=...&amp;dayRemains=...</code> 之类。</li>
+</ol>
+<p><strong>如果按文件名拦，两个都会被拦。</strong> 结果就是：不弹窗了，但用户点「我的许可证」也没有任何反应——像是一个坏掉的功能，体验上比弹窗还糟。</p>
+<p>正确做法是<strong>只按查询参数拦第一种</strong>：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> url === <span class="string">&quot;string&quot;</span> &amp;&amp; <span class="regexp">/license\.html|welcome\.html/i</span>.<span class="title function_">test</span>(url)) &#123;</span><br><span class="line">  <span class="keyword">const</span> wantsLicense = <span class="regexp">/needLicense=true/i</span>.<span class="title function_">test</span>(url) || <span class="regexp">/hasActivated=false/i</span>.<span class="title function_">test</span>(url);</span><br><span class="line">  <span class="keyword">if</span> (wantsLicense || <span class="regexp">/welcome\.html/i</span>.<span class="title function_">test</span>(url)) &#123;</span><br><span class="line">    <span class="title function_">log</span>(<span class="string">&quot;blocked panel loadURL: &quot;</span> + url.<span class="title function_">slice</span>(<span class="number">0</span>, <span class="number">140</span>));</span><br><span class="line">    panelWins.<span class="title function_">add</span>(<span class="variable language_">this</span>);            <span class="comment">// ← 记住这个窗口</span></span><br><span class="line">    <span class="keyword">try</span> &#123; <span class="variable language_">this</span>.<span class="title function_">hide</span>(); &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br><span class="line">    <span class="keyword">try</span> &#123; <span class="variable language_">this</span>.<span class="title function_">setSkipTaskbar</span>(<span class="literal">true</span>); &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="title class_">Promise</span>.<span class="title function_">resolve</span>();</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="title function_">log</span>(<span class="string">&quot;allowed license panel: &quot;</span> + url.<span class="title function_">slice</span>(<span class="number">0</span>, <span class="number">140</span>));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>几个实现要点：</p>
+<p><strong>要点一：不只是「不加载」，还要「不显示」。</strong></p>
+<p>如果只 <code>return</code> 不调用原 <code>loadURL</code>，窗口对象还是被创建了——一个空白窗口会闪一下。所以要 <code>this.hide()</code> 加 <code>setSkipTaskbar(true)</code>，把它彻底藏起来，连任务栏都不留。</p>
+<p><strong>要点二：<code>panelWins</code> 弱引用集合，挡住后续的 <code>show</code>。</strong></p>
+<p>窗口创建后可能还有别的地方调 <code>show()</code> 或 <code>focus()</code>。所以：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">panelWins.<span class="title function_">add</span>(<span class="variable language_">this</span>);   <span class="comment">// 在 loadURL 里标记</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> bp.<span class="property">show</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> osh = bp.<span class="property">show</span>;</span><br><span class="line">  bp.<span class="property">show</span> = <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (panelWins.<span class="title function_">has</span>(<span class="variable language_">this</span>)) &#123; <span class="title function_">log</span>(<span class="string">&quot;blocked panel show&quot;</span>); <span class="keyword">return</span>; &#125;</span><br><span class="line">    <span class="keyword">return</span> osh.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> bp.<span class="property">focus</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> <span class="keyword">of</span> = bp.<span class="property">focus</span>;</span><br><span class="line">  bp.<span class="property">focus</span> = <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (panelWins.<span class="title function_">has</span>(<span class="variable language_">this</span>)) <span class="keyword">return</span>;</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">of</span>.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>用 <code>WeakSet</code> 而不是数组或 <code>Set</code>，是因为窗口对象会被回收。强引用集合会阻止 GC，长期运行会内存泄漏。<strong>用 <code>WeakSet</code> 是这类「标记已处理对象」的场景的标准做法。</strong></p>
+<p><strong>要点三：<code>loadURL</code> 返回 <code>Promise.resolve()</code> 而不是 <code>undefined</code>。</strong></p>
+<p><code>loadURL</code> 的返回值是 Promise，调用方可能会 <code>.then()</code>。返回 <code>undefined</code> 会在某条路径上抛「Cannot read property then of undefined」。<strong>伪造返回值时，返回值类型必须和原 API 一致。</strong></p>
+<p><strong>要点四：<code>welcome.html</code> 一律拦。</strong></p>
+<p>欢迎页没有「用户主动打开」这个场景，所以可以直接按文件名拦。这类「只有一种角色」的文件不需要精细区分。</p>
+<h3 id="5-5-水印拦截"><a href="#5-5-水印拦截" class="headerlink" title="5.5 水印拦截"></a>5.5 水印拦截</h3><p>新版有时会在编辑器里注入「UNREGISTERED」水印。拦截的方式是包住往渲染进程注入内容的几个 API：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[<span class="string">&quot;executeJavaScript&quot;</span>, <span class="string">&quot;executeJavaScriptInIsolatedWorld&quot;</span>].<span class="title function_">forEach</span>(<span class="keyword">function</span> (<span class="params">m</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> wc[m] !== <span class="string">&quot;function&quot;</span>) <span class="keyword">return</span>;</span><br><span class="line">  <span class="keyword">const</span> o = wc[m];</span><br><span class="line">  wc[m] = <span class="keyword">function</span> (<span class="params">code</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_">wm</span>(code)) &#123; <span class="title function_">log</span>(<span class="string">&quot;blocked watermark via &quot;</span> + m); <span class="keyword">return</span> <span class="title class_">Promise</span>.<span class="title function_">resolve</span>(<span class="string">&quot;&quot;</span>); &#125;</span><br><span class="line">    <span class="keyword">return</span> o.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+
+<p><code>wm</code> 是内容判断：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">wm</span>(<span class="params">v</span>) &#123;</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">typeof</span> v === <span class="string">&quot;string&quot;</span>)</span><br><span class="line">      <span class="keyword">return</span> v.<span class="title function_">indexOf</span>(<span class="string">&quot;UNREGISTERED&quot;</span>) &gt;= <span class="number">0</span> || v.<span class="title function_">indexOf</span>(<span class="string">&quot;hasLicense = false&quot;</span>) &gt;= <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">if</span> (v &amp;&amp; <span class="keyword">typeof</span> v === <span class="string">&quot;object&quot;</span>) &#123;</span><br><span class="line">      <span class="keyword">const</span> s = <span class="title class_">JSON</span>.<span class="title function_">stringify</span>(v);</span><br><span class="line">      <span class="keyword">return</span> s.<span class="title function_">indexOf</span>(<span class="string">&quot;UNREGISTERED&quot;</span>) &gt;= <span class="number">0</span> || s.<span class="title function_">indexOf</span>(<span class="string">&quot;hasLicense&quot;</span>) &gt;= <span class="number">0</span>;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125; <span class="keyword">catch</span> (e) &#123;&#125;</span><br><span class="line">  <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>同时还有 <code>insertCSS</code>（水印可能是 CSS 伪元素）和 <code>webContents.send</code>（水印可能通过 IPC 传）：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> wc.<span class="property">insertCSS</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> oc = wc.<span class="property">insertCSS</span>;</span><br><span class="line">  wc.<span class="property">insertCSS</span> = <span class="keyword">function</span> (<span class="params">css</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_">wm</span>(css)) &#123; <span class="title function_">log</span>(<span class="string">&quot;blocked watermark css&quot;</span>); <span class="keyword">return</span> <span class="title class_">Promise</span>.<span class="title function_">resolve</span>(<span class="string">&quot;&quot;</span>); &#125;</span><br><span class="line">    <span class="keyword">return</span> oc.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">typeof</span> wc.<span class="property">send</span> === <span class="string">&quot;function&quot;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> os = wc.<span class="property">send</span>;</span><br><span class="line">  wc.<span class="property">send</span> = <span class="keyword">function</span> (<span class="params">ch</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> a = <span class="title class_">Array</span>.<span class="property"><span class="keyword">prototype</span></span>.<span class="property">slice</span>.<span class="title function_">call</span>(<span class="variable language_">arguments</span>, <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; a.<span class="property">length</span>; i++) &#123;</span><br><span class="line">      <span class="keyword">if</span> (<span class="title function_">wm</span>(a[i])) &#123; <span class="title function_">log</span>(<span class="string">&quot;blocked watermark ipc &quot;</span> + ch); <span class="keyword">return</span>; &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> os.<span class="title function_">apply</span>(<span class="variable language_">this</span>, <span class="variable language_">arguments</span>);</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>send</code> 那个要注意：它在<strong>所有参数</strong>上做检查，而不是只看第一个。因为 <code>send(channel, ...args)</code> 的 payload 可能在任何位置。</p>
+<p><strong>这一节的通用经验：UI 层面的「状态显示」往往分散在多个注入点（JS 注入、CSS 注入、IPC 推送）。只堵一个，水印会从另一个方向冒出来。</strong> 要按「数据流向渲染进程的所有途径」去梳理。</p>
+<h3 id="5-6-钩子的安装时机问题"><a href="#5-6-钩子的安装时机问题" class="headerlink" title="5.6 钩子的安装时机问题"></a>5.6 钩子的安装时机问题</h3><p>最后说一个纯工程问题：<strong>钩子什么时候能装上？</strong></p>
+<p><code>launch.dist.js</code> 被执行时，<code>electron</code> 模块可能还不可用（主进程刚起，<code>app</code> 还没 ready）。所以安装要能重试：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (!<span class="title function_">installBrowserHooks</span>()) &#123;</span><br><span class="line">  <span class="keyword">let</span> n = <span class="number">0</span>;</span><br><span class="line">  <span class="keyword">const</span> t = <span class="built_in">setInterval</span>(<span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    n++;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_">installBrowserHooks</span>() || n &gt; <span class="number">80</span>) <span class="built_in">clearInterval</span>(t);</span><br><span class="line">  &#125;, <span class="number">250</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>250ms × 80 = 20 秒</code> 的重试窗口。三个设计点：</p>
+<ul>
+<li><strong><code>installBrowserHooks</code> 返回布尔值</strong>，装成功才停止重试。</li>
+<li><strong>上限 80 次</strong>，避免无限轮询。20 秒足够覆盖启动慢的机器。</li>
+<li><strong>幂等</strong>：函数内部有 <code>browserHooked</code> 标记，重复调用直接返回 <code>true</code>。</li>
+</ul>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> browserHooked = <span class="literal">false</span>;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">installBrowserHooks</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (browserHooked) <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">  <span class="comment">// ... 安装逻辑</span></span><br><span class="line">  <span class="keyword">if</span> (ok) &#123; browserHooked = <span class="literal">true</span>; <span class="title function_">log</span>(<span class="string">&quot;browser hooks installed&quot;</span>); &#125;</span><br><span class="line">  <span class="keyword">return</span> ok;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>「有上限的重试 + 幂等 + 布尔返回」这个三件套，是所有「等依赖就绪再打补丁」场景的模板。</strong> 少了任何一项都会出问题：没上限会死循环，没幂等会重复包装，没布尔返回就不知道什么时候该停。</p>
+<hr>
+<h2 id="六、全流程串起来"><a href="#六、全流程串起来" class="headerlink" title="六、全流程串起来"></a>六、全流程串起来</h2><p>前面各章是分块讲的，这一章按实际执行顺序走一遍。</p>
+<h3 id="6-1-安装序列"><a href="#6-1-安装序列" class="headerlink" title="6.1 安装序列"></a>6.1 安装序列</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line">TyporaPatcher.ps1 -Install</span><br><span class="line"> │</span><br><span class="line"> ├─ 1. 提权（非管理员则自重启）</span><br><span class="line"> │</span><br><span class="line"> ├─ 2. 定位 resources 目录</span><br><span class="line"> │     参数 → LOCALAPPDATA\Programs\Typora\resources → Program Files\Typora\resources</span><br><span class="line"> │     → Program Files (x86)\Typora\resources → 从运行中的进程反推</span><br><span class="line"> │</span><br><span class="line"> ├─ 3. 关闭 Typora，并确认进程数归零</span><br><span class="line"> │     （5 秒等待 + 复查，不归零则报错退出）</span><br><span class="line"> │</span><br><span class="line"> ├─ 4. Ensure-Backup</span><br><span class="line"> │     a. 若 backup\app.asar.orig 存在：</span><br><span class="line"> │        ├─ 读它的版本号</span><br><span class="line"> │        ├─ 与当前已装版本比对</span><br><span class="line"> │        └─ 版本一致且未打补丁 → 直接复用</span><br><span class="line"> │     b. 否则重新备份（前提：当前 asar 必须是纯净的）</span><br><span class="line"> │        └─ 当前已是补丁版且无备份 → 拒绝，提示重装官方版</span><br><span class="line"> │</span><br><span class="line"> ├─ 5. gen_entry.js --asar &lt;备份&gt; --hook entry_hook.js --out build/launch.dist.patched.js</span><br><span class="line"> │     a. 抽出原始 launch.dist.js</span><br><span class="line"> │     b. 三道检查（开头是 &quot;use strict&quot;; / 无钩子特征 / 体积合理）</span><br><span class="line"> │     c. 把原始字节 base64 填进 __ORIG_B64__</span><br><span class="line"> │     d. 拼接到 &quot;use strict&quot;; 之后</span><br><span class="line"> │     e. vm.Script 语法门</span><br><span class="line"> │</span><br><span class="line"> ├─ 6. asar_pack.js inject &lt;备份&gt; &lt;build/app.asar.patched&gt; &lt;patched.js&gt; replace</span><br><span class="line"> │     a. 解析备份的头部与全部条目</span><br><span class="line"> │     b. 替换 launch.dist.js 内容</span><br><span class="line"> │     c. 更新 size、integrity.hash、integrity.blocks</span><br><span class="line"> │     d. 按原物理顺序重算所有 offset</span><br><span class="line"> │     e. 写出新归档</span><br><span class="line"> │</span><br><span class="line"> ├─ 7. 部署</span><br><span class="line"> │     ├─ build/app.asar.patched → resources/app.asar</span><br><span class="line"> │     └─ tools/patch_extra.js   → resources/typora_patch.js</span><br><span class="line"> │</span><br><span class="line"> ├─ 8. 签发许可证</span><br><span class="line"> │     ├─ 读 HKCU\Software\Typora\SLicense，长度 &gt; 300 则跳过</span><br><span class="line"> │     └─ 否则 gen_license.js：</span><br><span class="line"> │          读本机 MachineGuid → 算指纹 → 从备份读版本号 → 签 JSON → 写注册表</span><br><span class="line"> │</span><br><span class="line"> └─ 9. 可选启动 Typora</span><br></pre></td></tr></table></figure>
+
+<p>几处值得单独说明：</p>
+<p><strong>步骤 4 的设计是「备份随版本迁移」。</strong> Typora 自动更新后，已装版本变了，备份还是旧版本。此时如果直接用旧备份注入，注入出来的 asar 是<strong>旧版本的代码</strong>，装到新版本上会直接崩（文件不匹配）。</p>
+<p>所以 <code>Ensure-Backup</code> 的逻辑是：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$curVer</span> = <span class="built_in">Read-AsarVersion</span> <span class="variable">$cur</span></span><br><span class="line"><span class="keyword">if</span> (<span class="built_in">Test-Path</span> <span class="variable">$bk</span>) &#123;</span><br><span class="line">  <span class="variable">$bkVer</span> = <span class="built_in">Read-AsarVersion</span> <span class="variable">$bk</span></span><br><span class="line">  <span class="keyword">if</span> (<span class="variable">$bkVer</span> <span class="operator">-eq</span> <span class="variable">$curVer</span> <span class="operator">-and</span> (<span class="built_in">Test-LaunchPristine</span> <span class="variable">$bk</span>)) &#123;</span><br><span class="line">    <span class="comment"># 版本一致且备份纯净 → 复用</span></span><br><span class="line">    <span class="keyword">return</span> <span class="variable">$bk</span></span><br><span class="line">  &#125;</span><br><span class="line">  <span class="comment"># 版本不符 → 打日志，然后重新备份</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>Test-LaunchPristine</code> 的判断：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">return</span> (<span class="variable">$t</span>.StartsWith(<span class="string">&#x27;&quot;use strict&quot;;&#x27;</span>) <span class="operator">-and</span> <span class="operator">-not</span> <span class="variable">$t</span>.Contains(<span class="string">&quot;typora_patch&quot;</span>) <span class="operator">-and</span> <span class="operator">-not</span> <span class="variable">$t</span>.Contains(<span class="string">&quot;__ORIG_B64__&quot;</span>))</span><br></pre></td></tr></table></figure>
+
+<p><strong>这里有个隐含的重要保证：回滚永远回到「与当前版本一致的官方状态」。</strong> 因为备份总是跟着版本走，不会出现「回滚到 1.14.8，但装着 1.14.10」的情况。</p>
+<p><strong>步骤 5c 是整个流程里最关键的一步。</strong> 它把原始字节固化进产物，同时它是唯一一次能拿到「干净原始字节」的机会。此刻之后，这个信息就只能从备份里再取。</p>
+<p><strong>步骤 8 的跳过条件（长度 &gt; 300）也值得说。</strong> 为什么不每次都重签？</p>
+<p>因为重签会改变许可证里的 <code>date</code>（改成今天）。如果每次安装都重签，那「安装日期」这个字段就失去意义了——虽然对这个方案无害，但它会让诊断变得混乱（日志里看到的日期永远是今天，没法判断这张证是什么时候签的）。</p>
+<p>用「已有就跳过」的策略，许可证签发时间保持稳定，只在缺失或明显无效（长度不足）时补签。<strong>这是一个「不必要就不动」的原则——改动越少，可解释性越好。</strong></p>
+<h3 id="6-2-运行时序列"><a href="#6-2-运行时序列" class="headerlink" title="6.2 运行时序列"></a>6.2 运行时序列</h3><p>Typora 启动后的执行顺序：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">Typora.exe</span><br><span class="line"> └─ Electron 加载 app.asar</span><br><span class="line">     └─ 加载 launch.dist.js</span><br><span class="line">         ├─ &quot;use strict&quot;;</span><br><span class="line">         ├─ 【注入的钩子开始执行】</span><br><span class="line">         │   ├─ 装 fs 盾（fs + original-fs）</span><br><span class="line">         │   ├─ 装 createHash 观察钩子</span><br><span class="line">         │   ├─ 装 publicDecrypt 回退逻辑</span><br><span class="line">         │   ├─ 装 native-reg 的 IDate 钩子</span><br><span class="line">         │   ├─ 装 native-reg 的许可证擦除守卫</span><br><span class="line">         │   ├─ 装 native-reg 的许可证写入加固</span><br><span class="line">         │   ├─ 装网络观察（https / http / http2 / electron.net / fetch）</span><br><span class="line">         │   ├─ 装响应体抓取</span><br><span class="line">         │   ├─ 尝试装 browser hooks（失败则 250ms × 80 重试）</span><br><span class="line">         │   └─ require(resources/typora_patch.js)</span><br><span class="line">         │       └─ 装续约拦截（electron.net + 模块 _load 拦截）</span><br><span class="line">         │</span><br><span class="line">         ├─ 【原始 launch.dist.js 代码继续执行】</span><br><span class="line">         ├─ ... 业务初始化 ...</span><br><span class="line">         │   ├─ 读注册表 SLicense → publicDecrypt（内置失败→本地成功）</span><br><span class="line">         │   ├─ 比对 fingerprint / version / date</span><br><span class="line">         │   ├─ 读 IDate → 恒为今天</span><br><span class="line">         │   └─ 读 launch.dist.js 算哈希 → fs 盾返回原始字节 → 一致</span><br><span class="line">         │</span><br><span class="line">         └─ （12 小时后）续约请求 → typora_patch.js 拦截</span><br><span class="line">             ├─ 有网：真实响应到达 → 内容换成成功</span><br><span class="line">             └─ 断网：8 秒后本地造成功响应</span><br></pre></td></tr></table></figure>
+
+<p><strong>这个顺序图解释了三件事：</strong></p>
+<ol>
+<li><strong>为什么钩子必须在文件最前面。</strong> 后续所有代码（包括自检、验签）都依赖钩子已经装好的前提。晚一步就全盘失效。</li>
+<li><strong>为什么 fs 盾必须在业务代码读文件之前装。</strong> 这是唯一的时间窗口。</li>
+<li><strong>为什么续约拦截可以晚装。</strong> 它只在 12 小时后才用得上，虽然仍在启动时装上最保险。</li>
+</ol>
+<hr>
+<h2 id="七、验证方法"><a href="#七、验证方法" class="headerlink" title="七、验证方法"></a>七、验证方法</h2><p>一个靠猜的方案是不可信的。这一章讲怎么确认每一环都真的在工作。</p>
+<h3 id="7-1-分层验证：从「文件层面」到「行为层面」"><a href="#7-1-分层验证：从「文件层面」到「行为层面」" class="headerlink" title="7.1 分层验证：从「文件层面」到「行为层面」"></a>7.1 分层验证：从「文件层面」到「行为层面」</h3><p><strong>第一层：文件层面（不需要启动 Typora）。</strong></p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> TyporaPatcher.ps1 <span class="literal">-NoGui</span> <span class="literal">-Status</span></span><br></pre></td></tr></table></figure>
+
+<p>它输出的四项：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">app.asar       : 1048576 字节, v1.14.10     ← 归档能正常解析、版本读对</span><br><span class="line">已打补丁       : True                        ← 入口确实变了</span><br><span class="line">typora_patch.js: True                        ← 扩展模块部署到位</span><br><span class="line">SLicense       : len=356 tail=#1#11/3/2025   ← 许可证已写入，尾部日期格式正确</span><br></pre></td></tr></table></figure>
+
+<p><code>tail</code> 那 14 个字符特别有诊断价值：<code>#1#11/3/2025</code> 这个形态一旦不对，说明存储格式有问题。</p>
+<p><strong>第二层：加载层面（<code>asar_pack.js verify</code>）。</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">node tools/asar_pack.js verify backup/app.asar.orig</span><br><span class="line"><span class="comment"># 期望：rebuilt=... original=... byteIdentical=true</span></span><br></pre></td></tr></table></figure>
+
+<p>这一条<strong>只对原始备份做</strong>，作用是证明「读→拼」路径无损。它是所有后续改动的基准。如果这一步不是 <code>true</code>，说明重打包工具本身有问题，后面的一切都不可信。</p>
+<p><strong>第三层：运行时层面（诊断日志）。</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">%TEMP%\typora_re\entry.log</span><br></pre></td></tr></table></figure>
+
+<p>这份日志是整个方案的可观测性核心。按启动顺序应该出现：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">=== entry hook boot pid=12345 ===</span><br><span class="line">pristine bytes: 1383</span><br><span class="line">fs shield on fs</span><br><span class="line">fs shield on original-fs</span><br><span class="line">createHash hook on</span><br><span class="line">publicDecrypt hook on</span><br><span class="line">native-reg hooked</span><br><span class="line">license-wipe guard installed</span><br><span class="line">hardened license guard installed</span><br><span class="line">net observer on https</span><br><span class="line">network observer ready</span><br><span class="line">browser hooks installed</span><br><span class="line">=== entry hook ready ===</span><br><span class="line">patch_extra loaded</span><br><span class="line">renew interceptor installed</span><br></pre></td></tr></table></figure>
+
+<p><strong>这就是「按预期顺序检查」的方法。</strong> 每一项缺失都能指向具体故障：</p>
+<table>
+<thead>
+<tr>
+<th>缺失项</th>
+<th>指向的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=== entry hook boot ===</code> 整条没有</td>
+<td>钩子没进 asar，注入失败</td>
+</tr>
+<tr>
+<td><code>fs shield on original-fs</code> 缺失</td>
+<td><code>original-fs</code> require 失败，自检可能不过</td>
+</tr>
+<tr>
+<td><code>publicDecrypt hook on</code> 缺失</td>
+<td>crypto 模块不可用，验签会失败</td>
+</tr>
+<tr>
+<td><code>native-reg hooked</code> 缺失</td>
+<td>原生模块没加载，IDate 补丁无效</td>
+</tr>
+<tr>
+<td><code>patch_extra loaded</code> 缺失</td>
+<td>扩展模块没部署到 resources</td>
+</tr>
+<tr>
+<td><code>renew interceptor installed</code> 缺失</td>
+<td><code>electron.net</code> 不可用，续约没拦上</td>
+</tr>
+</tbody></table>
+<h3 id="7-2-关键路径的专项验证"><a href="#7-2-关键路径的专项验证" class="headerlink" title="7.2 关键路径的专项验证"></a>7.2 关键路径的专项验证</h3><p><strong>验签路径</strong>，日志里应该看到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">publicDecrypt bufLen=344</span><br><span class="line">builtin key failed (error:04099079:rsa routines:RSA_padding_check_PKCS1_type_2:pkcs decoding error) - trying local key</span><br><span class="line">local key ok: &#123;&quot;email&quot;:&quot;...&quot;,&quot;license&quot;:&quot;...&quot;,&quot;fingerprint&quot;:&quot;...&quot;,&quot;deviceId&quot;:&quot;...&quot;,&quot;version&quot;:&quot;1.14.10&quot;,&quot;date&quot;:&quot;11/3/2025&quot;&#125;</span><br></pre></td></tr></table></figure>
+
+<p>三行合起来说明：</p>
+<ol>
+<li>客户端确实拿 344 字节的密文去解密了（对应 RSA-2048）。</li>
+<li>内置公钥失败——<strong>这是预期的</strong>，因为证是我签的。</li>
+<li>本地公钥成功，且解出的 JSON 字段齐全。</li>
+</ol>
+<p><strong>如果第一行就没有</strong>，说明客户端根本没调 <code>publicDecrypt</code>，可能是版本差异，验签方式变了。</p>
+<p><strong>如果第三行的 JSON 字段不完整</strong>，说明签发的明文结构不对，要回去比对。</p>
+<p><strong>自检路径</strong>，日志里应该看到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">shield readFileSync</span><br></pre></td></tr></table></figure>
+
+<p>出现了就说明客户端读入口文件时被盾接住了。<strong>如果完全没有这一行</strong>，说明客户端没做这层自检（或者用了别的读文件 API），这不是问题，但要知道。</p>
+<p><strong>指纹路径</strong>，日志里应该看到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">FINGERPRINT parts=[&quot;8f3a...-....-....-....-............&quot;,&quot;typora&quot;] fp=A1b2C3d4E5</span><br></pre></td></tr></table></figure>
+
+<p>这一行是验证「我对指纹算法的理解是否正确」的直接证据。<code>parts</code> 里应该是 <code>[MachineGuid, &quot;typora&quot;]</code> 两个元素，<code>fp</code> 应该是 10 位。<strong>如果 <code>parts</code> 的内容和预期不符，说明比对逻辑不同，需要重新推导。</strong></p>
+<p><strong>续约路径</strong>，日志里应该看到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">RENEW intercepted, blob=344</span><br></pre></td></tr></table></figure>
+
+<p>以及后续的响应处理。<code>blob=344</code> 说明正确读到了许可证密文并放进了成功响应里。</p>
+<p><strong>如果看到</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">renew: no live response, serving offline success</span><br></pre></td></tr></table></figure>
+
+<p>说明走了断网兜底。<strong>偶发出现是正常的</strong>（网络抖动），但每次启动都出现，说明网络层拦截干扰了真实请求，需要检查。</p>
+<h3 id="7-3-行为层面的验收"><a href="#7-3-行为层面的验收" class="headerlink" title="7.3 行为层面的验收"></a>7.3 行为层面的验收</h3><p>技术日志都对，但最终要落到用户能感知的行为上。四条：</p>
+<ol>
+<li><strong>「帮助 → 我的许可证…」能打开，并显示已激活信息。</strong> 这是最关键的一条——它同时验证了「弹窗被精确拦截」和「许可证页被正确放行」两个相反的动作。</li>
+<li><strong>没有任何催激活弹窗</strong>，冷启动、热重启各试几次。</li>
+<li><strong>状态稳定</strong>，隔几个小时（跨过 12 小时续约点）再打开还是激活状态。这一条验证续约拦截。</li>
+<li><strong>断网状态下也能保持激活</strong>，拔网线重启验证兜底路径。</li>
+</ol>
+<p><strong>这四条覆盖的是「三条关 + 弹窗策略」的组合行为，而不是单点。</strong> 任何一条挂了，都能从上一节的日志里定位。</p>
+<hr>
+<h2 id="八、这个方案的性质，以及它的边界"><a href="#八、这个方案的性质，以及它的边界" class="headerlink" title="八、这个方案的性质，以及它的边界"></a>八、这个方案的性质，以及它的边界</h2><p>最后一章，说说这个方案的定位。这部分比技术细节更值得写下来。</p>
+<h3 id="8-1-它不是「破解加密」"><a href="#8-1-它不是「破解加密」" class="headerlink" title="8.1 它不是「破解加密」"></a>8.1 它不是「破解加密」</h3><p>整个过程里，<strong>没有一次尝试破解 RSA-2048，没有一次尝试提取官方私钥，没有一次尝试伪造服务器的签名。</strong></p>
+<p>做的全是：</p>
+<ul>
+<li>用自建密钥对，把<strong>信任锚</strong>（验签用的公钥）换掉。</li>
+<li>在<strong>观测点</strong>（读文件、收网络响应）上做重定向。</li>
+<li>在<strong>判定点</strong>（弹窗参数、注册表写入）上做过滤。</li>
+</ul>
+<p>这些都是<strong>结构层面的替换</strong>，不是密码学层面的攻破。</p>
+<p>这个区分很重要，因为它决定了难度的量级。RSA-2048 的私钥在当前算力下不可提取。但「客户端用什么公钥验签」这个事实，是一行配置，改它不需要任何算力。</p>
+<p><strong>大多数本地授权的软肋不在密码学，而在于「判断依据和判断逻辑都在攻击者可控的进程里」。</strong> 这是架构问题，不是实现问题。用再强的算法也救不回来。</p>
+<h3 id="8-2-它有效的前提条件"><a href="#8-2-它有效的前提条件" class="headerlink" title="8.2 它有效的前提条件"></a>8.2 它有效的前提条件</h3><p>这套方法能成立，依赖三个前提。任何一个不成立，整套失效：</p>
+<p><strong>前提一：验签的信任锚可以在运行时被替换。</strong></p>
+<p>它成立，是因为验签走的是 <code>crypto.publicDecrypt</code>，而 <code>crypto</code> 是普通 JS 模块，可以被 require 拦截和包装。</p>
+<p>如果验签发生在<strong>原生代码里</strong>（C++ 插件、Electron 的内置校验），JS 层就碰不到，这套办法直接失效。</p>
+<p><strong>前提二：自检发生在被改代码之后。</strong></p>
+<p>它成立，是因为完整性自检是 JavaScript 逻辑，在被注入的 <code>launch.dist.js</code> 之后执行。</p>
+<p>如果 Electron 启用了 <strong>asar integrity 熔断</strong>（在 bootstrap 阶段就校验整个 asar，任何改动直接拒绝启动），那么我的 JS 一行都执行不到，fs 盾也就没有机会装上。</p>
+<p><strong>这一条是这套方案最脆弱的环节</strong>，因为它是「上游决定」而非「这个应用的决定」。一旦官方打开这个开关，前面的所有工作全部作废。</p>
+<p><strong>前提三：续约请求走的是可拦截的网络 API。</strong></p>
+<p>它成立，是因为走 <code>electron.net</code> &#x2F; <code>https</code>，都是 JS 可包装的模块。</p>
+<p>如果改用原生 HTTP 客户端（如 Rust&#x2F;C++ 写的网络层），或者走独立进程，就碰不到。</p>
+<h3 id="8-3-它对版本变化的脆弱点"><a href="#8-3-它对版本变化的脆弱点" class="headerlink" title="8.3 它对版本变化的脆弱点"></a>8.3 它对版本变化的脆弱点</h3><p><code>1.14.x</code> 内部通用，但换大版本这些地方会对不上：</p>
+<table>
+<thead>
+<tr>
+<th>脆弱点</th>
+<th>具体值</th>
+<th>变了会怎样</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口文件名</td>
+<td><code>launch.dist.js</code></td>
+<td>注入目标找不到</td>
+</tr>
+<tr>
+<td>入口开头</td>
+<td><code>&quot;use strict&quot;;</code></td>
+<td>语法门拒绝</td>
+</tr>
+<tr>
+<td>验签 API</td>
+<td><code>crypto.publicDecrypt</code></td>
+<td>钩子挂不上</td>
+</tr>
+<tr>
+<td>许可证位置</td>
+<td><code>HKCU\Software\Typora\SLicense</code></td>
+<td>读不到、写不进</td>
+</tr>
+<tr>
+<td>注册表模块</td>
+<td><code>native-reg</code></td>
+<td>所有注册表钩子失效</td>
+</tr>
+<tr>
+<td>续约域名</td>
+<td><code>store.typora.io</code>、<code>typoraio.cn</code></td>
+<td>拦截不命中</td>
+</tr>
+<tr>
+<td>弹窗参数</td>
+<td><code>needLicense</code>、<code>hasActivated</code></td>
+<td>要么全拦要么不拦</td>
+</tr>
+<tr>
+<td>试用日期键</td>
+<td><code>IDate</code></td>
+<td>试用期逻辑不受控</td>
+</tr>
+</tbody></table>
+<p><strong>这是一个必须明确承认的事实：方案绑定的不是「Typora」这个抽象的产品，而是「Typora 1.14.x 这个具体的实现」。</strong> 抽象的策略是通用的，具体的脚本不是。</p>
+<h3 id="8-4-已知的、未修的小缺陷"><a href="#8-4-已知的、未修的小缺陷" class="headerlink" title="8.4 已知的、未修的小缺陷"></a>8.4 已知的、未修的小缺陷</h3><p>诚实记录几个留在代码里没有处理的问题，因为它们不影响主路径，但会影响可维护性：</p>
+<p><strong>缺陷一：续约成功响应里的版本号是写死的。</strong></p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> body = &#123;</span><br><span class="line">  <span class="attr">success</span>: <span class="literal">true</span>,</span><br><span class="line">  <span class="attr">type</span>: <span class="number">1</span>,</span><br><span class="line">  <span class="attr">v</span>: <span class="string">&quot;win|1.14.10&quot;</span>,        <span class="comment">// ← 写死</span></span><br><span class="line">  ...</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>而许可证签发那边是动态读版本号的。两者不一致。</p>
+<p>目前 1.14.x 能过，说明客户端拿这个字段做的比对不严格（或者根本不比）。但如果某个版本开始严格比对 <code>v</code> 字段，这里会先断。</p>
+<p><strong>修法</strong>：把版本号从 <code>process</code> 或 <code>app.getVersion()</code> 动态取。留着的理由是「现在能跑，改它有引入新问题的风险」。</p>
+<p><strong>缺陷二：重打包只支持根目录平铺的 asar。</strong></p>
+<p><code>buildArchive</code> 里这样取条目：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> offsets = files.<span class="title function_">map</span>(<span class="function">(<span class="params">f</span>) =&gt;</span> (&#123;</span><br><span class="line">  <span class="attr">path</span>: f.<span class="property">path</span>,</span><br><span class="line">  <span class="attr">off</span>: <span class="title class_">Number</span>(header.<span class="property">files</span>[<span class="title function_">stripSlash</span>(f.<span class="property">path</span>)].<span class="property">offset</span>),</span><br><span class="line">  <span class="attr">data</span>: f.<span class="property">data</span>,</span><br><span class="line">&#125;));</span><br></pre></td></tr></table></figure>
+
+<p><code>header.files[stripSlash(f.path)]</code> 直接按根级键取。而 <code>readArchive</code> 的 <code>walk</code> 是递归的，会进子目录。</p>
+<p>Typora 的 asar 恰好只有根级条目，所以能用。一旦出现嵌套目录，这里会拿到 <code>undefined</code> 然后崩。</p>
+<p><strong>修法</strong>：写一个和 <code>walk</code> 对称的 <code>setByPath</code>，逐级下行。留着的理由同上——当前目标用不到。</p>
+<p><strong>缺陷三：诊断日志无限增长。</strong></p>
+<p>所有日志都是 <code>appendFileSync</code>，从不轮转：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">fs.<span class="title function_">appendFileSync</span>(<span class="variable constant_">LOG</span>, <span class="string">&quot;[&quot;</span> + <span class="keyword">new</span> <span class="title class_">Date</span>().<span class="title function_">toISOString</span>() + <span class="string">&quot;] &quot;</span> + m + <span class="string">&quot;\n&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>每次启动写十几行，长期使用会累积到几 MB。功能上无害（只是文本文件），但不优雅。</p>
+<p><strong>修法</strong>：启动时检查文件大小，超过 1MB 就重命名或截断。留着的理由是「删掉 <code>%TEMP%\typora_re</code> 就行，成本极低」。</p>
+<p><strong>这三条共性：都是「能用但不够好」的地方，而不是「会出错」的地方。</strong> 记录它们的意义在于：如果将来要接手维护，知道哪些坑已经踩过、哪些是主动留下而不是疏忽。</p>
+<h3 id="8-5-从这件事里带走的通用认知"><a href="#8-5-从这件事里带走的通用认知" class="headerlink" title="8.5 从这件事里带走的通用认知"></a>8.5 从这件事里带走的通用认知</h3><p>最后收一下，这段经历里真正可迁移的部分：</p>
+<p><strong>一、先问「判断依据从哪来」，而不是「怎么绕过判断」。</strong></p>
+<p>每次遇到授权、限流、风控这类问题，第一件事是画流程图：谁在读什么、在哪里判断、判断结果影响什么。绕过判断永远是下策（脆弱、易变），改判断依据才是上策（稳定、少改）。</p>
+<p><strong>二、观测点比事实更容易改变。</strong></p>
+<p>磁盘上的文件是「事实」，读它的动作是「观测」。事实难以同时满足两个矛盾的要求（既是原版又是补丁版），但观测可以。</p>
+<p>这个思路适用范围远超授权：任何「我需要让 A 看到 X，让 B 看到 Y」的场景，都可以在观测层做文章。</p>
+<p><strong>三、伪造的成本和真实性的面积成正比。</strong></p>
+<p>手搓一个 <code>IncomingMessage</code> 要补十几个字段还漏，而「用真实的响应对象、只换 body」几乎零成本。</p>
+<p><strong>所以永远优先考虑「借用真实、只改一处」，而不是「完整重建」</strong>。这条在接口 mock、协议模拟、系统兼容层里全都成立。</p>
+<p><strong>四、挂载点必须幂等，必须有上限，必须能报告失败。</strong></p>
+<p><code>Module._load</code> 会被调几十次，<code>setInterval</code> 要有次数上限，<code>installBrowserHooks</code> 要返回布尔值。这三样缺一个，patch 就会在某个边缘场景变成性能问题或静默失效。</p>
+<p><strong>五、把不可再生的信息固化进产物。</strong></p>
+<p>注入时是唯一能拿到干净原始字节的时刻。错过它就永久丢失。任何「一次性的、不可重新获取的」信息，都必须在能安全拿到的那一刻写进产物，而不是指望运行时能找到。</p>
+<p><strong>六、静默失败是最坏的失败。</strong></p>
+<p>缺失扩展模块要写日志、被挡下来的写入要记下头尾、每项安装都要有一行「installed」。这些日志不占什么成本，但决定了出问题时你是「五分钟定位」还是「一整天猜测」。</p>
+<hr>
+<h2 id="尾声"><a href="#尾声" class="headerlink" title="尾声"></a>尾声</h2><p>写这篇的目的不是留下一个工具，而是留下<strong>一条推理链路</strong>：</p>
+<blockquote>
+<p>一个只带公钥的客户端，凭什么判定自己已被授权？<br>→ 因为它解密后比对字段。<br>→ 谁控制那把公钥，谁就控制谁能签发。<br>→ 那它为什么不自己检查代码？<br>→ 它检查了，但检查发生在我的代码之后。<br>→ 那它为什么不向服务器对账？<br>→ 它对了，但对账走的是我能拦截的网络 API。<br>→ 那怎么把代码安全地塞进去？<br>→ 在原版备份上做，加三道门，失败即停止。</p>
+</blockquote>
+<p>每一环都是「它防了什么 → 它为什么防不住 → 我该在哪一层动手」。这条链路在换一个软件、换一个平台之后依然成立，只需重新填一遍具体值。</p>
+<p>具体的脚本会随版本失效。这条推理方式不会。</p>
+
+                </div>
+                
+                        
+<div class="post-copyright-info-container border-box">
+    <div class="copyright-info-content border-box">
+        <div class="copyright-info-top border-box">
+            <div class="copyright-post-title border-box text-ellipsis">
+                拆一台 Electron 应用的授权体系：Typora 1.14 激活机制剖析
+            </div>
+
+            <div class="copyright-post-link border-box text-ellipsis">
+                2026/01/01/typora-1.14-activation/
+            </div>
+        </div>
+
+        <div class="copyright-info-bottom border-box">
+            <div class="copyright-post-author bottom-item">
+                <div class="type">
+                    作者
+                </div>
+                <div class="content">WxylkxyZz</div>
+            </div>
+
+            <div class="post-time bottom-item">
+                <div class="type">
+                    发布于
+                </div>
+                <div class="content">2026-01-01 00:00</div>
+            </div>
+
+
+            <div class="post-license bottom-item">
+                <div class="type">
+                    许可
+                </div>
+                <div class="content tooltip" data-tooltip-content="CC BY-NC-SA 4.0">
+                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank">
+                        
+                            <i class="fa-brands fa-creative-commons"></i>
+                            <i class="fa-brands fa-creative-commons-by"></i>
+                            <i class="fa-brands fa-creative-commons-nc"></i>
+                            <i class="fa-brands fa-creative-commons-sa"></i>
+                        
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <i class="copyright-bg fa-solid fa-copyright"></i>
+    </div>
+    <div class="copy-copyright-info flex-center tooltip" data-tooltip-content="复制版权信息" data-tooltip-offset-y="-2px">
+        <i class="fa-solid fa-copy"></i>
+    </div>
+</div>
+
+                
+
+                <div class="post-bottom-tags-and-share border-box">
+                    <div>
+                        
+                            <ul class="post-tags-box border-box">
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E9%80%86%E5%90%91/">逆向</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/Electron/">Electron</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/asar/">asar</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E6%8E%88%E6%9D%83%E6%A8%A1%E5%9E%8B/">授权模型</a>
+                                    </li>
+                                
+                                    <li class="tag-item border-box">
+                                        <i class="icon fas fa-hashtag"></i>&nbsp;<a href="/tags/%E7%AC%94%E8%AE%B0/">笔记</a>
+                                    </li>
+                                
+                            </ul>
+                        
+                    </div>
+                    <div>
+                        
+                            <div class="post-share-container border-box">
+    <ul class="share-list-wrap border-box">
+        <li class="qq share-item border-box flex-center tooltip"
+            data-tooltip-content="分享到 QQ"
+        >
+            <i class="fa-brands fa-qq"></i>
+        </li>
+        <li class="wechat share-item border-box flex-center tooltip tooltip-img"
+            data-tooltip-content="分享到微信"
+            data-tooltip-img-tip="微信扫一扫"
+            data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
+        >
+            <i class="fa-brands fa-weixin"></i>
+        </li>
+        <li class="weibo share-item border-box flex-center tooltip"
+            data-tooltip-content="分享到微博"
+        >
+            <i class="fa-brands fa-weibo"></i>
+        </li>
+    </ul>
+</div>
+
+                        
+                    </div>
+                </div>
+
+                
+
+                
+                    <div class="post-nav border-box">
+                        
+                            <div class="prev-post">
+                                <a class="prev"
+                                   rel="prev"
+                                   href="/2026/11/10/pi-agent-telegram-vps/"
+                                   title="1h1g 小机上跑一个常驻 Telegram 的 AI 运维 Agent：Pi Coding Agent 实战"
+                                >
+                                    <span class="left arrow-icon flex-center">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </span>
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">1h1g 小机上跑一个常驻 Telegram 的 AI 运维 Agent：Pi Coding Agent 实战</span>
+                                        <span class="post-nav-item">上一篇</span>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                        
+                            <div class="next-post">
+                                <a class="next"
+                                   rel="next"
+                                   href="/2024/01/15/geetest-js-reverse/"
+                                   title="极验js逆向"
+                                >
+                                    <span class="title flex-center">
+                                        <span class="post-nav-title-item text-ellipsis">极验js逆向</span>
+                                        <span class="post-nav-item">下一篇</span>
+                                    </span>
+                                    <span class="right arrow-icon flex-center">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        
+                    </div>
+                
+
+                
+                    
+
+
+
+
+
+
+                
+            </div>
+        </div>
+
+        
+            <div class="pc-post-toc right-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <!-- use hexo-blog-encrypt -->
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%8B%86%E4%B8%80%E5%8F%B0-Electron-%E5%BA%94%E7%94%A8%E7%9A%84%E6%8E%88%E6%9D%83%E4%BD%93%E7%B3%BB"><span class="nav-number">1.</span> <span class="nav-text">拆一台 Electron 应用的授权体系</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9B%B6%E3%80%81%E5%85%88%E7%AB%8B%E4%B8%80%E4%B8%AA%E6%A1%86%E6%9E%B6"><span class="nav-number">1.1.</span> <span class="nav-text">零、先立一个框架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%B3%E4%BA%8C%E5%85%88%E8%A1%8C%EF%BC%9A%E8%AE%B8%E5%8F%AF%E8%AF%81%E6%98%AF%E6%80%8E%E4%B9%88%E9%AA%8C%E7%9A%84"><span class="nav-number">1.2.</span> <span class="nav-text">一、关二先行：许可证是怎么验的</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E4%B8%80%E4%B8%AA%E5%85%B3%E9%94%AE%E7%9A%84%E6%9E%B6%E6%9E%84%E4%BA%8B%E5%AE%9E%EF%BC%9A%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8F%AA%E6%9C%89%E5%85%AC%E9%92%A5"><span class="nav-number">1.2.1.</span> <span class="nav-text">1.1 一个关键的架构事实：客户端只有公钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-%E8%87%AA%E5%BB%BA%E4%B8%80%E5%AF%B9%E5%AF%86%E9%92%A5"><span class="nav-number">1.2.2.</span> <span class="nav-text">1.2 自建一对密钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-3-%E6%98%8E%E6%96%87%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7"><span class="nav-number">1.2.3.</span> <span class="nav-text">1.3 明文长什么样</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-%E6%8C%87%E7%BA%B9%E7%AE%97%E6%B3%95"><span class="nav-number">1.2.4.</span> <span class="nav-text">1.4 指纹算法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-5-%E9%AA%8C%E7%AD%BE%E6%9B%BF%E6%8D%A2%E7%9A%84%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0"><span class="nav-number">1.2.5.</span> <span class="nav-text">1.5 验签替换的具体实现</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%85%B3%E4%B8%80%EF%BC%9A%E5%AE%8C%E6%95%B4%E6%80%A7%E8%87%AA%E6%A3%80%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E6%94%B9%E6%96%87%E4%BB%B6%E2%80%9D%E8%BF%99%E6%9D%A1%E8%B7%AF%E8%B5%B0%E4%B8%8D%E9%80%9A"><span class="nav-number">1.3.</span> <span class="nav-text">二、关一：完整性自检，以及为什么”改文件”这条路走不通</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-asar-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">1.3.1.</span> <span class="nav-text">2.1 asar 是什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E9%87%8D%E6%89%93%E5%8C%85%E6%97%B6%E5%BF%85%E9%A1%BB%E5%9C%A8%E5%90%8C%E4%B8%80%E4%BA%8B%E5%8A%A1%E9%87%8C%E5%81%9A%E5%AE%8C%E7%9A%84%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="nav-number">1.3.2.</span> <span class="nav-text">2.2 重打包时必须在同一事务里做完的四件事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-%E7%AC%AC%E4%BA%8C%E5%B1%82%E8%87%AA%E6%A3%80%EF%BC%9A%E5%AE%83%E7%9C%9F%E7%9A%84%E4%BC%9A%E5%8E%BB%E8%AF%BB%E8%87%AA%E5%B7%B1"><span class="nav-number">1.3.3.</span> <span class="nav-text">2.3 第二层自检：它真的会去读自己</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-4-fs-%E7%9B%BE"><span class="nav-number">1.3.4.</span> <span class="nav-text">2.4 fs 盾</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%B3%E4%B8%89%EF%BC%9A%E7%BD%91%E7%BB%9C%E7%BB%AD%E7%BA%A6%EF%BC%8C%E4%B8%8E%E3%80%8C%E8%AE%A9%E7%9C%9F%E5%AE%9E%E5%93%8D%E5%BA%94%E8%B5%A2%E4%B8%8B%E6%AF%94%E8%B5%9B%E3%80%8D"><span class="nav-number">1.4.</span> <span class="nav-text">三、关三：网络续约，与「让真实响应赢下比赛」</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-%E5%AE%83%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%92%A4%E6%BF%80%E6%B4%BB"><span class="nav-number">1.4.1.</span> <span class="nav-text">3.1 它为什么会撤激活</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-%E4%B8%89%E6%9D%A1%E5%8F%AF%E9%80%89%E8%B7%AF%E7%BA%BF%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E7%AC%AC%E4%B8%89%E6%9D%A1"><span class="nav-number">1.4.2.</span> <span class="nav-text">3.2 三条可选路线，以及为什么选第三条</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-3-%E4%B8%80%E4%B8%AA%E7%B3%9F%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%9D%E8%AF%95%EF%BC%8C%E5%92%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AE%83%E7%B3%9F"><span class="nav-number">1.4.3.</span> <span class="nav-text">3.3 一个糟的第一次尝试，和为什么它糟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-4-%E6%94%B9%E5%8F%98%E6%80%9D%E8%B7%AF%EF%BC%9A%E8%AE%A9%E7%9C%9F%E5%AE%9E%E7%9A%84%E5%93%8D%E5%BA%94%E8%B5%A2"><span class="nav-number">1.4.4.</span> <span class="nav-text">3.4 改变思路：让真实的响应赢</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-5-%E3%80%8C%E7%AC%AC%E4%B8%80%E5%93%8D%E5%BA%94%E8%80%85%E8%B5%A2%E3%80%8D%E7%9A%84%E7%AB%9E%E4%BA%89%E5%A4%84%E7%90%86"><span class="nav-number">1.4.5.</span> <span class="nav-text">3.5 「第一响应者赢」的竞争处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-6-%E6%96%AD%E7%BD%91%E6%97%B6%E7%9A%84%E5%85%9C%E5%BA%95"><span class="nav-number">1.4.6.</span> <span class="nav-text">3.6 断网时的兜底</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-7-%E6%8C%82%E5%9C%A8%E5%93%AA%E4%B8%80%E5%B1%82"><span class="nav-number">1.4.7.</span> <span class="nav-text">3.7 挂在哪一层</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%8A%8A%E4%BB%A3%E7%A0%81%E5%A1%9E%E8%BF%9B%E5%8E%BB%EF%BC%9A%E6%B3%A8%E5%85%A5%E7%9A%84%E5%B7%A5%E7%A8%8B"><span class="nav-number">1.5.</span> <span class="nav-text">四、把代码塞进去：注入的工程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%94%B9-launch-dist-js"><span class="nav-number">1.5.1.</span> <span class="nav-text">4.1 为什么改 launch.dist.js</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-%E9%94%9A%E7%82%B9%E7%9A%84%E9%80%89%E6%8B%A9%EF%BC%9A-quot-use-strict-quot-%E4%B9%8B%E5%90%8E"><span class="nav-number">1.5.2.</span> <span class="nav-text">4.2 锚点的选择：&quot;use strict&quot;; 之后</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E4%B8%89%E9%81%93%E9%98%B2%E7%BA%BF%EF%BC%8C%E9%98%B2%E6%AD%A2%E3%80%8C%E8%A1%A5%E4%B8%81%E5%A5%97%E8%A1%A5%E4%B8%81%E3%80%8D"><span class="nav-number">1.5.3.</span> <span class="nav-text">4.3 三道防线，防止「补丁套补丁」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-4-%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7%E7%9A%84%E5%85%B3%E9%94%AE%E5%86%B3%E5%AE%9A%EF%BC%9A%E5%8E%9F%E5%A7%8B%E5%AD%97%E8%8A%82%E5%86%85%E8%81%94"><span class="nav-number">1.5.4.</span> <span class="nav-text">4.4 一个可移植性的关键决定：原始字节内联</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-5-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%92%A9%E5%AD%90%E4%BB%A3%E7%A0%81%E5%86%99%E5%9C%A8%E7%A3%81%E7%9B%98%E4%B8%8A%E8%80%8C%E4%B8%8D%E6%98%AF%E5%85%A8%E5%86%85%E8%81%94"><span class="nav-number">1.5.5.</span> <span class="nav-text">4.5 为什么钩子代码写在磁盘上而不是全内联</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E9%82%A3%E4%BA%9B%E3%80%8C%E9%A1%BA%E4%BE%BF%E5%A4%84%E7%90%86%E3%80%8D%E7%9A%84%E7%BB%86%E8%8A%82%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E4%BB%AC%E5%90%84%E8%87%AA%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7"><span class="nav-number">1.6.</span> <span class="nav-text">五、那些「顺便处理」的细节，以及它们各自的重要性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E8%AF%95%E7%94%A8%E6%9C%9F%E6%97%B6%E9%92%9F%EF%BC%9AIDate"><span class="nav-number">1.6.1.</span> <span class="nav-text">5.1 试用期时钟：IDate</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2-%E4%BF%9D%E6%8A%A4%E8%AE%B8%E5%8F%AF%E8%AF%81%E4%B8%8D%E8%A2%AB%E6%B8%85%E7%A9%BA"><span class="nav-number">1.6.2.</span> <span class="nav-text">5.2 保护许可证不被清空</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-3-%E5%8A%A0%E5%9B%BA%EF%BC%9A%E5%8F%AA%E5%85%81%E8%AE%B8%E3%80%8C%E5%83%8F%E7%9C%9F%E7%9A%84%E3%80%8D%E8%AE%B8%E5%8F%AF%E8%AF%81%E5%86%99%E8%BF%9B%E5%8E%BB"><span class="nav-number">1.6.3.</span> <span class="nav-text">5.3 加固：只允许「像真的」许可证写进去</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-4-%E5%BC%B9%E7%AA%97%E6%8A%91%E5%88%B6%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%BF%85%E9%A1%BB%E7%B2%BE%E7%A1%AE%E5%8C%BA%E5%88%86%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="nav-number">1.6.4.</span> <span class="nav-text">5.4 弹窗抑制：一个必须精确区分的地方</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-5-%E6%B0%B4%E5%8D%B0%E6%8B%A6%E6%88%AA"><span class="nav-number">1.6.5.</span> <span class="nav-text">5.5 水印拦截</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-6-%E9%92%A9%E5%AD%90%E7%9A%84%E5%AE%89%E8%A3%85%E6%97%B6%E6%9C%BA%E9%97%AE%E9%A2%98"><span class="nav-number">1.6.6.</span> <span class="nav-text">5.6 钩子的安装时机问题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%85%A8%E6%B5%81%E7%A8%8B%E4%B8%B2%E8%B5%B7%E6%9D%A5"><span class="nav-number">1.7.</span> <span class="nav-text">六、全流程串起来</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-%E5%AE%89%E8%A3%85%E5%BA%8F%E5%88%97"><span class="nav-number">1.7.1.</span> <span class="nav-text">6.1 安装序列</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-2-%E8%BF%90%E8%A1%8C%E6%97%B6%E5%BA%8F%E5%88%97"><span class="nav-number">1.7.2.</span> <span class="nav-text">6.2 运行时序列</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95"><span class="nav-number">1.8.</span> <span class="nav-text">七、验证方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-1-%E5%88%86%E5%B1%82%E9%AA%8C%E8%AF%81%EF%BC%9A%E4%BB%8E%E3%80%8C%E6%96%87%E4%BB%B6%E5%B1%82%E9%9D%A2%E3%80%8D%E5%88%B0%E3%80%8C%E8%A1%8C%E4%B8%BA%E5%B1%82%E9%9D%A2%E3%80%8D"><span class="nav-number">1.8.1.</span> <span class="nav-text">7.1 分层验证：从「文件层面」到「行为层面」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84%E7%9A%84%E4%B8%93%E9%A1%B9%E9%AA%8C%E8%AF%81"><span class="nav-number">1.8.2.</span> <span class="nav-text">7.2 关键路径的专项验证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-3-%E8%A1%8C%E4%B8%BA%E5%B1%82%E9%9D%A2%E7%9A%84%E9%AA%8C%E6%94%B6"><span class="nav-number">1.8.3.</span> <span class="nav-text">7.3 行为层面的验收</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E8%BF%99%E4%B8%AA%E6%96%B9%E6%A1%88%E7%9A%84%E6%80%A7%E8%B4%A8%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E7%9A%84%E8%BE%B9%E7%95%8C"><span class="nav-number">1.9.</span> <span class="nav-text">八、这个方案的性质，以及它的边界</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#8-1-%E5%AE%83%E4%B8%8D%E6%98%AF%E3%80%8C%E7%A0%B4%E8%A7%A3%E5%8A%A0%E5%AF%86%E3%80%8D"><span class="nav-number">1.9.1.</span> <span class="nav-text">8.1 它不是「破解加密」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-2-%E5%AE%83%E6%9C%89%E6%95%88%E7%9A%84%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6"><span class="nav-number">1.9.2.</span> <span class="nav-text">8.2 它有效的前提条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-3-%E5%AE%83%E5%AF%B9%E7%89%88%E6%9C%AC%E5%8F%98%E5%8C%96%E7%9A%84%E8%84%86%E5%BC%B1%E7%82%B9"><span class="nav-number">1.9.3.</span> <span class="nav-text">8.3 它对版本变化的脆弱点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-4-%E5%B7%B2%E7%9F%A5%E7%9A%84%E3%80%81%E6%9C%AA%E4%BF%AE%E7%9A%84%E5%B0%8F%E7%BC%BA%E9%99%B7"><span class="nav-number">1.9.4.</span> <span class="nav-text">8.4 已知的、未修的小缺陷</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-5-%E4%BB%8E%E8%BF%99%E4%BB%B6%E4%BA%8B%E9%87%8C%E5%B8%A6%E8%B5%B0%E7%9A%84%E9%80%9A%E7%94%A8%E8%AE%A4%E7%9F%A5"><span class="nav-number">1.9.5.</span> <span class="nav-text">8.5 从这件事里带走的通用认知</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%BE%E5%A3%B0"><span class="nav-number">1.10.</span> <span class="nav-text">尾声</span></a></li></ol></li></ol>
+    </div>
+</div>
+
+            </div>
+        
+    </div>
+</div>
+
+
+                
+            </div>
+        </div>
+
+        <div class="page-main-content-bottom border-box">
+            
+<footer class="footer border-box">
+    <div class="copyright-info info-item">
+        &copy;&nbsp;<span>2020</span>&nbsp;-&nbsp;2026
+        
+            &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">WxylkxyZz</a>
+        
+    </div>
+
+    <div class="theme-info info-item">
+        由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+    </div>
+
+    
+        
+        <div class="deploy-info info-item">
+            
+                <a target="_blank" rel="nofollow" href="https://github.com/WxylkxyZz">
+            
+            本站由 <span class="tooltip" data-tooltip-content="GitHub Pages"><img src="/images/brands/github.png"></span> 提供部署服务
+            
+                </a>
+            
+        </div>
+    
+
+    
+        <div class="count-info info-item">
+            
+                <span class="count-item border-box word">
+                    <span class="item-type border-box">总字数</span>
+                    <span class="item-value border-box word">67.4k</span>
+                </span>
+            
+
+            
+                <span class="count-item border-box uv">
+                    <span class="item-type border-box">访客数</span>
+                    <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
+                </span>
+            
+
+            
+                <span class="count-item border-box pv">
+                    <span class="item-type border-box">访问量</span>
+                    <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
+                </span>
+            
+        </div>
+    
+
+    
+</footer>
+
+        </div>
+    </div>
+
+    <!-- post tools -->
+    
+        <div class="post-tools right-toc">
+            <div class="post-tools-container border-box">
+    <ul class="tools-list border-box">
+        <!-- PC TOC show toggle -->
+        
+            <li class="tools-item flex-center toggle-show-toc">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        <!-- PC go comment -->
+        
+
+        <!-- PC full screen -->
+        <li class="tools-item flex-center full-screen">
+            <i class="fa-solid fa-expand"></i>
+        </li>
+    </ul>
+</div>
+
+        </div>
+    
+
+    <!-- side tools -->
+    <div class="side-tools">
+        <div class="side-tools-container border-box ">
+    <ul class="side-tools-list side-tools-show-handle border-box">
+        <li class="tools-item tool-font-adjust-plus flex-center">
+            <i class="fas fa-search-plus"></i>
+        </li>
+
+        <li class="tools-item tool-font-adjust-minus flex-center">
+            <i class="fas fa-search-minus"></i>
+        </li>
+
+        <li class="tools-item tool-toggle-theme-mode flex-center">
+            <i class="fas fa-moon"></i>
+        </li>
+
+        <!-- rss -->
+        
+
+        <li class="tools-item tool-scroll-to-bottom flex-center">
+            <i class="fas fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="exposed-tools-list border-box">
+        
+            <li class="tools-item toggle-show-toc-tablet flex-center">
+                <i class="fas fa-list"></i>
+            </li>
+        
+
+        
+
+        <li class="tools-item tool-toggle-show flex-center">
+            <i class="fas fa-cog fa-spin"></i>
+        </li>
+
+        <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+            <i class="arrow fas fa-arrow-up"></i>
+            <span class="percent"></span>
+        </li>
+    </ul>
+</div>
+
+    </div>
+
+    <!-- image mask -->
+    <div class="zoom-in-image-mask">
+    <img class="zoom-in-image">
+</div>
+
+
+    <!-- local search -->
+    
+        <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+          <span class="search-input-field-pre">
+            <i class="fas fa-keyboard"></i>
+          </span>
+            <div class="search-input-container">
+                <input autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="off"
+                       placeholder="搜索..."
+                       spellcheck="false"
+                       type="search"
+                       class="search-input"
+                >
+            </div>
+            <span class="close-popup-btn">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div id="search-result">
+            <div id="no-result">
+                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+    <!-- tablet toc -->
+    
+        <div class="tablet-post-toc-mask">
+            <div class="tablet-post-toc">
+                <div class="post-toc-wrap border-box">
+    <div class="post-toc border-box">
+        <!-- use hexo-blog-encrypt -->
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%8B%86%E4%B8%80%E5%8F%B0-Electron-%E5%BA%94%E7%94%A8%E7%9A%84%E6%8E%88%E6%9D%83%E4%BD%93%E7%B3%BB"><span class="nav-number">1.</span> <span class="nav-text">拆一台 Electron 应用的授权体系</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9B%B6%E3%80%81%E5%85%88%E7%AB%8B%E4%B8%80%E4%B8%AA%E6%A1%86%E6%9E%B6"><span class="nav-number">1.1.</span> <span class="nav-text">零、先立一个框架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%B3%E4%BA%8C%E5%85%88%E8%A1%8C%EF%BC%9A%E8%AE%B8%E5%8F%AF%E8%AF%81%E6%98%AF%E6%80%8E%E4%B9%88%E9%AA%8C%E7%9A%84"><span class="nav-number">1.2.</span> <span class="nav-text">一、关二先行：许可证是怎么验的</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E4%B8%80%E4%B8%AA%E5%85%B3%E9%94%AE%E7%9A%84%E6%9E%B6%E6%9E%84%E4%BA%8B%E5%AE%9E%EF%BC%9A%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%8F%AA%E6%9C%89%E5%85%AC%E9%92%A5"><span class="nav-number">1.2.1.</span> <span class="nav-text">1.1 一个关键的架构事实：客户端只有公钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-%E8%87%AA%E5%BB%BA%E4%B8%80%E5%AF%B9%E5%AF%86%E9%92%A5"><span class="nav-number">1.2.2.</span> <span class="nav-text">1.2 自建一对密钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-3-%E6%98%8E%E6%96%87%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7"><span class="nav-number">1.2.3.</span> <span class="nav-text">1.3 明文长什么样</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-%E6%8C%87%E7%BA%B9%E7%AE%97%E6%B3%95"><span class="nav-number">1.2.4.</span> <span class="nav-text">1.4 指纹算法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-5-%E9%AA%8C%E7%AD%BE%E6%9B%BF%E6%8D%A2%E7%9A%84%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0"><span class="nav-number">1.2.5.</span> <span class="nav-text">1.5 验签替换的具体实现</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%85%B3%E4%B8%80%EF%BC%9A%E5%AE%8C%E6%95%B4%E6%80%A7%E8%87%AA%E6%A3%80%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E6%94%B9%E6%96%87%E4%BB%B6%E2%80%9D%E8%BF%99%E6%9D%A1%E8%B7%AF%E8%B5%B0%E4%B8%8D%E9%80%9A"><span class="nav-number">1.3.</span> <span class="nav-text">二、关一：完整性自检，以及为什么”改文件”这条路走不通</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-asar-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">1.3.1.</span> <span class="nav-text">2.1 asar 是什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E9%87%8D%E6%89%93%E5%8C%85%E6%97%B6%E5%BF%85%E9%A1%BB%E5%9C%A8%E5%90%8C%E4%B8%80%E4%BA%8B%E5%8A%A1%E9%87%8C%E5%81%9A%E5%AE%8C%E7%9A%84%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="nav-number">1.3.2.</span> <span class="nav-text">2.2 重打包时必须在同一事务里做完的四件事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-%E7%AC%AC%E4%BA%8C%E5%B1%82%E8%87%AA%E6%A3%80%EF%BC%9A%E5%AE%83%E7%9C%9F%E7%9A%84%E4%BC%9A%E5%8E%BB%E8%AF%BB%E8%87%AA%E5%B7%B1"><span class="nav-number">1.3.3.</span> <span class="nav-text">2.3 第二层自检：它真的会去读自己</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-4-fs-%E7%9B%BE"><span class="nav-number">1.3.4.</span> <span class="nav-text">2.4 fs 盾</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%B3%E4%B8%89%EF%BC%9A%E7%BD%91%E7%BB%9C%E7%BB%AD%E7%BA%A6%EF%BC%8C%E4%B8%8E%E3%80%8C%E8%AE%A9%E7%9C%9F%E5%AE%9E%E5%93%8D%E5%BA%94%E8%B5%A2%E4%B8%8B%E6%AF%94%E8%B5%9B%E3%80%8D"><span class="nav-number">1.4.</span> <span class="nav-text">三、关三：网络续约，与「让真实响应赢下比赛」</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-%E5%AE%83%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%92%A4%E6%BF%80%E6%B4%BB"><span class="nav-number">1.4.1.</span> <span class="nav-text">3.1 它为什么会撤激活</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-%E4%B8%89%E6%9D%A1%E5%8F%AF%E9%80%89%E8%B7%AF%E7%BA%BF%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E7%AC%AC%E4%B8%89%E6%9D%A1"><span class="nav-number">1.4.2.</span> <span class="nav-text">3.2 三条可选路线，以及为什么选第三条</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-3-%E4%B8%80%E4%B8%AA%E7%B3%9F%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B0%9D%E8%AF%95%EF%BC%8C%E5%92%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AE%83%E7%B3%9F"><span class="nav-number">1.4.3.</span> <span class="nav-text">3.3 一个糟的第一次尝试，和为什么它糟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-4-%E6%94%B9%E5%8F%98%E6%80%9D%E8%B7%AF%EF%BC%9A%E8%AE%A9%E7%9C%9F%E5%AE%9E%E7%9A%84%E5%93%8D%E5%BA%94%E8%B5%A2"><span class="nav-number">1.4.4.</span> <span class="nav-text">3.4 改变思路：让真实的响应赢</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-5-%E3%80%8C%E7%AC%AC%E4%B8%80%E5%93%8D%E5%BA%94%E8%80%85%E8%B5%A2%E3%80%8D%E7%9A%84%E7%AB%9E%E4%BA%89%E5%A4%84%E7%90%86"><span class="nav-number">1.4.5.</span> <span class="nav-text">3.5 「第一响应者赢」的竞争处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-6-%E6%96%AD%E7%BD%91%E6%97%B6%E7%9A%84%E5%85%9C%E5%BA%95"><span class="nav-number">1.4.6.</span> <span class="nav-text">3.6 断网时的兜底</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-7-%E6%8C%82%E5%9C%A8%E5%93%AA%E4%B8%80%E5%B1%82"><span class="nav-number">1.4.7.</span> <span class="nav-text">3.7 挂在哪一层</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%8A%8A%E4%BB%A3%E7%A0%81%E5%A1%9E%E8%BF%9B%E5%8E%BB%EF%BC%9A%E6%B3%A8%E5%85%A5%E7%9A%84%E5%B7%A5%E7%A8%8B"><span class="nav-number">1.5.</span> <span class="nav-text">四、把代码塞进去：注入的工程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%94%B9-launch-dist-js"><span class="nav-number">1.5.1.</span> <span class="nav-text">4.1 为什么改 launch.dist.js</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-%E9%94%9A%E7%82%B9%E7%9A%84%E9%80%89%E6%8B%A9%EF%BC%9A-quot-use-strict-quot-%E4%B9%8B%E5%90%8E"><span class="nav-number">1.5.2.</span> <span class="nav-text">4.2 锚点的选择：&quot;use strict&quot;; 之后</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E4%B8%89%E9%81%93%E9%98%B2%E7%BA%BF%EF%BC%8C%E9%98%B2%E6%AD%A2%E3%80%8C%E8%A1%A5%E4%B8%81%E5%A5%97%E8%A1%A5%E4%B8%81%E3%80%8D"><span class="nav-number">1.5.3.</span> <span class="nav-text">4.3 三道防线，防止「补丁套补丁」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-4-%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%A7%BB%E6%A4%8D%E6%80%A7%E7%9A%84%E5%85%B3%E9%94%AE%E5%86%B3%E5%AE%9A%EF%BC%9A%E5%8E%9F%E5%A7%8B%E5%AD%97%E8%8A%82%E5%86%85%E8%81%94"><span class="nav-number">1.5.4.</span> <span class="nav-text">4.4 一个可移植性的关键决定：原始字节内联</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-5-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%92%A9%E5%AD%90%E4%BB%A3%E7%A0%81%E5%86%99%E5%9C%A8%E7%A3%81%E7%9B%98%E4%B8%8A%E8%80%8C%E4%B8%8D%E6%98%AF%E5%85%A8%E5%86%85%E8%81%94"><span class="nav-number">1.5.5.</span> <span class="nav-text">4.5 为什么钩子代码写在磁盘上而不是全内联</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E9%82%A3%E4%BA%9B%E3%80%8C%E9%A1%BA%E4%BE%BF%E5%A4%84%E7%90%86%E3%80%8D%E7%9A%84%E7%BB%86%E8%8A%82%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E4%BB%AC%E5%90%84%E8%87%AA%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7"><span class="nav-number">1.6.</span> <span class="nav-text">五、那些「顺便处理」的细节，以及它们各自的重要性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E8%AF%95%E7%94%A8%E6%9C%9F%E6%97%B6%E9%92%9F%EF%BC%9AIDate"><span class="nav-number">1.6.1.</span> <span class="nav-text">5.1 试用期时钟：IDate</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2-%E4%BF%9D%E6%8A%A4%E8%AE%B8%E5%8F%AF%E8%AF%81%E4%B8%8D%E8%A2%AB%E6%B8%85%E7%A9%BA"><span class="nav-number">1.6.2.</span> <span class="nav-text">5.2 保护许可证不被清空</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-3-%E5%8A%A0%E5%9B%BA%EF%BC%9A%E5%8F%AA%E5%85%81%E8%AE%B8%E3%80%8C%E5%83%8F%E7%9C%9F%E7%9A%84%E3%80%8D%E8%AE%B8%E5%8F%AF%E8%AF%81%E5%86%99%E8%BF%9B%E5%8E%BB"><span class="nav-number">1.6.3.</span> <span class="nav-text">5.3 加固：只允许「像真的」许可证写进去</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-4-%E5%BC%B9%E7%AA%97%E6%8A%91%E5%88%B6%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%BF%85%E9%A1%BB%E7%B2%BE%E7%A1%AE%E5%8C%BA%E5%88%86%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="nav-number">1.6.4.</span> <span class="nav-text">5.4 弹窗抑制：一个必须精确区分的地方</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-5-%E6%B0%B4%E5%8D%B0%E6%8B%A6%E6%88%AA"><span class="nav-number">1.6.5.</span> <span class="nav-text">5.5 水印拦截</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-6-%E9%92%A9%E5%AD%90%E7%9A%84%E5%AE%89%E8%A3%85%E6%97%B6%E6%9C%BA%E9%97%AE%E9%A2%98"><span class="nav-number">1.6.6.</span> <span class="nav-text">5.6 钩子的安装时机问题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%85%A8%E6%B5%81%E7%A8%8B%E4%B8%B2%E8%B5%B7%E6%9D%A5"><span class="nav-number">1.7.</span> <span class="nav-text">六、全流程串起来</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-%E5%AE%89%E8%A3%85%E5%BA%8F%E5%88%97"><span class="nav-number">1.7.1.</span> <span class="nav-text">6.1 安装序列</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-2-%E8%BF%90%E8%A1%8C%E6%97%B6%E5%BA%8F%E5%88%97"><span class="nav-number">1.7.2.</span> <span class="nav-text">6.2 运行时序列</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95"><span class="nav-number">1.8.</span> <span class="nav-text">七、验证方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-1-%E5%88%86%E5%B1%82%E9%AA%8C%E8%AF%81%EF%BC%9A%E4%BB%8E%E3%80%8C%E6%96%87%E4%BB%B6%E5%B1%82%E9%9D%A2%E3%80%8D%E5%88%B0%E3%80%8C%E8%A1%8C%E4%B8%BA%E5%B1%82%E9%9D%A2%E3%80%8D"><span class="nav-number">1.8.1.</span> <span class="nav-text">7.1 分层验证：从「文件层面」到「行为层面」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84%E7%9A%84%E4%B8%93%E9%A1%B9%E9%AA%8C%E8%AF%81"><span class="nav-number">1.8.2.</span> <span class="nav-text">7.2 关键路径的专项验证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-3-%E8%A1%8C%E4%B8%BA%E5%B1%82%E9%9D%A2%E7%9A%84%E9%AA%8C%E6%94%B6"><span class="nav-number">1.8.3.</span> <span class="nav-text">7.3 行为层面的验收</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E8%BF%99%E4%B8%AA%E6%96%B9%E6%A1%88%E7%9A%84%E6%80%A7%E8%B4%A8%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E7%9A%84%E8%BE%B9%E7%95%8C"><span class="nav-number">1.9.</span> <span class="nav-text">八、这个方案的性质，以及它的边界</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#8-1-%E5%AE%83%E4%B8%8D%E6%98%AF%E3%80%8C%E7%A0%B4%E8%A7%A3%E5%8A%A0%E5%AF%86%E3%80%8D"><span class="nav-number">1.9.1.</span> <span class="nav-text">8.1 它不是「破解加密」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-2-%E5%AE%83%E6%9C%89%E6%95%88%E7%9A%84%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6"><span class="nav-number">1.9.2.</span> <span class="nav-text">8.2 它有效的前提条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-3-%E5%AE%83%E5%AF%B9%E7%89%88%E6%9C%AC%E5%8F%98%E5%8C%96%E7%9A%84%E8%84%86%E5%BC%B1%E7%82%B9"><span class="nav-number">1.9.3.</span> <span class="nav-text">8.3 它对版本变化的脆弱点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-4-%E5%B7%B2%E7%9F%A5%E7%9A%84%E3%80%81%E6%9C%AA%E4%BF%AE%E7%9A%84%E5%B0%8F%E7%BC%BA%E9%99%B7"><span class="nav-number">1.9.4.</span> <span class="nav-text">8.4 已知的、未修的小缺陷</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-5-%E4%BB%8E%E8%BF%99%E4%BB%B6%E4%BA%8B%E9%87%8C%E5%B8%A6%E8%B5%B0%E7%9A%84%E9%80%9A%E7%94%A8%E8%AE%A4%E7%9F%A5"><span class="nav-number">1.9.5.</span> <span class="nav-text">8.5 从这件事里带走的通用认知</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%BE%E5%A3%B0"><span class="nav-number">1.10.</span> <span class="nav-text">尾声</span></a></li></ol></li></ol>
+    </div>
+</div>
+
+            </div>
+        </div>
+    
+</main>
+
+
+
+<!-- common -->
+<script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/utils.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/header-shrink.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/back2top.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/toggle-theme.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/code-block.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/main.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/libs/anime.min.js"></script>
+
+<!-- local-search -->
+
+    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/local-search.js"></script>
+
+
+<!-- lazyload -->
+
+    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/lazyload.js"></script>
+
+
+<div class="pjax">
+    
+        <!-- post-helper -->
+        <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/post/post-helper.js"></script>
+
+        <!-- toc -->
+        
+            <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/post/toc.js"></script>
+        
+
+        <!-- copyright-info -->
+        
+            <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/post/copyright-info.js"></script>
+        
+
+        <!-- share -->
+        
+            <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/post/share.js"></script>
+        
+    
+
+    <!-- categories page -->
+    
+
+    <!-- links page -->
+    
+
+    <!-- photos page -->
+    
+
+    <!-- tools page -->
+    
+</div>
+
+<!-- mermaid -->
+
+
+<!-- pjax -->
+
+    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/libs/pjax.min.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        window.pjax = new Pjax({
+            selectors: [
+                'head title',
+                '.page-container',
+                '.pjax'
+            ],
+            history: true,
+            debug: false,
+            cacheBust: false,
+            timeout: 0,
+            analytics: false,
+            currentUrlFullReload: false,
+            scrollRestoration: false,
+        });
+
+        document.addEventListener('pjax:send', () => {
+            KEEP.utils.pjaxProgressBarStart()
+        });
+
+        document.addEventListener('pjax:complete', () => {
+            KEEP.utils.pjaxProgressBarEnd()
+            window.pjax.executeScripts(document.querySelectorAll('script[data-pjax], .pjax script'))
+            KEEP.initExecute()
+        });
+    });
+</script>
+
+
+
+
+    
+        
+    
+        
+            
+<script class="custom-inject-js" src="/js/custom-1.js" data-pjax></script>
+
+        
+    
+
+</body>
+</html>
