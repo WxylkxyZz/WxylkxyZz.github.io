@@ -56,6 +56,12 @@ t3 auth pairing create --base-url https://t3-wsl.example.com --ttl 1h --label mu
 
 FRP 的 TCP 隧道不加密，配对凭据、Cookie、终端输出明文过公网。Cloudflare Tunnel 给 HTTPS 域名，指向已有的 `127.0.0.1:3774` 即可，不感知 WSL IP。临时验证用 `cloudflared tunnel --url http://127.0.0.1:3774`，长期用命名隧道绑自己的域名，凭据 JSON 别进 Git。
 
+## 坑五：计划任务别闪窗、别用 BootTrigger
+
+`powershell.exe -WindowStyle Hidden` 仍会闪黑框：控制台先创建再隐藏。改用无控制台的 `wscript.exe` + VBS，`WScript.Shell.Run(..., 0, True)` 窗口模式 0，计划任务动作 `wscript.exe //B //NoLogo run-hidden.vbs`。
+
+自启动也别用 BootTrigger：WSL 发行版按 Windows 用户注册，SYSTEM 会话看不到。用 LogonTrigger 登录后跑一次，再加每分钟重复触发，`StartWhenAvailable` 防错过；frpc 注册服务 Automatic。T3 本身也要有登录启动项，否则只同步了 portproxy，后端没起照样连不上。
+
 ## 验证顺序
 
 先 Windows 本地 curl 3774，响应 Cookie 带 `t3_session_3774` 才说明到了 WSL 那个；再确认 3773 仍是 `t3_session_3773` 没被覆盖；然后公网测 17774；最后看计划任务 `LastTaskResult` 为 0、portproxy 目标 IP 与 WSL eth0 一致。
