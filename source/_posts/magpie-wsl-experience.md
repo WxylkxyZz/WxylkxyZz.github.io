@@ -407,3 +407,188 @@ Git Bash 下 `/mnt/d/...` 会被改写成 `D:/Software/Git/mnt/...`。所有跨 
 2. **先确认报错是谁产生的**。`Complexity` 那个错查了很久，最后靠搜二进制字符串为 0 才确认它压根不在本地——早做这一步能省掉大半天。
 
 如果你也在做类似的事（Desktop 远程会话 + 本地网关 + WSL），希望这九层能帮你少走几层。
+
+---
+
+## 附：桥接服务脚本
+
+最后把常驻桥接服务的脚本贴出来。思路是：WSL 侧监听 `127.0.0.1:3425`，每来一条连接就拉起一个 Windows 侧 worker 进程，用 stdio 管道把流量转到 Windows 的 `[::1]:3425`。端口从 Magpie 的 settings.json 里读（Magpie 端口被占时会挪，Desktop 又把网关地址写死，所以桥必须跟上当前端口）；连接上限放到 64，因为 Claude Code 会同时开多条 keep-alive 连接，上限太小会饿死新请求；单方向字节上限 16 MiB、IO 超时 300 秒、连接超时 900 秒，关机时给 30 秒优雅退出。
+
+```python
+"""Persistent, bounded WSL-to-Windows IPv6 loopback bridge for systemd."""
+
+import asyncio
+import contextlib
+import json
+import os
+import signal
+
+
+LISTEN_HOST = "127.0.0.1"
+
+# Desktop pins its gateway URL to whatever port Magpie reports, and Magpie moves
+# when that port is taken (e.g. by Windows wslrelay for a WSL listener). The
+# bridge therefore has to listen on Magpie's current port, discovered at start.
+MAGPIE_SETTINGS = "/mnt/c/Users/admin/.config/magpie/settings.json"
+
+
+def magpie_port(default=3425):
+    try:
+        with open(MAGPIE_SETTINGS, "r", encoding="utf-8") as handle:
+            value = json.load(handle).get("port")
+        port = int(value)
+        if 1 <= port <= 65535:
+            return port
+    except (OSError, ValueError, TypeError):
+        pass
+    return default
+
+
+LISTEN_PORT = int(os.environ.get("BRIDGE_LISTEN_PORT") or magpie_port())
+
+
+WINDOWS_PYTHON = "/mnt/d/Software/Python/python.exe"
+WINDOWS_WORKER = r"D:\Claude\SNAP\tools\windows-loopback-pipe-ipv6-long-retest.py"
+# Claude Code keeps several keep-alive connections open at once, so a small cap
+# starves new requests. Raise it and never count rejected attempts.
+MAX_CONNECTIONS = 64
+MAX_BYTES_PER_DIRECTION = 16 * 1024 * 1024
+IO_TIMEOUT = 300
+CONNECTION_TIMEOUT = 900
+SHUTDOWN_GRACE = 30
+
+
+async def main():
+    clients = set()
+    children = set()
+    counts = {
+        "accepted": 0,
+        "workers_started": 0,
+        "worker_start_failed": 0,
+        "connections_completed": 0,
+        "connections_aborted": 0,
+        "connections_rejected": 0,
+    }
+    stopping = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        loop.add_signal_handler(sig, stopping.set)
+
+    async def pump(reader, writer, counter):
+        try:
+            while True:
+                block = await asyncio.wait_for(reader.read(65536), timeout=IO_TIMEOUT)
+                if not block:
+                    break
+                counter[0] += len(block)
+                if counter[0] > MAX_BYTES_PER_DIRECTION:
+                    raise RuntimeError("per-direction byte limit exceeded")
+                writer.write(block)
+                await writer.drain()
+        finally:
+            if writer.can_write_eof():
+                with contextlib.suppress(ConnectionError, OSError):
+                    writer.write_eof()
+
+    async def handle(reader, writer):
+        task = asyncio.current_task()
+        clients.add(task)
+        counts["accepted"] += 1
+        process = None
+        pumps = []
+        try:
+            if len(clients) > MAX_CONNECTIONS:
+                writer.close()
+                with contextlib.suppress(ConnectionError, OSError):
+                    await writer.wait_closed()
+                counts["connections_rejected"] += 1
+                return
+
+            try:
+                process = await asyncio.create_subprocess_exec(
+                    WINDOWS_PYTHON,
+                    "-I",
+                    WINDOWS_WORKER,
+                    "--diagnostic",
+                    stdin=asyncio.subprocess.PIPE,
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.PIPE,
+                )
+            except OSError as error:
+                counts["worker_start_failed"] += 1
+                print(
+                    f"BRIDGE_WORKER_START_ERROR errno={error.errno} "
+                    f"detail={error} interop_env={os.environ.get('WSL_INTEROP')!r}",
+                    flush=True,
+                )
+                return
+            children.add(process)
+            counts["workers_started"] += 1
+            upload_count = [0]
+            download_count = [0]
+            pumps = [
+                asyncio.create_task(pump(reader, process.stdin, upload_count)),
+                asyncio.create_task(pump(process.stdout, writer, download_count)),
+            ]
+            await asyncio.wait_for(asyncio.gather(*pumps), timeout=CONNECTION_TIMEOUT)
+            counts["connections_completed"] += 1
+        except (asyncio.TimeoutError, ConnectionError, OSError, RuntimeError):
+            counts["connections_aborted"] += 1
+        finally:
+            for pending in pumps:
+                pending.cancel()
+            await asyncio.gather(*pumps, return_exceptions=True)
+            writer.close()
+            with contextlib.suppress(ConnectionError, OSError):
+                await writer.wait_closed()
+            if process is not None:
+                if process.stdin is not None:
+                    process.stdin.close()
+                try:
+                    await asyncio.wait_for(process.wait(), timeout=5)
+                except asyncio.TimeoutError:
+                    with contextlib.suppress(ProcessLookupError):
+                        process.kill()
+                    await process.wait()
+                if process.stderr is not None:
+                    stderr = await process.stderr.read()
+                    for line in stderr.decode(errors="replace").splitlines():
+                        if line.startswith(("PIPE_", "WINDOWS_")):
+                            print(line, flush=True)
+                children.discard(process)
+            clients.discard(task)
+
+    server = await asyncio.start_server(handle, LISTEN_HOST, LISTEN_PORT, limit=65536)
+    print(
+        f"WSL_IPV6_SERVICE_READY WSL {LISTEN_HOST}:{LISTEN_PORT} -> "
+        f"Windows stdio -> Windows [::1]:{LISTEN_PORT}",
+        flush=True,
+    )
+    await stopping.wait()
+
+    server.close()
+    await server.wait_closed()
+    active = list(clients)
+    if active:
+        try:
+            await asyncio.wait_for(
+                asyncio.gather(*active, return_exceptions=True),
+                timeout=SHUTDOWN_GRACE,
+            )
+        except asyncio.TimeoutError:
+            for task in active:
+                task.cancel()
+            await asyncio.gather(*active, return_exceptions=True)
+    for process in list(children):
+        with contextlib.suppress(ProcessLookupError):
+            process.kill()
+    print(
+        f"WSL_IPV6_SERVICE_STOPPED counts={counts} "
+        f"remaining_children={len(children)}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
