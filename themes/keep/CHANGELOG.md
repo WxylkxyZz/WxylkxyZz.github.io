@@ -1,5 +1,259 @@
 # Changelog
 
+## [4.5.0](https://github.com/XPoet/hexo-theme-keep/compare/v4.4.1...v4.5.0) (2026-11-19)
+
+
+### 🌟 Features
+
+* **head:** generate page meta tags with open_graph ([745c0ae](https://github.com/XPoet/hexo-theme-keep/commit/745c0ae1dff96ba692d6a9dbd036940153e60b9c))
+* **tools:** add tooltips for truncated card text ([b0e36ef](https://github.com/XPoet/hexo-theme-keep/commit/b0e36ef8c2181c6d392788c73c81006a508c3b85))
+
+
+### 🐞 Bug Fixes
+
+* fixed failure of the post.word_count.word and post.word_count.min2read configuration items ([f3821f4](https://github.com/XPoet/hexo-theme-keep/commit/f3821f46e395eb2837b14e95a365cceaa735b2f0))
+
+
+### 💄 Improvement UI
+
+* **home:** replace announcement icon with a breathing dot ([87127c2](https://github.com/XPoet/hexo-theme-keep/commit/87127c2dacfdeb21a91b0d7fea94dfdb1986520d))
+* **paginator:** match navigation buttons to side tools ([a66a5ae](https://github.com/XPoet/hexo-theme-keep/commit/a66a5ae6e2c20bcf6b3653dd7c72cc76525e1a1e))
+
+## [4.4.1](https://github.com/XPoet/hexo-theme-keep/compare/v4.4.0...v4.4.1) (2026-10-28)
+
+
+### 🎯 CI
+
+* fix npm release workflow ([dcdcda1](https://github.com/XPoet/hexo-theme-keep/commit/dcdcda16a63a3ae1ba3f8e62cfa08ee59b0ab45f))
+
+## [4.4.0](https://github.com/XPoet/hexo-theme-keep/compare/v4.3.0...v4.4.0) (2026-10-28)
+
+
+### 🌟 Features
+
+* add simplified and traditional Chinese toggle ([7adc7c4](https://github.com/XPoet/hexo-theme-keep/commit/7adc7c42c0b920103f42a9cebcab42c64497f2d7))
+* built-in post word count ([ef51238](https://github.com/XPoet/hexo-theme-keep/commit/ef5123803b1a2f3503cbc403d1e7120d354783f7))
+
+
+### 🐞 Bug Fixes
+
+* **cdn:** support path format for custom cdn provider via custom.type ([a00aad7](https://github.com/XPoet/hexo-theme-keep/commit/a00aad78c55a7798198a786945ab49a8e06c39f8)), closes [#407](https://github.com/XPoet/hexo-theme-keep/issues/407)
+* support post asset folders for cover images ([463cbaa](https://github.com/XPoet/hexo-theme-keep/commit/463cbaa120b1670a8d02eff96bd33f88fe0e10f9))
+
+
+### 🎨 Styling
+
+* photos page support display name ([aeb60c1](https://github.com/XPoet/hexo-theme-keep/commit/aeb60c12bcbfc1b633f1e00ec770c683233cf02e))
+* pin navigation bar on tools page ([4d53534](https://github.com/XPoet/hexo-theme-keep/commit/4d535347c178dc8fc73eac36ccf6c107fa2670f1))
+
+
+### 🍭 Code Refactoring
+
+* generate WeChat share QR codes locally ([15da9b6](https://github.com/XPoet/hexo-theme-keep/commit/15da9b63f6ff4a65a0bacf409eff9499f40e227e))
+
+
+### 🎯 CI
+
+* update .github/workflows/release.yml ([f8d568a](https://github.com/XPoet/hexo-theme-keep/commit/f8d568a555c41deed1f6ae8d86c0e4eb52aba444))
+
+
+### 💄 Improvement UI
+
+* improve home post cards with cover titles ([6ae2dd4](https://github.com/XPoet/hexo-theme-keep/commit/6ae2dd4ee796e0aa990c619eba7a314f27fb00f0))
+
+
+### 🚦 Chore
+
+* add AGENTS.md ([c86fe3d](https://github.com/XPoet/hexo-theme-keep/commit/c86fe3de45e1b69e5c3781a6989e347d04860032))
+* cover settings are compatible with the `cover` field ([3d4aef8](https://github.com/XPoet/hexo-theme-keep/commit/3d4aef89e3ed5dd30a2c10282b15038b6376529f))
+* **ejs:** add formatting and lint tooling ([2ce7b22](https://github.com/XPoet/hexo-theme-keep/commit/2ce7b220feb4d6d89829e3a938a06bb8a18b0dba))
+* update AGENTS.md ([80d7770](https://github.com/XPoet/hexo-theme-keep/commit/80d7770b362abe58ae1a43284f77efebf83d4780))
+* update comment plugin configuration settings ([a5ec539](https://github.com/XPoet/hexo-theme-keep/commit/a5ec539d04ae7dc7bf59373e9d7a9dc29dc69cee))
+
+## [4.3.0](https://github.com/XPoet/hexo-theme-keep/compare/v4.2.5...v4.3.0) (2026-06-11)
+
+
+### 🌟 Features
+
+* add custom cdn configuration ([#380](https://github.com/XPoet/hexo-theme-keep/issues/380)) ([96a39c2](https://github.com/XPoet/hexo-theme-keep/commit/96a39c26c46cacccb93517db9cc884aa0dd740db))
+* add custom tag timeline ([07a1d98](https://github.com/XPoet/hexo-theme-keep/commit/07a1d98bca594381bbd8ba813f5030e04d639f08))
+* built-in search data generation function, no longer dependent on Hexo plugin ([#385](https://github.com/XPoet/hexo-theme-keep/issues/385)) ([59b4c89](https://github.com/XPoet/hexo-theme-keep/commit/59b4c89f3cdc25079f29c760179bf022fbbc5afa))
+* optimize toggle theme logic ([bd29980](https://github.com/XPoet/hexo-theme-keep/commit/bd299803fa12e3fac9c8feb74c55909e6e891b6a))
+
+
+### 🐞 Bug Fixes
+
+* fix copyright script logic ([7b29304](https://github.com/XPoet/hexo-theme-keep/commit/7b29304174c74d4e32d50db75fd5d892edecd04c))
+* fix scren flash when load ([27f35be](https://github.com/XPoet/hexo-theme-keep/commit/27f35be75bb0c2adf516519e8b280a59e3f4fcd2))
+* Fix the low visibility of addition and deletion highlights in the default highlight theme ([a1280ee](https://github.com/XPoet/hexo-theme-keep/commit/a1280ee9bdad6b04b4d24dbb1bdeb01ce4d67733))
+* fixed the issue of abnormal display of the code element in the header ([#388](https://github.com/XPoet/hexo-theme-keep/issues/388)) ([d737858](https://github.com/XPoet/hexo-theme-keep/commit/d7378587c96e0c52089041cbc84e731abd927455))
+* **head.ejs:** fix screen flash when loading ([727dbf2](https://github.com/XPoet/hexo-theme-keep/commit/727dbf23b97490b75a415d184dabf9aa6303b061))
+
+
+### 🎨 Styling
+
+* add author badge text color variable ([426a8f2](https://github.com/XPoet/hexo-theme-keep/commit/426a8f28026926503d62defd12c77b3f180aeca1))
+
+
+### 🛠 Performance Improvements
+
+* disable pjax in Google translate service ([#384](https://github.com/XPoet/hexo-theme-keep/issues/384)) ([46a7f01](https://github.com/XPoet/hexo-theme-keep/commit/46a7f0134f426be3cc1b082ed547caede848372c))
+
+
+### 🎯 CI
+
+* update ISSUE_TEMPLATE ([cc9dd99](https://github.com/XPoet/hexo-theme-keep/commit/cc9dd99e94e1e1e49c913b427a1e78b3f301986c))
+
+## [4.2.5](https://github.com/XPoet/hexo-theme-keep/compare/v4.2.4...v4.2.5) (2024-11-25)
+
+
+### 🐞 Bug Fixes
+
+* fixed post tools can't be clicked ([#377](https://github.com/XPoet/hexo-theme-keep/issues/377)) ([7ed1f24](https://github.com/XPoet/hexo-theme-keep/commit/7ed1f2478d52e9b0fce6567ed00c215e469549a3))
+
+
+### 🎯 CI
+
+* update ISSUE_TEMPLATE ([f59348c](https://github.com/XPoet/hexo-theme-keep/commit/f59348cb7ccf73a1e8cc976a53e6ccbae428c19a))
+
+## [4.2.4](https://github.com/XPoet/hexo-theme-keep/compare/v4.2.3...v4.2.4) (2024-11-21)
+
+
+### 🐞 Bug Fixes
+
+* fix the footer copyright period when it is within the same year ([c999714](https://github.com/XPoet/hexo-theme-keep/commit/c9997143d83c0d0ca42f153ddc4990cf3583ba3b))
+
+
+### 🎨 Styling
+
+* optimize element block z-index order ([#366](https://github.com/XPoet/hexo-theme-keep/issues/366)) ([b654489](https://github.com/XPoet/hexo-theme-keep/commit/b654489ad72c8ecd4157b76806e6fb0e2f70cf1c))
+
+
+### 🛠 Performance Improvements
+
+* enhanced protection against third-party css style intrusions ([#370](https://github.com/XPoet/hexo-theme-keep/issues/370)) ([573bc3c](https://github.com/XPoet/hexo-theme-keep/commit/573bc3c479a3e63752eadaad6a31661b2d1f94fc))
+* optimize footer since year settings ([19be89b](https://github.com/XPoet/hexo-theme-keep/commit/19be89b327e46b9708320125b29ef0836eea0d6f))
+* optimize the display of post update time ([#369](https://github.com/XPoet/hexo-theme-keep/issues/369)) ([c57764d](https://github.com/XPoet/hexo-theme-keep/commit/c57764dd6364460e42ee6d915bcbfdf830c3b82d))
+
+
+### 🎯 CI
+
+* update ISSUE_TEMPLATE ([80ae08f](https://github.com/XPoet/hexo-theme-keep/commit/80ae08fd1fe8538b3408e1b2b58749e01f70d711))
+
+
+### 💄 Improvement UI
+
+* optimize markdown style ([#365](https://github.com/XPoet/hexo-theme-keep/issues/365)) ([1295c4e](https://github.com/XPoet/hexo-theme-keep/commit/1295c4ea3480f710648cdfe905f61982aac878ef))
+
+
+### 🚦 Chore
+
+* upgrade the comment plugins version ([59dc05e](https://github.com/XPoet/hexo-theme-keep/commit/59dc05eb6bf6a4eeceb7401dd4bf01fa9f7f3c39))
+
+## [4.2.3](https://github.com/XPoet/hexo-theme-keep/compare/v4.2.2...v4.2.3) (2024-09-09)
+
+
+### 🎯 CI
+
+* update ISSUE_TEMPLATE ([3ec3c52](https://github.com/XPoet/hexo-theme-keep/commit/3ec3c5219bc8a94c9806be09517e0738802cfb2e))
+
+
+### 💄 Improvement UI
+
+* optimize table style ([#361](https://github.com/XPoet/hexo-theme-keep/issues/361)) ([8a94da3](https://github.com/XPoet/hexo-theme-keep/commit/8a94da3d73a69bedcb7d9b0f1ce61ddf73315e1a))
+
+
+### 🚦 Chore
+
+* **i18n:** update languages ([502109a](https://github.com/XPoet/hexo-theme-keep/commit/502109ab53a1deef786d6ecc255c70fe6e6d052b))
+
+## [4.2.2](https://github.com/XPoet/hexo-theme-keep/compare/v4.2.1...v4.2.2) (2024-08-19)
+
+
+### 🐞 Bug Fixes
+
+* fix the error caused by closing lazy loading of images ([#365](https://github.com/XPoet/hexo-theme-keep/issues/365)) ([5dede08](https://github.com/XPoet/hexo-theme-keep/commit/5dede083c1976f385fe371b0f0e9c2a577207512))
+
+## [4.2.1](https://github.com/XPoet/hexo-theme-keep/compare/v4.2.0...v4.2.1) (2024-07-29)
+
+
+### 📖 Docs
+
+* **language:** update Traditional Chinese ([9330df8](https://github.com/XPoet/hexo-theme-keep/commit/9330df8e3cb7e795197c414f9d40cf6ddaa2d9a4))
+
+
+### 💄 Improvement UI
+
+* optimize the style of the secondary navigation menu ([075429b](https://github.com/XPoet/hexo-theme-keep/commit/075429b6ef9d93a822c46adb2d19dad240072195))
+
+## [4.2.0](https://github.com/XPoet/hexo-theme-keep/compare/v4.1.5...v4.2.0) (2024-07-15)
+
+
+### 🌟 Features
+
+* supports secondary menu configuration in mobile ([7b32ee5](https://github.com/XPoet/hexo-theme-keep/commit/7b32ee56511c776fb33e6bdebf9a48d7fc9ee6a7))
+* supports secondary menu configuration in pc ([ae9fa33](https://github.com/XPoet/hexo-theme-keep/commit/ae9fa33fa225847ed1fd157333dd144fb6bd196d))
+
+
+### 🐞 Bug Fixes
+
+* fixed the problem of code block fold failure ([#346](https://github.com/XPoet/hexo-theme-keep/issues/346)) ([dfb0758](https://github.com/XPoet/hexo-theme-keep/commit/dfb07584852d8ed5f236d3681cb4d79dccee3cc7))
+* optimize judgment logic of scroll to top of page ([#342](https://github.com/XPoet/hexo-theme-keep/issues/342)) ([017540a](https://github.com/XPoet/hexo-theme-keep/commit/017540a649a883fc9e700a264688f1a68f29b9fb))
+
+
+### 🍭 Code Refactoring
+
+* refactoring page template usage logic ([ab51486](https://github.com/XPoet/hexo-theme-keep/commit/ab5148648cc304021d7d0ebd49294b66c8329123))
+
+
+### 🛠 Performance Improvements
+
+* optimize menu nav active setting ([81f2c77](https://github.com/XPoet/hexo-theme-keep/commit/81f2c77f5008eb7fe02a3e4764c6ba2c392892c4))
+* optimize paginator ([e1cb4c2](https://github.com/XPoet/hexo-theme-keep/commit/e1cb4c2509637e6cabf16a8d7bd21ebab72a52f8))
+* optimize theme mode toggle ([#339](https://github.com/XPoet/hexo-theme-keep/issues/339)) ([8928105](https://github.com/XPoet/hexo-theme-keep/commit/8928105bef2bd4406d5cd2b57dcb834da7208e4e))
+
+
+### 💄 Improvement UI
+
+* clear header shrink after page jump ([748ed43](https://github.com/XPoet/hexo-theme-keep/commit/748ed436795a4798ceda181ce9745870d3341070))
+* optimize markdown style ([d486a7d](https://github.com/XPoet/hexo-theme-keep/commit/d486a7d26e34802f9797043b9217d64b4e231bb1))
+* optimize reward author style ([12d9215](https://github.com/XPoet/hexo-theme-keep/commit/12d9215a4ab42c9631df45e8100c0c012f40ed4e))
+
+## [4.1.5](https://github.com/XPoet/hexo-theme-keep/compare/v4.1.4...v4.1.5) (2024-07-05)
+
+
+### 🛠 Performance Improvements
+
+* **home:** optimize post updated time settings ([b444efd](https://github.com/XPoet/hexo-theme-keep/commit/b444efd8558835b3149133c8bed7bd34d074995e))
+* **post:** optimize article encryption function ([b189db5](https://github.com/XPoet/hexo-theme-keep/commit/b189db5e7a10d31dd3f132520188ce4d3324ee51))
+
+
+### 🎯 CI
+
+* update ISSUE_TEMPLATE ([27ef552](https://github.com/XPoet/hexo-theme-keep/commit/27ef552086d272df395322ccf181ec6a84eb1e8c))
+
+## [4.1.4](https://github.com/XPoet/hexo-theme-keep/compare/v4.1.3...v4.1.4) (2024-07-03)
+
+
+### 🐞 Bug Fixes
+
+* **code-block:** support diff highlight ([#330](https://github.com/XPoet/hexo-theme-keep/issues/330)) ([6e5aec1](https://github.com/XPoet/hexo-theme-keep/commit/6e5aec13ef732fe48639ac62ccf07fb3a830f216))
+
+
+### 🛠 Performance Improvements
+
+* built-in article encryption function ([54bf474](https://github.com/XPoet/hexo-theme-keep/commit/54bf47499f95ff0a27d54fd494de920f9e0461fd))
+
+
+### 🎯 CI
+
+* update ISSUE_TEMPLATE ([2d1c1c8](https://github.com/XPoet/hexo-theme-keep/commit/2d1c1c88aa91e4fed4fa51fef5b126fbe40daa03))
+
+
+### 💄 Improvement UI
+
+* optimize archive page style ([58aaf7d](https://github.com/XPoet/hexo-theme-keep/commit/58aaf7d0ae636232d7a16c7cf98a1a836f5d9e7d))
+
 ## [4.1.3](https://github.com/XPoet/hexo-theme-keep/compare/v4.1.2...v4.1.3) (2024-05-29)
 
 

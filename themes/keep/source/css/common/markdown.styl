@@ -1,4 +1,13 @@
-.keep-markdown-body {
+$h1-font-size = 1.68rem
+$h2-font-size = 1.6rem
+$h3-font-size = 1.5rem
+$h4-font-size = 1.4rem
+$h5-font-size = 1.3rem
+$h6-font-size = 1.2rem
+
+
+.keep-markdown-body
+.keep-markdown-body > .post {
   font-size 1rem
 
   blockquote {
@@ -89,6 +98,9 @@
     color var(--text-color-3)
   }
 
+  del {
+    color var(--text-color-3)
+  }
 
   ul
   ol {
@@ -153,52 +165,57 @@
   h5
   h6 {
     position relative
-    display flex
-    justify-content space-between
-    order 0
+    display block
     box-sizing border-box
     padding-top 0.4rem
+    padding-right 2.2rem
     padding-bottom 0.2rem
     overflow hidden
     color var(--text-color-2)
     line-height 1.6
     border-bottom 1px solid var(--post-h-bottom-border-color)
 
-
     +keep-tablet() {
+      line-height 1.5
+    }
+
+    +keep-mobile() {
       line-height 1.4
     }
 
-
-    +keep-mobile() {
-      line-height 1.3
-    }
-
-
     &:hover {
-      a.headerlink {
+      a.headerlink
+      a.markdownIt-Anchor {
         visibility visible
       }
     }
 
-
-    a.headerlink {
-      position relative
-      order 1
+    a.headerlink
+    a.markdownIt-Anchor {
+      position absolute
+      top 0.4rem
+      right 0
+      z-index 1
+      display inline-flex
+      align-items center
+      justify-content center
       box-sizing border-box
-      margin-left 0.4rem
-      padding-top 0.2rem
+      width 1.6em
+      height 1.6em
+      margin-left 0
+      padding 0
       color var(--text-color-4)
       font-size 1.2rem
+      line-height 1
       text-decoration none
       border none
       visibility hidden
-
+      cursor pointer
 
       &:hover {
         color var(--text-color-3)
+        text-decoration none
       }
-
 
       &::before {
         font-weight 600
@@ -206,99 +223,125 @@
         content '\f0c1'
       }
     }
+
+    code {
+      position relative
+      display inline-block
+      transform translateY(-0.2rem) !important
+    }
   }
 
 
   h1 {
     font-weight 600
-    font-size 1.8rem
+    font-size $h1-font-size
 
     +keep-tablet() {
-      font-size 1.6rem
+      font-size $h1-font-size * 0.9
     }
 
     +keep-mobile() {
-      line-height 1.5rem
+      font-size $h1-font-size * 0.8
+    }
+
+    a.headerlink
+    a.markdownIt-Anchor {
+      font-size $h1-font-size * 0.8
     }
   }
 
 
   h2 {
     font-weight 600
-    font-size 1.7rem
+    font-size $h2-font-size
 
     +keep-tablet() {
-      font-size 1.5rem
+      font-size $h2-font-size * 0.9
     }
 
     +keep-mobile() {
-      line-height 1.4rem
+      font-size $h2-font-size * 0.8
+    }
+
+    a.headerlink
+    a.markdownIt-Anchor {
+      font-size $h2-font-size * 0.8
     }
   }
 
 
   h3 {
     font-weight 550
-    font-size 1.6rem
+    font-size $h3-font-size
 
     +keep-tablet() {
-      font-size 1.4rem
+      font-size $h3-font-size * 0.9
     }
 
     +keep-mobile() {
-      line-height 1.3rem
+      font-size $h3-font-size * 0.8
+    }
+
+    a.headerlink
+    a.markdownIt-Anchor {
+      font-size $h3-font-size * 0.8
     }
   }
 
 
   h4 {
     font-weight 550
-    font-size 1.4rem
+    font-size $h4-font-size
 
     +keep-tablet() {
-      font-size 1.2rem
+      font-size $h4-font-size * 0.9
     }
 
     +keep-mobile() {
-      line-height 1.1rem
+      font-size $h4-font-size * 0.8
     }
 
-    a.headerlink {
-      font-size 1.1rem
+    a.headerlink
+    a.markdownIt-Anchor {
+      font-size $h4-font-size * 0.8
     }
   }
 
 
   h5 {
     font-weight 500
-    font-size 1.3rem
+    font-size $h5-font-size
 
     +keep-tablet() {
-      font-size 1.2rem
+      font-size $h5-font-size * 0.9
     }
 
     +keep-mobile() {
-      line-height 1.1rem
+      font-size $h5-font-size * 0.8
     }
 
-    a.headerlink {
-      font-size 1.1rem
+    a.headerlink
+    a.markdownIt-Anchor {
+      font-size $h5-font-size * 0.8
     }
   }
 
 
   h6 {
     font-weight 500
-    font-size 1.2rem
-    line-height 1.2
+    font-size $h6-font-size
 
     +keep-tablet() {
-      font-size 1.1rem
-      line-height 1.1
+      font-size $h6-font-size * 0.9
     }
 
-    a.headerlink {
-      font-size 1rem
+    +keep-mobile() {
+      font-size $h6-font-size * 0.8
+    }
+
+    a.headerlink
+    a.markdownIt-Anchor {
+      font-size $h6-font-size
     }
   }
 
@@ -353,16 +396,11 @@
       border-collapse collapse
       border-spacing 0
 
-      +keep-mobile() {
-        & {
-          table-layout fixed
-        }
-      }
-
 
       td
       th {
         padding 0
+        white-space nowrap
       }
 
 

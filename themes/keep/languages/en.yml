@@ -17,9 +17,12 @@ photos: Photos
 photo: Photo
 tool: Tool
 tools: Tools
+me: Me
 search: Search...
+first_page: First page
 prev: Prev
 next: Next
+last_page: Last page
 prev_posts: Prev posts
 next_posts: Next posts
 page: Page %d
@@ -28,9 +31,11 @@ share: Share
 theme: Theme
 rss_feed: RSS Feed
 top: TOP
+chinese_switch:
+  to_simplified: Switch to Simplified Chinese
+  to_traditional: Switch to Traditional Chinese
+  load_failed: Chinese conversion failed to load. Click to retry.
 read_more: Read more
-wordcount: Words
-min2read: Mins
 changelog: Changelog
 social_contact: Social contact
 github: GitHub
@@ -91,6 +96,8 @@ footer:
   total_words: Total words
 post:
   aging: "It has been %s days since the last update of this post. Some contents may be outdated. Please pay attention to screening."
+  word: Words
+  min2read: Mins
   share:
     qq: "Share to QQ"
     wechat: "Share to WeChat"
@@ -106,3 +113,7 @@ comment:
 404:
   page_not_found: Page Not Found
   go_home: Take me home
+encryption:
+  excerpt: 🔒 The post has been encrypted and can only be viewed after entering the password.
+  input_password: Please enter password ...
+  re_encryption: Re-encryption
