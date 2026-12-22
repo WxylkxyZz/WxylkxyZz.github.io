@@ -1,41 +1,59 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="keywords" content="Hexo Theme Keep">
-    <meta name="description" content="Hexo Theme Keep">
-    <meta name="author" content="WxylkxyZz">
-    
-    <title>
-        
-        Keep Throb
-    </title>
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  <meta property="og:type" content="website">
+<meta property="og:title" content="Keep Throb">
+<meta property="og:url" content="https://wxylkxyzz.github.io/index.html">
+<meta property="og:site_name" content="Keep Throb">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="WxylkxyZz">
+<meta name="twitter:card" content="summary">
+  
+  <meta name="author" content="WxylkxyZz">
+  <link rel="canonical" href="https://wxylkxyzz.github.io/index.html">
+  <title>Keep Throb</title>
+  
 <link rel="stylesheet" href="/css/style.css">
 
+  
+    <link rel="shortcut icon" href="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp">
+  
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/font/css/fontawesome.min.css">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/font/css/regular.min.css">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/font/css/solid.min.css">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/font/css/brands.min.css">
+  
     
-        <link rel="shortcut icon" href="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp">
+      
     
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/fontawesome.min.css">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/regular.min.css">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/solid.min.css">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/font/css/brands.min.css">
-    
+      
         
-            
-        
-            
-                
 <link rel="stylesheet" href="/css/custom-1.css">
 
-            
-        
+      
     
-    <script class="keep-theme-configurations">
+  
+  <script>
+    (function () {
+      let theme = localStorage.getItem('KEEP-THEME-STATUS');
+      let classname = "";
+      if (!theme || (JSON.parse(theme).isAutoTheme)){
+        classname = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? "dark-mode" : "light-mode";
+      }
+      else{
+        classname = JSON.parse(theme).isDark ? "dark-mode" : "light-mode";
+      }
+      document.documentElement.classList.add(classname);
+    })();
+  </script>
+  <script class="keep-theme-configurations">
     const KEEP = window.KEEP || {}
-    KEEP.hexo_config = {"hostname":"wxylkxyzz.github.io","root":"/","language":"zh-CN","path":"search.json"}
-    KEEP.theme_config = {"base_info":{"primary_color":"#99CC66","title":"Keep Throb","author":"WxylkxyZz","avatar":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/head.2rn5pc5z7u20.webp","logo":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp","favicon":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp"},"menu":{"home":"/ || fa-solid fa-house","archives":"/archives || fa-solid fa-box-archive","about":"/about || fa-solid fa-people-pulling"},"first_screen":{"enable":true,"background_img":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/bg.2qj30lgpdqo0.svg","background_img_dark":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/bg.2qj30lgpdqo0.svg","description":"一片树林里分出两条路 || 而我选择了人迹更少的一条，从此决定了我一生的道路","hitokoto":false},"social_contact":{"enable":true,"links":{"github":"https://github.com/WxylkxyZz","weixin":null,"qq":null,"weibo":null,"zhihu":null,"twitter":null,"x":null,"facebook":null,"email":"VelproMe@gmail.com","telegram":"https://t.me/VelproMe"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":false},"home":{"announcement":"却顾所来径 苍苍横翠微","category":true,"tag":true,"post_datetime":"updated || fa-solid fa-hourglass-half"},"post":{"author_badge":{"enable":true,"level_badge":false,"custom_badge":["One","Two","Three","菜鸡"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":true,"share":true,"reward":{"enable":false,"img_link":null,"text":null},"created_datetime_icon":"fa-solid fa-pen-to-square","updated_datetime_icon":"fa-solid fa-arrows-rotate"},"code_block":{"tools":{"enable":true,"style":"mac"},"highlight_theme":"obsidian"},"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":true},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"1.6.36"},"waline":{"server_url":null,"reaction":false,"version":"3.2.1"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":true,"provider":"jsdelivr"},"pjax":{"enable":true},"footer":{"since":2020,"word_count":true,"site_deploy":{"enable":true,"provider":"github","url":"https://github.com/WxylkxyZz"},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":true,"css":[null,"/css/custom-1.css"],"js":[null,"/js/custom-1.js"]},"root":"","source_data":{"links":[{"name":"XPoet","link":"https://xpoet.cn/","description":"懒惰是程序员第一生产力","avatar":"https://cdn.staticaly.com/gh/XPoet/image-hosting@master/common-use/avatar.jpg"},{"name":"吾爱破解","link":"https://www.52pojie.cn/","description":null,"avatar":null}]},"version":"4.1.3"}
+    KEEP.hexo_config = {"hostname":"wxylkxyzz.github.io","root":"/","language":"zh-CN"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#99CC66","title":"Keep Throb","author":"WxylkxyZz","avatar":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/head.2rn5pc5z7u20.webp","logo":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp","favicon":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp"},"menu":{"home":"/ || fa-solid fa-house","archives":"/archives || fa-solid fa-box-archive","about":"/about || fa-solid fa-people-pulling"},"first_screen":{"enable":true,"background_img":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/bg.2qj30lgpdqo0.svg","background_img_dark":"https://cdn.statically.io/gh/CoisiniZz/images@main/flows/bg.2qj30lgpdqo0.svg","description":"一片树林里分出两条路 || 而我选择了人迹更少的一条，从此决定了我一生的道路","hitokoto":false},"social_contact":{"enable":true,"links":{"github":"https://github.com/WxylkxyZz","weixin":null,"qq":null,"weibo":null,"zhihu":null,"twitter":null,"x":null,"facebook":null,"email":"VelproMe@gmail.com","telegram":"https://t.me/VelproMe"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":false},"home":{"announcement":"却顾所来径 苍苍横翠微","category":true,"tag":true,"post_datetime":"updated || fa-solid fa-hourglass-half"},"post":{"author_badge":{"enable":true,"level_badge":false,"custom_badge":["One","Two","Three","菜鸡"]},"word_count":{"word":false,"min2read":true,"wordcount":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":true,"share":true,"reward":{"enable":false,"img_link":null,"text":null,"icon":null},"created_datetime_icon":"fa-solid fa-pen-to-square","updated_datetime_icon":"fa-solid fa-arrows-rotate"},"code_block":{"tools":{"enable":true,"style":"mac"},"highlight_theme":"obsidian"},"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":true},"comment":{"enable":false,"use":"valine","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":null,"region":null,"version":"2.0.8"},"waline":{"server_url":null,"reaction":false,"version":"3.15.2"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":true,"provider":"jsdelivr","custom":{"enable":false,"url":null}},"pjax":{"enable":true},"footer":{"since":2020,"word_count":true,"site_deploy":{"enable":true,"provider":"github","url":"https://github.com/WxylkxyZz"},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":true,"css":[null,"/css/custom-1.css"],"js":[null,"/js/custom-1.js"]},"root":"","source_data":{"links":[{"name":"XPoet","link":"https://xpoet.cn/","description":"懒惰是程序员第一生产力","avatar":"https://cdn.staticaly.com/gh/XPoet/image-hosting@master/common-use/avatar.jpg"},{"name":"吾爱破解","link":"https://www.52pojie.cn/","description":null,"avatar":null}]},"search_db_path":"keep-search.json","version":"4.5.0"}
     KEEP.language_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"}
     KEEP.language_code_block = {"copy":"复制代码","copied":"已复制","fold":"折叠代码块","folded":"已折叠"}
     KEEP.language_copy_copyright = {"copy":"复制版权信息","copied":"已复制","title":"原文标题","author":"原文作者","link":"原文链接"}
@@ -157,589 +175,626 @@ mjx-container[display="true"] + br {
 
 <body>
 <div class="progress-bar-container">
-    
-        <span class="scroll-progress-bar"></span>
-    
+  
+    <span class="scroll-progress-bar"></span>
+  
 
-    
-        <span class="pjax-progress-bar"></span>
-        <i class="pjax-progress-icon fas fa-circle-notch fa-spin"></i>
-    
+  
+    <span class="pjax-progress-bar"></span>
+    <i class="pjax-progress-icon fas fa-circle-notch fa-spin"></i>
+  
 </div>
 
 
 
 <main class="page-container border-box">
-    <!-- home first screen  -->
+  <!-- home first screen  -->
+  
     
-        
 <div class="first-screen-container border-box flex-center fade-in-down-animation">
-    <div class="first-screen-content border-box">
-        <div class="top-placeholder border-box"></div>
+  <div class="first-screen-content border-box">
+    <div class="top-placeholder border-box"></div>
 
-        <div class="middle-placeholder border-box">
+    <div class="middle-placeholder border-box">
+      
+        <div class="description border-box">
+          
             
-                <div class="description border-box">
-                    
-                        
-                            
-                                <div class="desc-item border-box"><span class="desc">一片树林里分出两条路</span><span class="cursor">｜</span></div>
-                            
-                        
-                            
-                                <div class="desc-item border-box"><span class="desc">而我选择了人迹更少的一条，从此决定了我一生的道路</span><span class="cursor">｜</span></div>
-                            
-                        
-                    
-                </div>
+              
+                <div class="desc-item border-box"><span class="desc">一片树林里分出两条路</span><span class="cursor">｜</span></div>
+              
             
-
+              
+                <div class="desc-item border-box"><span class="desc">而我选择了人迹更少的一条，从此决定了我一生的道路</span><span class="cursor">｜</span></div>
+              
             
+          
         </div>
+      
 
-        <div class="bottom-placeholder border-box">
-            
-                <div class="sc-icon-list border-box">
-                    <!-- fontawesome icons -->
-                    
-                        
-                            
-                            <div class="tooltip sc-icon-item "
-                                 data-tooltip-content="GitHub"
-                                 
-                                 
-                            >
-                                
-                                    
-                                    
-                                        <a target="_blank" href="https://github.com/WxylkxyZz">
-                                            <i class="fab fa-github"></i>
-                                        </a>
-                                    
-                                
-                            </div>
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                    
-                        
-                            
-                            <div class="tooltip sc-icon-item "
-                                 data-tooltip-content="Email"
-                                 
-                                 
-                            >
-                                
-                                    <a href="mailto:VelproMe@gmail.com">
-                                        <i class="fas fa-envelope"></i>
-                                    </a>
-                                
-                            </div>
-                        
-                    
-                        
-                            
-                            <div class="tooltip sc-icon-item "
-                                 data-tooltip-content="telegram"
-                                 
-                                 
-                            >
-                                
-                                    
-                                    
-                                        <a target="_blank" href="https://t.me/VelproMe">
-                                            <i class="fab fa-telegram"></i>
-                                        </a>
-                                    
-                                
-                            </div>
-                        
-                    
-
-                    <!-- custom svg icons -->
-                    
-                    
-                </div>
-            
-        </div>
+      
     </div>
+
+    <div class="bottom-placeholder border-box">
+      
+        <div class="sc-icon-list border-box">
+          <!-- fontawesome icons -->
+          
+            
+              
+              <div class="tooltip sc-icon-item "
+                data-tooltip-content="GitHub"
+                
+                
+              >
+                
+                  
+                  
+                    <a target="_blank" href="https://github.com/WxylkxyZz">
+                      <i class="fab fa-github"></i>
+                    </a>
+                  
+                
+              </div>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+              <div class="tooltip sc-icon-item "
+                data-tooltip-content="Email"
+                
+                
+              >
+                
+                  <a href="mailto:VelproMe@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                  </a>
+                
+              </div>
+            
+          
+            
+              
+              <div class="tooltip sc-icon-item "
+                data-tooltip-content="telegram"
+                
+                
+              >
+                
+                  
+                  
+                    <a target="_blank" href="https://t.me/VelproMe">
+                      <i class="fab fa-telegram"></i>
+                    </a>
+                  
+                
+              </div>
+            
+          
+
+          <!-- custom svg icons -->
+          
+          
+        </div>
+      
+    </div>
+  </div>
 </div>
 
-    
+  
 
-    <!-- page content -->
-    <div class="page-main-content border-box is-home">
-        <div class="page-main-content-top">
-            
+  <!-- page content -->
+  <div class="page-main-content border-box is-home">
+    <div class="page-main-content-top">
+      
 <header class="header-wrapper transparent-1">
 
-    <div class="border-box header-content has-first-screen">
-        <div class="left border-box">
-            
-                <a class="logo-image border-box" href="/">
-                    <img src="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp">
-                </a>
-            
-            <a class="site-name border-box" href="/">
-               Keep Throb
-            </a>
-        </div>
-
-        <div class="right border-box">
-            <div class="pc">
-                <ul class="menu-list">
-                    
-                        
-                        <li class="menu-item">
-                            <a class="active"
-                               href="/"
-                            >
-                                
-                                    <i class="menu-icon fa-solid fa-house"></i>
-                                
-                                首页
-                            </a>
-                        </li>
-                    
-                        
-                        <li class="menu-item">
-                            <a class=""
-                               href="/archives"
-                            >
-                                
-                                    <i class="menu-icon fa-solid fa-box-archive"></i>
-                                
-                                归档
-                            </a>
-                        </li>
-                    
-                        
-                        <li class="menu-item">
-                            <a class=""
-                               href="/about"
-                            >
-                                
-                                    <i class="menu-icon fa-solid fa-people-pulling"></i>
-                                
-                                关于
-                            </a>
-                        </li>
-                    
-                    
-                        <li class="menu-item search search-popup-trigger">
-                            <i class="fas search fa-search"></i>
-                        </li>
-                    
-                </ul>
-            </div>
-            <div class="mobile">
-                
-                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
-                
-                <div class="icon-item menu-bar">
-                    <div class="menu-bar-middle"></div>
-                </div>
-            </div>
-        </div>
+  <div class="border-box header-content has-first-screen">
+    <div class="left flex-start border-box">
+      
+        <a class="logo-image border-box" href="/">
+          <img src="https://cdn.statically.io/gh/CoisiniZz/images@main/flows/image.2yni2qpf428.webp">
+        </a>
+      
+      <a class="site-name border-box" href="/">
+        Keep Throb
+      </a>
     </div>
 
-    <div class="header-drawer">
-        <ul class="drawer-menu-list">
+    <div class="right border-box">
+      <div class="pc border-box">
+        <ul class="menu-list border-box">
+          
             
+            <li class="menu-item flex-start border-box active">
+              <a class="menu-text-color border-box" href="/">
                 
-                <li class="drawer-menu-item flex-center">
-                    <a class="active"
-                       href="/"
-                    >首页</a>
-                </li>
-            
+                  <i class="menu-text-color menu-icon fa-solid fa-house"></i>
                 
-                <li class="drawer-menu-item flex-center">
-                    <a class=""
-                       href="/archives"
-                    >归档</a>
-                </li>
-            
+                首页
                 
-                <li class="drawer-menu-item flex-center">
-                    <a class=""
-                       href="/about"
-                    >关于</a>
-                </li>
+              </a>
+              
+            </li>
+          
             
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/archives">
+                
+                  <i class="menu-text-color menu-icon fa-solid fa-box-archive"></i>
+                
+                归档
+                
+              </a>
+              
+            </li>
+          
+            
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/about">
+                
+                  <i class="menu-text-color menu-icon fa-solid fa-people-pulling"></i>
+                
+                关于
+                
+              </a>
+              
+            </li>
+          
+          
+            <li class="menu-item search search-popup-trigger">
+              <i class="menu-text-color fas search fa-search"></i>
+            </li>
+          
         </ul>
+      </div>
+      <div class="mobile border-box flex-start">
+        
+          <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+        
+        <div class="icon-item menu-bar">
+          <div class="menu-bar-middle"></div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <div class="window-mask"></div>
+  <div class="header-drawer">
+    <ul class="drawer-menu-list border-box">
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu active">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/">
+              
+                <span class="menu-icon-wrap border-box flex-center">
+                  <i class="drawer-menu-text-color menu-icon fa-solid fa-house"></i>
+                </span>
+              
+              首页
+            </a>
+            
+          </label>
+          
+        </li>
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/archives">
+              
+                <span class="menu-icon-wrap border-box flex-center">
+                  <i class="drawer-menu-text-color menu-icon fa-solid fa-box-archive"></i>
+                </span>
+              
+              归档
+            </a>
+            
+          </label>
+          
+        </li>
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/about">
+              
+                <span class="menu-icon-wrap border-box flex-center">
+                  <i class="drawer-menu-text-color menu-icon fa-solid fa-people-pulling"></i>
+                </span>
+              
+              关于
+            </a>
+            
+          </label>
+          
+        </li>
+      
+    </ul>
+  </div>
+
+  <div class="window-mask"></div>
 
 </header>
 
 
-        </div>
+    </div>
 
-        <div class="page-main-content-middle border-box">
+    <div class="page-main-content-middle border-box">
 
-            <div class="main-content border-box">
-                
-
-                    <div class="home-content-container fade-in-down-animation">
-    
-        <div class="website-announcement border-box">
-            <i class="icon left fa-solid fa-bullhorn"></i>
-            <div class="announcement border-box text-ellipsis">
-                <p>却顾所来径 苍苍横翠微</p>
-
-            </div>
-            <i class="icon right close fa-solid fa-close"></i>
-        </div>
-    
-    <ul class="home-post-list border-box">
+      <div class="main-content border-box">
         
-            <li class="home-post-item">
 
-                
+          <div class="home-content-container fade-in-down-animation">
+  
+    <div class="website-announcement border-box">
+      <span class="announcement-indicator"></span>
+      <div class="announcement border-box text-ellipsis">
+        <p>却顾所来径 苍苍横翠微</p>
 
-                <div class="home-post-item-bottom border-box">
-                    
-                        <div class="post-sticky-box card">
-                            <i class="fas fa-thumbtack"></i><span class="sticky-name">&nbsp;置顶</span>
-                        </div>
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/01/01/typora-1.14-activation/">
-                            拆一台 Electron 应用的授权体系：Typora 1.14 激活机制剖析
-                        </a>
-                    </h3>
+      </div>
+      <i class="icon right close fa-solid fa-close"></i>
+    </div>
+  
+  <ul class="home-post-list border-box">
+    
+      <li class="home-post-item">
 
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <h1 id="拆一台-Electron-应用的授权体系"><a href="#拆一台-Electron-应用的授权体系" class="headerlink" title="拆一台 Electron 应用的授权体系"></a>拆一台 Electron 应用的授权体系</h1><blockquote>
+        
+
+        <div class="home-post-item-bottom border-box">
+          
+            <div class="post-sticky-box card-offset">
+              <i class="fas fa-thumbtack"></i><span class="sticky-name">&nbsp;置顶</span>
+            </div>
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/01/01/typora-1.14-activation/">
+                拆一台 Electron 应用的授权体系：Typora 1.14 激活机制剖析
+              </a>
+            </h3>
+          
+
+          <div class="home-post-content keep-markdown-body">
+            
+              <h1 id="拆一台-Electron-应用的授权体系"><a href="#拆一台-Electron-应用的授权体系" class="headerlink" title="拆一台 Electron 应用的授权体系"></a>拆一台 Electron 应用的授权体系</h1><blockquote>
 <p>这篇只记录分析过程与设计取舍，不附带私钥、不带成品工具。<br>目标不是「如何激活某个软件」，而是<strong>一个只带公钥的客户端，凭什么能判定自己已被合法授权</strong>——以及这个判定链在哪几处是软的。</p>
 </blockquote>
-                        
-                    </div>
+            
+          </div>
 
-                    
+          
 
 <div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Thu Jan 01 2026 00:00:00 GMT+0800"
-                >2026-01-01 00:00:00</span>
-            </span>
-        
-
-        
-
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%80%86%E5%90%91/">逆向</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Electron/">Electron</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/asar/">asar</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%8E%88%E6%9D%83%E6%A8%A1%E5%9E%8B/">授权模型</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E7%AC%94%E8%AE%B0/">笔记</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Thu Jan 01 2026 00:00:00 GMT+0800"
+        >2026-01-01 00:00:00</span>
+      </span>
+    
 
     
-        <a class="home-read-more" href="/2026/01/01/typora-1.14-activation/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+
     
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%80%86%E5%90%91/">逆向</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Electron/">Electron</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/asar/">asar</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%8E%88%E6%9D%83%E6%A8%A1%E5%9E%8B/">授权模型</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E7%AC%94%E8%AE%B0/">笔记</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/01/01/typora-1.14-activation/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
 </div>
 
-                </div>
-            </li>
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
         
-            <li class="home-post-item">
 
-                
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/12/22/wsl2-proxy-script/">
+                WSL2 代理一键同步：一个小脚本搞定 Shell 和 Docker
+              </a>
+            </h3>
+          
 
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/12/22/wsl2-proxy-script/">
-                            WSL2 代理一键同步：一个小脚本搞定 Shell 和 Docker
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            WSL2 用 NAT 模式时有个老问题：宿主机 IP 每次重启都可能变，代理地址写死在 .bashrc 里，过几天就失效。更麻烦的是，Shell 里设好了代理，Docker 拉镜像还是走不通，因为 Docker 客户端和守护进程各有一套代理配置。
+          <div class="home-post-content keep-markdown-body">
+            
+              WSL2 用 NAT 模式时有个老问题：宿主机 IP 每次重启都可能变，代理地址写死在 .bashrc 里，过几天就失效。更麻烦的是，Shell 里设好了代理，Docker 拉镜像还是走不通，因为 Docker 客户端和守护进程各有一套代理配置。
 我...
-                        
-                    </div>
+            
+          </div>
 
-                    
+          
 
 <div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Tue Dec 22 2026 10:00:00 GMT+0800"
-                >2026-12-22 10:00:00</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E4%BB%A3%E7%90%86/">代理</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/WSL2/">WSL2</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Docker/">Docker</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Shell/">Shell</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Tue Dec 22 2026 10:00:00 GMT+0800"
+        >2026-12-22 10:00:00</span>
+      </span>
+    
 
     
-        <a class="home-read-more" href="/2026/12/22/wsl2-proxy-script/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+
     
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E4%BB%A3%E7%90%86/">代理</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/WSL2/">WSL2</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Docker/">Docker</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Shell/">Shell</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/12/22/wsl2-proxy-script/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
 </div>
 
-                </div>
-            </li>
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
         
-            <li class="home-post-item">
 
-                
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/12/17/frp-t3code-ios-remote/">
+                用一个 frp 隧道把 T3 Code 接到 iPhone 上：从&#34;能连&#34;到&#34;配对成功&#34;中间隔着的五个坑
+              </a>
+            </h3>
+          
 
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/12/17/frp-t3code-ios-remote/">
-                            用一个 frp 隧道把 T3 Code 接到 iPhone 上：从&#34;能连&#34;到&#34;配对成功&#34;中间隔着的五个坑
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            
+          <div class="home-post-content keep-markdown-body">
+            
+              
 表面上只是把 127.0.0.1:3773 转发到公网。真正花时间的，是搞清楚 T3 Code 自己的鉴权到底怎么走——以及为什么一个”看不出问题”的 WebSocket 握手会让整条链路看起来是断的。
 
 环境：Windows 10 IoT Ent...
-                        
-                    </div>
+            
+          </div>
 
-                    
+          
 
 <div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Thu Dec 17 2026 10:30:00 GMT+0800"
-                >2026-12-17 10:30:00</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/frp/">frp</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/T3-Code/">T3 Code</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/iOS/">iOS</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E8%BF%9C%E7%A8%8B%E5%BC%80%E5%8F%91/">远程开发</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Thu Dec 17 2026 10:30:00 GMT+0800"
+        >2026-12-17 10:30:00</span>
+      </span>
+    
 
     
-        <a class="home-read-more" href="/2026/12/17/frp-t3code-ios-remote/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+
     
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/frp/">frp</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/T3-Code/">T3 Code</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/iOS/">iOS</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E8%BF%9C%E7%A8%8B%E5%BC%80%E5%8F%91/">远程开发</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/12/17/frp-t3code-ios-remote/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
 </div>
 
-                </div>
-            </li>
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
         
-            <li class="home-post-item">
 
-                
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/12/15/sidestore-ios27-fix/">
+                iOS 27.3 上 SideStore 登录 401/45063 怎么办：改一个标签，再让 Clash 回环续签
+              </a>
+            </h3>
+          
 
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/12/15/sidestore-ios27-fix/">
-                            iOS 27.3 上 SideStore 登录 401/45063 怎么办：改一个标签，再让 Clash 回环续签
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <blockquote>
+          <div class="home-post-content keep-markdown-body">
+            
+              <blockquote>
 <p>这是一次真实排障记录：SideStore 登录时反复报 <code>401</code> 和 <code>-45063</code>，好不容易登录成功，注册设备时又卡在 VPN 连接错误。最后发现，前面是请求头和旧身份不匹配，后面是本机配对服务没有回环通道。</p>
 </blockquote>
 <p><strong>环境</strong>：iPad12,1 · iOS 27.3 (24C65) · LiveContainer 3.8.15-Release · SideStore 0.7.0-20261206.542<br><strong>安装方式</strong>：iLoader（电脑侧装入 LiveContainer + SideStore 组合包）<br><strong>记录时间</strong>：2026-12</p>
-                        
-                    </div>
+            
+          </div>
 
-                    
+          
 
 <div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Tue Dec 15 2026 10:32:00 GMT+0800"
-                >2026-12-15 10:32:00</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/iOS/">iOS</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Mihomo/">Mihomo</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/SideStore/">SideStore</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/LiveContainer/">LiveContainer</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Clash/">Clash</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Tue Dec 15 2026 10:32:00 GMT+0800"
+        >2026-12-15 10:32:00</span>
+      </span>
+    
 
     
-        <a class="home-read-more" href="/2026/12/15/sidestore-ios27-fix/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+
     
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/iOS/">iOS</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Mihomo/">Mihomo</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/SideStore/">SideStore</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/LiveContainer/">LiveContainer</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Clash/">Clash</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/12/15/sidestore-ios27-fix/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
 </div>
 
-                </div>
-            </li>
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
         
-            <li class="home-post-item">
 
-                
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/12/02/clash-verge-rev-multi-browser-proxy/">
+                使用 Clash Verge Rev 让多个浏览器环境走不同节点
+              </a>
+            </h3>
+          
 
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/12/02/clash-verge-rev-multi-browser-proxy/">
-                            使用 Clash Verge Rev 让多个浏览器环境走不同节点
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <h2 id="一、问题背景"><a href="#一、问题背景" class="headerlink" title="一、问题背景"></a>一、问题背景</h2><p>在使用多开浏览器或多个独立浏览器环境时，经常会遇到一个问题：</p>
+          <div class="home-post-content keep-markdown-body">
+            
+              <h2 id="一、问题背景"><a href="#一、问题背景" class="headerlink" title="一、问题背景"></a>一、问题背景</h2><p>在使用多开浏览器或多个独立浏览器环境时，经常会遇到一个问题：</p>
 <blockquote>
 <p>虽然创建了多个浏览器环境，但所有环境的公网 IP 都一样。</p>
 </blockquote>
@@ -747,650 +802,703 @@ mjx-container[display="true"] + br {
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">127.0.0.1:7890</span><br></pre></td></tr></table></figure>
 
 <p>Clash 的这个端口只有一个当前出口节点，因此所有浏览器最终都会从同一个节点访问网站。</p>
-                        
-                    </div>
+            
+          </div>
 
-                    
+          
 
 <div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Wed Dec 02 2026 17:38:50 GMT+0800"
-                >2026-12-02 17:38:50</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Clash-Verge-Rev/">Clash Verge Rev</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E4%BB%A3%E7%90%86/">代理</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Mihomo/">Mihomo</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Wed Dec 02 2026 17:38:50 GMT+0800"
+        >2026-12-02 17:38:50</span>
+      </span>
+    
 
     
-        <a class="home-read-more" href="/2026/12/02/clash-verge-rev-multi-browser-proxy/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+
     
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Clash-Verge-Rev/">Clash Verge Rev</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E4%BB%A3%E7%90%86/">代理</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Mihomo/">Mihomo</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/12/02/clash-verge-rev-multi-browser-proxy/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
 </div>
 
-                </div>
-            </li>
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
         
-            <li class="home-post-item">
 
-                
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/11/17/magpie-wsl-experience/">
+                127.0.0.1 到底是谁的？Claude Desktop 连 WSL2 本地网关的九层排障记
+              </a>
+            </h3>
+          
 
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/11/17/magpie-wsl-experience/">
-                            127.0.0.1 到底是谁的？Claude Desktop 连 WSL2 本地网关的九层排障记
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <blockquote>
+          <div class="home-post-content keep-markdown-body">
+            
+              <blockquote>
 <p>一次看似”网络不通”的故障，最后挖出九个彼此独立的坑：从 NAT 语义、回环转发递归，到 systemd 沙箱阻断进程互操作、keep-alive 占满连接槽位。没有一层是靠猜的。</p>
 </blockquote>
 <p><strong>环境</strong>：Windows 10 IoT Enterprise LTSC 21H2 (10.0.19044.7846) + WSL2 2.7.14.0 &#x2F; Ubuntu-24.04 + Claude Desktop 自定义网关模式 + Magpie 0.1.4342<br><strong>最后更新</strong>：2026-11-17</p>
-                        
-                    </div>
+            
+          </div>
 
-                    
+          
 
 <div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Tue Nov 17 2026 14:28:27 GMT+0800"
-                >2026-11-17 14:28:27</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/WSL/">WSL</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Claude-Desktop/">Claude Desktop</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Magpie/">Magpie</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Tue Nov 17 2026 14:28:27 GMT+0800"
+        >2026-11-17 14:28:27</span>
+      </span>
+    
 
     
-        <a class="home-read-more" href="/2026/11/17/magpie-wsl-experience/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+
     
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/WSL/">WSL</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Claude-Desktop/">Claude Desktop</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Magpie/">Magpie</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/11/17/magpie-wsl-experience/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
 </div>
 
-                </div>
-            </li>
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
         
-            <li class="home-post-item">
 
-                
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2026/11/10/pi-agent-telegram-vps/">
+                1h1g 小机上跑一个常驻 Telegram 的 AI 运维 Agent：Pi Coding Agent 实战
+              </a>
+            </h3>
+          
 
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2026/11/10/pi-agent-telegram-vps/">
-                            1h1g 小机上跑一个常驻 Telegram 的 AI 运维 Agent：Pi Coding Agent 实战
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <h2 id="背景与需求"><a href="#背景与需求" class="headerlink" title="背景与需求"></a>背景与需求</h2><p>我有一台 <strong>1 核 1G 内存</strong>的 VPS，想在上面跑一个能常驻、能通过 Telegram 随时下指令的 AI 助手，主要用途是：</p>
+          <div class="home-post-content keep-markdown-body">
+            
+              <h2 id="背景与需求"><a href="#背景与需求" class="headerlink" title="背景与需求"></a>背景与需求</h2><p>我有一台 <strong>1 核 1G 内存</strong>的 VPS，想在上面跑一个能常驻、能通过 Telegram 随时下指令的 AI 助手，主要用途是：</p>
 <ul>
 <li>查状态、看日志、启停服务这类日常运维；</li>
 <li>写 shell 脚本、改配置文件（需要精准的 diff &#x2F; 局部替换，而不是”给我一段代码自己贴”）；</li>
 <li>7×24 小时在线，手机上随时能喊。</li>
 </ul>
-                        
-                    </div>
-
-                    
-
-<div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Wed Nov 18 2026 10:00:00 GMT+0800"
-                >2026-11-18 10:00:00</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E8%BF%90%E7%BB%B4%E5%AE%9E%E8%B7%B5/">运维实践</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/VPS/">VPS</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI-Agent/">AI Agent</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Pi/">Pi</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Telegram/">Telegram</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/systemd/">systemd</a></li>
-                        
-                    
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
-
-    
-        <a class="home-read-more" href="/2026/11/10/pi-agent-telegram-vps/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
-    
-</div>
-
-                </div>
-            </li>
-        
-            <li class="home-post-item">
-
-                
-
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2024/01/15/geetest-js-reverse/">
-                            极验js逆向
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <p>极验还算简单,记录下过程</p>
-                        
-                    </div>
-
-                    
-
-<div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Mon Jan 15 2024 13:54:09 GMT+0800"
-                >2024-01-15 13:54:09</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%9E%81%E9%AA%8C/">极验</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/JS%E9%80%86%E5%90%91/">JS逆向</a></li>
-                        
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%AA%8C%E8%AF%81%E7%A0%81/">验证码</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
-
-    
-        <a class="home-read-more" href="/2024/01/15/geetest-js-reverse/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
-    
-</div>
-
-                </div>
-            </li>
-        
-            <li class="home-post-item">
-
-                
-
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2023/12/30/Xpath/">
-                            Xpath
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <h1 id="Xpath学习"><a href="#Xpath学习" class="headerlink" title="Xpath学习"></a>Xpath学习</h1>
-                        
-                    </div>
-
-                    
-
-<div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Sat Dec 30 2023 16:29:46 GMT+0800"
-                >2023-12-30 16:29:46</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/Python/">Python</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Xpath/">Xpath</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
-
-    
-        <a class="home-read-more" href="/2023/12/30/Xpath/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
-    
-</div>
-
-                </div>
-            </li>
-        
-            <li class="home-post-item">
-
-                
-
-                <div class="home-post-item-bottom border-box">
-                    
-                    <h3 class="home-post-title border-box">
-                        <a href="/2023/12/30/Trap/">
-                            Trap
-                        </a>
-                    </h3>
-
-                    <div class="home-post-content keep-markdown-body">
-                        
-                            <h2 id="记录一些补充知识"><a href="#记录一些补充知识" class="headerlink" title="记录一些补充知识"></a>记录一些补充知识</h2>
-                        
-                    </div>
-
-                    
-
-<div class="post-meta-info-container border-box home">
-    <div class="post-meta-info border-box">
-        
-            <span class="meta-info-item border-box">
-                <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
-                                                                                data-updated="Sat Dec 30 2023 16:29:01 GMT+0800"
-                >2023-12-30 16:29:01</span>
-            </span>
-        
-
-        
-
-        
-            <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
-                <ul class="post-category-ul">
-                    
-                            <li class="category-item"><a href="/categories/Python/">Python</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-            <span class="post-tag meta-info-item border-box">
-                <ul class="post-tag-ul">
-                    
-                            <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Python/">Python</a></li>
-                        
-                    
-                </ul>
-            </span>
-        
-
-        
-        
-        
-        
-    </div>
-
-    
-        <a class="home-read-more" href="/2023/12/30/Trap/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
-    
-</div>
-
-                </div>
-            </li>
-        
-    </ul>
-    
-    <div class="paginator border-box flex-center">
-        <div class="btn-wrap">
-            <a class="jump-btn"
-               href="/"
-            ><i class="fa-solid fa-chevron-left"></i></a>
-        </div>
-
-
-        <div class="page-number-box border-box flex-center">
-            <input class="page-number-input border-box base-color-size"
-                   type="number"
-                   value="1"
-                   min="1"
-                   max="3"
-            ><span class="delimiter base-color-size">/</span><span class="base-color-size">3</span>
-        </div>
-
-
-        <div class="btn-wrap allowed">
-            <a class="jump-btn"
-               href="/page/2/"
-            ><i class="fa-solid fa-chevron-right"></i></a>
-        </div>
-    </div>
-
-
-
-
-</div>
-
-
-                
-            </div>
-        </div>
-
-        <div class="page-main-content-bottom border-box">
             
+          </div>
+
+          
+
+<div class="post-meta-info-container border-box home">
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Wed Nov 18 2026 10:00:00 GMT+0800"
+        >2026-11-18 10:00:00</span>
+      </span>
+    
+
+    
+
+    
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E8%BF%90%E7%BB%B4%E5%AE%9E%E8%B7%B5/">运维实践</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/VPS/">VPS</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/AI-Agent/">AI Agent</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Pi/">Pi</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Telegram/">Telegram</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/systemd/">systemd</a></li>
+            
+          
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2026/11/10/pi-agent-telegram-vps/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
+</div>
+
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
+        
+
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2024/01/15/geetest-js-reverse/">
+                极验js逆向
+              </a>
+            </h3>
+          
+
+          <div class="home-post-content keep-markdown-body">
+            
+              <p>极验还算简单,记录下过程</p>
+            
+          </div>
+
+          
+
+<div class="post-meta-info-container border-box home">
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Mon Jan 15 2024 13:54:09 GMT+0800"
+        >2024-01-15 13:54:09</span>
+      </span>
+    
+
+    
+
+    
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E6%9E%81%E9%AA%8C/">极验</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/JS%E9%80%86%E5%90%91/">JS逆向</a></li>
+            
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/%E9%AA%8C%E8%AF%81%E7%A0%81/">验证码</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2024/01/15/geetest-js-reverse/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
+</div>
+
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
+        
+
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2023/12/30/Xpath/">
+                Xpath
+              </a>
+            </h3>
+          
+
+          <div class="home-post-content keep-markdown-body">
+            
+              <h1 id="Xpath学习"><a href="#Xpath学习" class="headerlink" title="Xpath学习"></a>Xpath学习</h1>
+            
+          </div>
+
+          
+
+<div class="post-meta-info-container border-box home">
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Sat Dec 30 2023 16:29:46 GMT+0800"
+        >2023-12-30 16:29:46</span>
+      </span>
+    
+
+    
+
+    
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/Python/">Python</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Xpath/">Xpath</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2023/12/30/Xpath/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
+</div>
+
+        </div>
+      </li>
+    
+      <li class="home-post-item">
+
+        
+
+        <div class="home-post-item-bottom border-box">
+          
+          
+            <h3 class="home-post-title border-box">
+              <a href="/2023/12/30/Trap/">
+                Trap
+              </a>
+            </h3>
+          
+
+          <div class="home-post-content keep-markdown-body">
+            
+              <h2 id="记录一些补充知识"><a href="#记录一些补充知识" class="headerlink" title="记录一些补充知识"></a>记录一些补充知识</h2>
+            
+          </div>
+
+          
+
+<div class="post-meta-info-container border-box home">
+  <div class="post-meta-info border-box">
+    
+      <span class="meta-info-item border-box">
+        <i class="icon fa-solid fa-hourglass-half"></i>&nbsp;<span class="home-post-history"
+                                        data-updated="Sat Dec 30 2023 16:29:01 GMT+0800"
+        >2023-12-30 16:29:01</span>
+      </span>
+    
+
+    
+
+    
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/Python/">Python</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+      <span class="post-tag meta-info-item border-box">
+        <ul class="post-tag-ul">
+          
+              <li class="tag-item"><span class="tag-separator"><i class="icon fas fa-hashtag"></i></span><a href="/tags/Python/">Python</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+    
+    
+    
+  </div>
+
+  
+    <a class="home-read-more" href="/2023/12/30/Trap/">阅读全文&nbsp;<i class="icon fas fa-angle-right"></i></a>
+  
+</div>
+
+        </div>
+      </li>
+    
+  </ul>
+  
+  <div class="paginator border-box flex-center">
+    <button class="paginator-btn first-page border-box flex-center not-allow"
+      type="button"
+      title="首页"
+      disabled
+    >
+      <i class="fa-solid fa-angle-double-left"></i>
+    </button>
+
+    <a class="paginator-btn border-box flex-center"
+      title="上一页"
+      
+    >
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+
+    <div class="page-number-box border-box flex-center">
+      <input class="page-number-input border-box base-style"
+        type="number"
+        value="1"
+        min="1"
+        max="3"
+      /><span class="delimiter base-style">/</span><span class="base-style">3</span>
+    </div>
+
+    <a class="paginator-btn border-box flex-center"
+      title="下一页"
+      href="/page/2/"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <button class="paginator-btn last-page border-box flex-center"
+      type="button"
+      title="末页"
+      
+    >
+      <i class="fa-solid fa-angle-double-right"></i>
+    </button>
+  </div>
+
+
+
+
+</div>
+
+
+        
+      </div>
+    </div>
+
+    <div class="page-main-content-bottom border-box">
+      
 <footer class="footer border-box">
-    <div class="copyright-info info-item">
-        &copy;&nbsp;<span>2020</span>&nbsp;-&nbsp;2026
-        
-            &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">WxylkxyZz</a>
-        
+  <div class="copyright-info info-item">
+  &copy;&nbsp;<span>2020</span>&nbsp;-&nbsp;2026
+  
+      &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">WxylkxyZz</a>
+    
+  </div>
+
+  <div class="theme-info info-item">
+    由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+  </div>
+
+  
+    
+    <div class="deploy-info info-item">
+      
+        <a target="_blank" rel="nofollow" href="https://github.com/WxylkxyZz">
+      
+      本站由 <span class="tooltip" data-tooltip-content="GitHub Pages"><img src="/images/brands/github.png"></span> 提供部署服务
+      
+        </a>
+      
     </div>
+  
 
-    <div class="theme-info info-item">
-        由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+  
+    <div class="count-info info-item">
+      
+        <span class="count-item border-box word">
+          <span class="item-type border-box">总字数</span>
+          <span class="item-value border-box word">74.1k</span>
+        </span>
+      
+
+      
+        <span class="count-item border-box uv">
+          <span class="item-type border-box">访客数</span>
+          <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
+        </span>
+      
+
+      
+        <span class="count-item border-box pv">
+          <span class="item-type border-box">访问量</span>
+          <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
+        </span>
+      
     </div>
+  
 
-    
-        
-        <div class="deploy-info info-item">
-            
-                <a target="_blank" rel="nofollow" href="https://github.com/WxylkxyZz">
-            
-            本站由 <span class="tooltip" data-tooltip-content="GitHub Pages"><img src="/images/brands/github.png"></span> 提供部署服务
-            
-                </a>
-            
-        </div>
-    
-
-    
-        <div class="count-info info-item">
-            
-                <span class="count-item border-box word">
-                    <span class="item-type border-box">总字数</span>
-                    <span class="item-value border-box word">74.1k</span>
-                </span>
-            
-
-            
-                <span class="count-item border-box uv">
-                    <span class="item-type border-box">访客数</span>
-                    <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
-                </span>
-            
-
-            
-                <span class="count-item border-box pv">
-                    <span class="item-type border-box">访问量</span>
-                    <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
-                </span>
-            
-        </div>
-    
-
-    
+  
 </footer>
 
-        </div>
     </div>
+  </div>
 
-    <!-- post tools -->
+  <!-- post tools -->
+  
+
+  <!-- side tools -->
+  <div class="side-tools">
+    <div class="side-tools-container border-box side-tools-show-handle">
+  <ul class="side-tools-list side-tools-show-handle border-box">
+    <li class="tools-item tool-font-adjust-plus flex-center">
+      <i class="fas fa-search-plus"></i>
+    </li>
+
+    <li class="tools-item tool-font-adjust-minus flex-center">
+      <i class="fas fa-search-minus"></i>
+    </li>
+
+    <!-- toggle chinese -->
+    
+      <li class="tools-item tool-toggle-chinese flex-center">
+        <button type="button"
+            data-native-script="cn"
+            data-opencc-src="/js/libs/opencc.full.js"
+            data-label-cn="切换为简体中文"
+            data-label-tw="切换为繁体中文"
+            data-label-error="简繁转换加载失败，点击重试"
+        >
+          繁
+        </button>
+      </li>
     
 
-    <!-- side tools -->
-    <div class="side-tools">
-        <div class="side-tools-container border-box side-tools-show-handle">
-    <ul class="side-tools-list side-tools-show-handle border-box">
-        <li class="tools-item tool-font-adjust-plus flex-center">
-            <i class="fas fa-search-plus"></i>
-        </li>
+    <!-- toggle mode -->
+    
+      <li class="tools-item tool-toggle-theme-mode flex-center">
+        <i class="fas fa-moon"></i>
+      </li>
+    
 
-        <li class="tools-item tool-font-adjust-minus flex-center">
-            <i class="fas fa-search-minus"></i>
-        </li>
+    <!-- rss -->
+    
 
-        <li class="tools-item tool-toggle-theme-mode flex-center">
-            <i class="fas fa-moon"></i>
-        </li>
+    <!-- to bottom -->
+    <li class="tools-item tool-scroll-to-bottom flex-center">
+      <i class="fas fa-arrow-down"></i>
+    </li>
+  </ul>
 
-        <!-- rss -->
-        
+  <ul class="exposed-tools-list border-box">
+    
 
-        <li class="tools-item tool-scroll-to-bottom flex-center">
-            <i class="fas fa-arrow-down"></i>
-        </li>
-    </ul>
+    
 
-    <ul class="exposed-tools-list border-box">
-        
+    <li class="tools-item tool-toggle-show flex-center">
+      <i class="fas fa-cog fa-spin"></i>
+    </li>
 
-        
-
-        <li class="tools-item tool-toggle-show flex-center">
-            <i class="fas fa-cog fa-spin"></i>
-        </li>
-
-        <li class="tools-item tool-scroll-to-top flex-center show-arrow">
-            <i class="arrow fas fa-arrow-up"></i>
-            <span class="percent"></span>
-        </li>
-    </ul>
+    <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+      <i class="arrow fas fa-arrow-up"></i>
+      <span class="percent"></span>
+    </li>
+  </ul>
 </div>
 
-    </div>
+  </div>
 
-    <!-- image mask -->
-    <div class="zoom-in-image-mask">
-    <img class="zoom-in-image">
+  <!-- image mask -->
+  <div class="zoom-in-image-mask">
+  <img class="zoom-in-image">
 </div>
 
 
-    <!-- local search -->
-    
-        <div class="search-pop-overlay">
-    <div class="popup search-popup">
-        <div class="search-header">
-          <span class="search-input-field-pre">
-            <i class="fas fa-keyboard"></i>
-          </span>
-            <div class="search-input-container">
-                <input autocomplete="off"
-                       autocorrect="off"
-                       autocapitalize="off"
-                       placeholder="搜索..."
-                       spellcheck="false"
-                       type="search"
-                       class="search-input"
-                >
-            </div>
-            <span class="close-popup-btn">
-                <i class="fas fa-times"></i>
-            </span>
-        </div>
-        <div id="search-result">
-            <div id="no-result">
-                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
-            </div>
-        </div>
+  <!-- local search -->
+  
+    <div class="search-pop-overlay">
+  <div class="popup search-popup">
+    <div class="search-header">
+      <span class="search-input-field-pre">
+      <i class="fas fa-keyboard"></i>
+      </span>
+      <div class="search-input-container">
+        <input autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="搜索..."
+            spellcheck="false"
+            type="search"
+            class="search-input"
+        >
+      </div>
+      <span class="close-popup-btn">
+        <i class="fas fa-times"></i>
+      </span>
     </div>
+    <div id="search-result">
+      <div id="no-result">
+        <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+      </div>
+    </div>
+  </div>
 </div>
 
-    
+  
 
-    <!-- tablet toc -->
-    
+  <!-- tablet toc -->
+  
 </main>
 
 
 
 
-<!-- common -->
-<script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/utils.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/header-shrink.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/back2top.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/toggle-theme.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/code-block.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/main.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/libs/anime.min.js"></script>
 
-<!-- local-search -->
 
-    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/local-search.js"></script>
+<!-- common js -->
+<script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/utils.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/header-shrink.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/back2top.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/toggle-theme.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/chinese-convert.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/code-block.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/main.js"></script><script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/libs/anime.min.js"></script>
+
+<!-- local search -->
+
+  <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/local-search.js"></script>
 
 
 <!-- lazyload -->
 
-    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/lazyload.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/lazyload.js"></script>
 
 
 <div class="pjax">
-    
+  <!-- home page -->
+  
+    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.5.0/source/js/page/home-page.js"></script>
+  
 
-    <!-- categories page -->
-    
+  <!-- post page -->
+  
 
-    <!-- links page -->
-    
+  <!-- categories page -->
+  
 
-    <!-- photos page -->
-    
+  <!-- links page -->
+  
 
-    <!-- tools page -->
-    
+  <!-- photos page -->
+  
+
+  <!-- tools page -->
+  
 </div>
 
 <!-- mermaid -->
@@ -1398,48 +1506,73 @@ mjx-container[display="true"] + br {
 
 <!-- pjax -->
 
-    <script src="//cdn.jsdelivr.net/npm/hexo-theme-keep@4.1.3/source/js/libs/pjax.min.js"></script>
+  <script id="pjax-script" src="/js/libs/pjax.min.js"></script>
 <script>
-    window.addEventListener('DOMContentLoaded', () => {
-        window.pjax = new Pjax({
-            selectors: [
-                'head title',
-                '.page-container',
-                '.pjax'
-            ],
-            history: true,
-            debug: false,
-            cacheBust: false,
-            timeout: 0,
-            analytics: false,
-            currentUrlFullReload: false,
-            scrollRestoration: false,
-        });
+  (function () {
+    const isGoogleTranslate = location.hostname.includes('.translate.goog')
 
-        document.addEventListener('pjax:send', () => {
-            KEEP.utils.pjaxProgressBarStart()
-        });
+    if (isGoogleTranslate) {
+      document.getElementById('pjax-script')?.remove()
+      return
+    }
 
-        document.addEventListener('pjax:complete', () => {
-            KEEP.utils.pjaxProgressBarEnd()
-            window.pjax.executeScripts(document.querySelectorAll('script[data-pjax], .pjax script'))
-            KEEP.initExecute()
-        });
-    });
+    function initPjax () {
+      if (window.pjax) return
+
+      window.pjax = new Pjax({
+        selectors: [
+          'head title',
+          '.page-container',
+          '.pjax'
+        ],
+        history: true,
+        debug: false,
+        cacheBust: false,
+        timeout: 0,
+        analytics: false,
+        currentUrlFullReload: false,
+        scrollRestoration: false
+      })
+
+      document.addEventListener('pjax:send', onPjaxSend)
+      document.addEventListener('pjax:complete', onPjaxComplete)
+    }
+
+    function onPjaxSend () {
+      KEEP?.utils?.pjaxProgressBarStart()
+    }
+
+    function onPjaxComplete () {
+      KEEP?.utils?.pjaxProgressBarEnd()
+
+      window?.pjax?.executeScripts(
+        document.querySelectorAll('script[data-pjax], .pjax script')
+      )
+
+      KEEP?.initExecute()
+    }
+
+    // DOM Ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPjax)
+    } else {
+      initPjax()
+    }
+  })()
 </script>
 
 
 
 
+  
     
-        
+  
     
-        
-            
+      
 <script class="custom-inject-js" src="/js/custom-1.js" data-pjax></script>
 
-        
     
+  
 
 </body>
 </html>

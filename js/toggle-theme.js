@@ -8,21 +8,26 @@ KEEP.initModeToggle = () => {
     enableLightMode() {
       document.documentElement.classList.remove('dark-mode')
       document.documentElement.classList.add('light-mode')
-      this.iconDom.className = 'fas fa-moon'
+      this.iconDom && (this.iconDom.className = 'fas fa-moon')
       KEEP.themeInfo.styleStatus.isDark = false
+      KEEP.themeInfo.styleStatus.isAutoTheme = this.isAutoTheme()
       KEEP.setStyleStatus()
     },
 
     enableDarkMode() {
       document.documentElement.classList.add('dark-mode')
       document.documentElement.classList.remove('light-mode')
-      this.iconDom.className = 'fas fa-sun'
+      this.iconDom && (this.iconDom.className = 'fas fa-sun')
       KEEP.themeInfo.styleStatus.isDark = true
+      KEEP.themeInfo.styleStatus.isAutoTheme = this.isAutoTheme()
       KEEP.setStyleStatus()
     },
 
     isDarkPrefersColorScheme() {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)')
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    },
+    isAutoTheme() {
+      return KEEP.themeInfo.styleStatus.isDark === this.isDarkPrefersColorScheme()
     },
 
     initModeStatus() {
@@ -40,25 +45,29 @@ KEEP.initModeToggle = () => {
 
       const styleStatus = KEEP.getStyleStatus()
 
-      if (styleStatus) {
+      if (styleStatus && !styleStatus.isAutoTheme) {
         styleStatus.isDark ? this.enableDarkMode() : this.enableLightMode()
       } else {
-        this.isDarkPrefersColorScheme().matches ? this.enableDarkMode() : this.enableLightMode()
+        this.isDarkPrefersColorScheme() ? this.enableDarkMode() : this.enableLightMode()
       }
     },
 
     initModeToggleButton() {
-      this.themeModeToggleBtn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.contains('dark-mode')
-        isDark ? this.enableLightMode() : this.enableDarkMode()
-      })
+      if (this.themeModeToggleBtn && !this.themeModeToggleBtn?.hasClickListener) {
+        this.themeModeToggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.contains('dark-mode')
+          isDark ? this.enableLightMode() : this.enableDarkMode()
+        })
+        this.themeModeToggleBtn.hasClickListener = true
+      }
     },
 
     initModeAutoTrigger() {
-      const isDarkMode = this.isDarkPrefersColorScheme()
-      isDarkMode.addEventListener('change', (e) => {
-        e.matches ? this.enableDarkMode() : this.enableLightMode()
-      })
+      if(window.matchMedia){ //guard
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          e.matches ? this.enableDarkMode() : this.enableLightMode()
+        })
+      }
     }
   }
 
