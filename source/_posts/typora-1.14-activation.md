@@ -1,7 +1,7 @@
 ---
 title: 拆一台 Electron 应用的授权体系：Typora 1.14 激活机制剖析
 date: 2026-01-01
-private: true
+sticky: 1
 tags: [逆向, Electron, asar, 授权模型, 笔记]
 ---
 
